@@ -1,0 +1,1 @@
+r4 cap[io] :u lit[0] lit[1] lit[3] lit[7] lit[13] lit[31] lit[100] cell0 cell0 loop load8 lt96 brf(10) mul92 add(11)3 mul(12)4 xor(13)9 add(14)(11) sub(15)(12) and(16)5 load7 add(18)(17) add(19)(14) xor(20)(13) store7(21) add91 store8(23) end load7 lt0(25) not(26) if(27) ret1 end bytes[52345f524547414c4c4f435f4f4b0a] out(28) ret0 lit[0]

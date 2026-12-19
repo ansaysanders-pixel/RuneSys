@@ -1,0 +1,1 @@
+r4 cap[io] sreq[0,-100,100] sinv[14,-100,100] sens[-100,100] bounds[strict] u:u lit[16] mnew1 lit[0] lit[50] lit[100] lit[0] sub65 mset234 mget23 lit[10] sdiv9(10) add0(11) slt(12)5 sel(13)(12)5

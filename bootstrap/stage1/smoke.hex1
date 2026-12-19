@@ -1,0 +1,112 @@
+# Smoke test for Stage-1 hex1 two-pass symbolic assembler
+# Exercises :labels, %rel32, &vaddr, !fileoff, =v, =p, =d, "strings", and raw hex.
+
+=v 0
+"MZ" 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00
+40 00 00 00
+"PE" 00 00
+64 86           # Machine = AMD64
+02 00           # NumberOfSections = 2
+00 00 00 00     # TimeDateStamp = 0
+00 00 00 00     # PointerToSymbolTable
+00 00 00 00     # NumberOfSymbols
+f0 00           # SizeOfOptionalHeader
+22 00           # Characteristics
+0b 02           # Magic PE32+
+01 00           # Linker 1.0
+=d text_end text_start
+=d idata_end idata_start
+00 00 00 00     # UninitData
+&entry          # EntryPoint RVA
+&text_start     # BaseOfCode RVA
+00 00 00 40 01 00 00 00   # ImageBase
+00 10 00 00     # SectionAlign
+00 02 00 00     # FileAlign
+06 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00
+00 30 00 00     # SizeOfImage
+00 02 00 00     # SizeOfHeaders
+00 00 00 00     # CheckSum
+03 00           # WINDOWS_CUI
+60 01           # ASLR | HIGH_ENTROPY_VA | DEP
+00 00 10 00 00 00 00 00
+00 40 00 00 00 00 00 00
+00 00 10 00 00 00 00 00
+00 40 00 00 00 00 00 00
+00 00 00 00
+10 00 00 00     # NumRvaAndSizes = 16
+00 00 00 00 00 00 00 00
+&idata_start 28 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+&iat_start =d iat_end iat_start
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+
+".text" 00 00 00
+=d text_end text_start
+&text_start
+=d text_end text_start
+!text_start
+00 00 00 00 00 00 00 00 00 00 00 00
+20 00 00 60
+
+".idata" 00 00
+=d idata_end idata_start
+&idata_start
+=d idata_end idata_start
+!idata_start
+00 00 00 00 00 00 00 00 00 00 00 00
+40 00 00 c0
+
+=p 200
+=v 1000
+:text_start
+:entry
+  48 83 e4 f0                   # and rsp, -16
+  48 83 ec 40                   # sub rsp, 0x40
+  48 89 e5                      # mov rbp, rsp
+  b9 f5 ff ff ff                # mov ecx, -11 (STD_OUTPUT_HANDLE)
+  ff 15 %iat_GetStdHandle
+  48 89 c1                      # mov rcx, rax
+  48 8d 15 %hello_msg           # lea rdx, [rip + hello_msg]
+  41 b8 =d hello_end hello_msg  # mov r8d, len
+  4c 8d 4d 30                   # lea r9, [rbp+0x30]
+  48 c7 44 24 20 00 00 00 00    # overlapped = NULL
+  ff 15 %iat_WriteFile
+  31 c9                         # xor ecx, ecx
+  ff 15 %iat_ExitProcess
+
+:hello_msg
+  "Hello from hex1!" 0a
+:hello_end
+=p 200
+:text_end
+
+=v 2000
+:idata_start
+  &ilt_start
+  00 00 00 00
+  00 00 00 00
+  &k32_name
+  &iat_start
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+:ilt_start
+  &hn_GetStdHandle 00 00 00 00
+  &hn_WriteFile    00 00 00 00
+  &hn_ExitProcess  00 00 00 00
+  00 00 00 00 00 00 00 00
+:iat_start
+:iat_GetStdHandle  &hn_GetStdHandle 00 00 00 00
+:iat_WriteFile     &hn_WriteFile    00 00 00 00
+:iat_ExitProcess   &hn_ExitProcess  00 00 00 00
+  00 00 00 00 00 00 00 00
+:iat_end
+:k32_name "KERNEL32.dll" 00 =p 2
+:hn_GetStdHandle 00 00 "GetStdHandle" 00 =p 2
+:hn_WriteFile    00 00 "WriteFile"    00 =p 2
+:hn_ExitProcess  00 00 "ExitProcess"  00 =p 2
+=p 200
+:idata_end

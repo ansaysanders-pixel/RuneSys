@@ -1,0 +1,3 @@
+# RuneSys Phase-6 multi-member workspace manifest
+member=examples/r4_p5_pkg.txt
+member=examples/r4_p6_lock.txt

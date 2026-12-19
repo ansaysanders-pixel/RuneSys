@@ -1,0 +1,1 @@
+r4 cap[io] rec[4,4,8,8] enum[0,3] uu:u add01 ret2 lit[0] u:u lit[10] mul01 ret2 lit[0] :u lit[0] lit[1] lit[2] lit[4] lit[24] lit[40] lit[42] rsize0 eq74 not8 if9 ret1 end call025 eq(10)6 not(11) if(12) ret2 end call13 eq(13)5 not(14) if(15) ret3 end mkvar23 vtag(16) eq(17)2 not(18) if(19) ret4 end bytes[52345f50385f5450495f5441524745545f4f4b0a] out(20) ret0 lit[0]

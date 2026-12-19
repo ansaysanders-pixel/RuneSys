@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[0] pwq01 mfence lit[0] u:u lit[0] lit[1] acas012 eq31 sel421 u:u lit[0] lit[1] cell1 loop load3 eq41 brf5 acas012 eq61 if7 store32 end end mfence lit[1] u:u lit[0] mfence axchg01 lit[0] uu:u lit[1] lit[8] pwq02 add03 pwq51 mfence ret0 lit[0] u:u lit[1] axadd01 add21 u:u lit[0] lit[1] sub12 axadd03 eq42 sel521 u:u prq0 u:u lit[8] add01 prq2

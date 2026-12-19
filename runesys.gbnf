@@ -1,0 +1,26 @@
+# RuneSys r1 / r2-RuneProve Constrained Decoding Grammar (GBNF)
+root      ::= ("r1" | "r2" (" " contract)*) (" " func)+ "\n"?
+contract  ::= ("req" | "ens" | "inv") "[" c-or "]"
+c-or      ::= c-and ("||" c-and)*
+c-and     ::= c-atom ("&&" c-atom)*
+c-atom    ::= c-term c-cmp c-term
+c-cmp     ::= "==" | "!=" | "<=" | ">=" | "<" | ">"
+c-term    ::= "res" | "acc" | "true" | "false"
+            | "p" ("0" | [1-9] [0-9]*)
+            | "len(p" ("0" | [1-9] [0-9]*) ")"
+            | ("0" | [1-9] [0-9]{0,9})
+func      ::= sig (" " instr)+
+sig       ::= type-char+ ":" ret-char
+type-char ::= "u" | "b" | "x"
+ret-char  ::= "u" | "b"
+
+instr     ::= "lit" lit-u
+            | ("not" | "len" | "sum") idx
+            | ("add" | "sub" | "mul" | "diff" | "and" | "xor" | "eq" | "lt" | "get" | "count") idx idx
+            | "sel" idx idx idx
+            | "call" idx idx+
+            | "fold" idx idx init-op
+
+init-op   ::= lit-u | idx
+idx       ::= [0-9] | "(" [1-9] [0-9]+ ")"
+lit-u     ::= "[" ("0" | [1-9] [0-9]{0,9}) "]"

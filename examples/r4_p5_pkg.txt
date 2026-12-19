@@ -1,0 +1,7 @@
+# RuneSys Phase-5 package manifest
+entry=examples/r4_p5_prove_loop_call.rn
+out=bootstrap/out/r4_p5_prove_loop_call.exe
+cap=io
+opt=1
+debug=0
+target=x86_64-windows-pe

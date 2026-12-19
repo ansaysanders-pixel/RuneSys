@@ -1,0 +1,1 @@
+r4 cap[io] use[examples/r4_p4_mod_math.rn] :u lit[0] lit[1] lit[20] lit[22] lit[42] add23 eq54 not6 if7 ret1 end bytes[52345f50345f4d4f445f4f4b0a] out8 ret0 lit[0]

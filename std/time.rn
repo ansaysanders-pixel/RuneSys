@@ -1,0 +1,1 @@
+r4 cap[ffi] ext[kernel32.dll:QueryPerformanceFrequency,QueryPerformanceCounter,Sleep] :u lit[0] cell0 cptr1 xcall02 load1 :u lit[0] cell0 cptr1 xcall12 load1 uu:u lit[0] lit[1000000] call0 eq42 if5 ret2 end lt10 if6 ret2 end sub10 mul73 div84 u:u xcall20 lit[0] :u lit[0] lit[1] lit[2] call0 lt03 not4 if5 ret1 end call1 call31 call1 lt86 if9 ret2 end call268 lit[0]

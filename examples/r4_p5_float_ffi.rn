@@ -1,0 +1,1 @@
+r4 cap[io,ffi] ext[msvcrt.dll:sqrt,pow] :u lit[0] lit[1] lit[2] lit[10] lit[12] lit[144] lit[1024] itof2 itof3 itof4 itof5 itof6 xfcall011(10) feq(12)9 not(13) if(14) ret1 end xfcall12378 feq(15)(11) not(16) if(17) ret2 end bytes[52345f50355f464c4f41545f4646495f4f4b0a] out(18) ret0 lit[0]

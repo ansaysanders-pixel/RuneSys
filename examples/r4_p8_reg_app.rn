@@ -1,0 +1,1 @@
+r4 cap[io] use[bootstrap/out/p8_reg_vendor/mathkit.rn] :u lit[0] lit[1] lit[6] lit[7] lit[10] lit[20] lit[32] mcall01234 mcall0056 eq78 not9 if(10) ret1 end bytes[52345f50385f52454749535452595f4f4b0a] out(11) ret0 lit[0]

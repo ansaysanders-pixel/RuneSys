@@ -1,0 +1,8 @@
+# RuneSys Phase-6 SHA-256 lockfile package manifest
+entry=examples/r4_p5_prove_loop_call.rn
+out=bootstrap/out/r4_p6_lock_test.exe
+cap=io
+opt=1
+debug=0
+target=x86_64-windows-pe
+lock=bootstrap/out/r4_p6.lock

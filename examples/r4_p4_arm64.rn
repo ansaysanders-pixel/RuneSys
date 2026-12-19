@@ -1,0 +1,1 @@
+r4 uu:u add01 and01 xor23 :u lit[0] lit[1] lit[5] lit[3] lit[7] cell0 cell0 loop load5 lt72 brf8 call073 load6 add(10)9 store6(11) add71 store5(13) end load6 lit[27] eq(15)(16) if(17) lit[42] ret(18) else lit[1] ret(19) end lit[0]

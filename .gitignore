@@ -1,0 +1,21 @@
+# Build outputs and generated binaries (reproducible via bootstrap/verify.ps1)
+bootstrap/out/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.elf
+*.macho
+*.so
+*.dylib
+
+# Local whitepaper archives / unrelated local documents
+RuneSys_v1.0_Whitepaper.pdf
+RuneSys_v2.0_Whitepaper.pdf
+*.docx
+~$*
+
+# Temporary test artifacts
+/0
+/1
+/SECOND

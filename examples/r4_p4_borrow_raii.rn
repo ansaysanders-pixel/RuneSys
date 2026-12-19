@@ -1,0 +1,1 @@
+r4 cap[io,ffi] own[raii] u:u lit[1] add01 :u lit[0] lit[1] lit[16] lit[42] lit[43] mnew2 bsh5 bsh5 unb6 unb7 bmut5 unb(10) eq00 if(12) drop5 else drop5 end tspawn03 eq(15)4 not(16) if(17) ret1 end bytes[52345f50345f424f52524f575f524149495f4f4b0a] out(18) ret0 lit[0]

@@ -1,0 +1,1 @@
+r4 exp[fnv1a_step:1,add_u64:0] uu:u add01 uu:u xor01 lit[16777619] mul23

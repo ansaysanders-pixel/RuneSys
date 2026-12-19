@@ -1,0 +1,1 @@
+r4 cap[io] mac[sq,1:mul#0#0] mac[sumsq_plus,2:lit[7];!sq(#0);!sq(#1);add%1%2;add%3%0] uu:u !sumsq_plus(0,1) !sumsq_plus(0,1) add6(11) :u lit[3] lit[4] call001 lit[64] eq23 not4 if5 ret1 end bytes[52345f50375f4d4143524f535f4f4b0a] out6 lit[0]

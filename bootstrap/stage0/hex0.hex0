@@ -1,0 +1,356 @@
+# RuneSys Stage-0 Bootstrap Seed: hex0 (raw Windows x64 PE32+)
+# Usage: hex0.exe <input.hex0> <output.bin>
+# Zero CRT, imports only KERNEL32.dll (6 APIs), ASLR/DEP enabled.
+4d 5a                                  # 0x0000: DOS magic MZ
+# --- zero pad 58 bytes to 0x003c: DOS header padding ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00
+40 00 00 00 # e_lfanew = 0x40
+50 45 00 00                            # 0x0040: PE signature
+64 86 # Machine = AMD64
+02 00 # NumberOfSections = 2 (.text, .idata)
+00 00 00 00 # TimeDateStamp = 0 (deterministic)
+00 00 00 00 # PointerToSymbolTable
+00 00 00 00 # NumberOfSymbols
+f0 00 # SizeOfOptionalHeader = 240 (PE32+)
+22 00 # Characteristics = EXECUTABLE_IMAGE | LARGE_ADDRESS_AWARE
+0b 02 # Magic = PE32+
+01 00                                  # 0x005a: LinkerVersion 1.0
+00 04 00 00 # SizeOfCode
+00 02 00 00 # SizeOfInitializedData
+00 00 00 00 # SizeOfUninitializedData
+00 10 00 00 # AddressOfEntryPoint = 0x1000
+00 10 00 00 # BaseOfCode = 0x1000
+00 00 00 40 01 00 00 00 # ImageBase
+00 10 00 00 # SectionAlignment
+00 02 00 00 # FileAlignment
+06 00 # MajorOSVersion
+00 00 # MinorOSVersion
+00 00 # MajorImgVersion
+00 00 # MinorImgVersion
+06 00 # MajorSubsysVersion
+00 00 # MinorSubsysVersion
+00 00 00 00 # Win32VersionValue
+00 30 00 00 # SizeOfImage
+00 02 00 00 # SizeOfHeaders
+00 00 00 00 # CheckSum
+03 00 # Subsystem = WINDOWS_CUI
+60 01 # DllCharacteristics = HIGH_ENTROPY_VA | DYNAMIC_BASE | NX_COMPAT
+00 00 10 00 00 00 00 00 # StackReserve
+00 40 00 00 00 00 00 00 # StackCommit
+00 00 10 00 00 00 00 00 # HeapReserve
+00 40 00 00 00 00 00 00 # HeapCommit
+00 00 00 00 # LoaderFlags
+10 00 00 00 # NumberOfRvaAndSizes = 16
+00 00 00 00 00 00 00 00 # DD[0] Export
+00 20 00 00 # DD[1] Import RVA
+28 00 00 00 # DD[1] Import Size
+00 00 00 00 00 00 00 00 # DD[2] unused
+00 00 00 00 00 00 00 00 # DD[3] unused
+00 00 00 00 00 00 00 00 # DD[4] unused
+00 00 00 00 00 00 00 00 # DD[5] unused
+00 00 00 00 00 00 00 00 # DD[6] unused
+00 00 00 00 00 00 00 00 # DD[7] unused
+00 00 00 00 00 00 00 00 # DD[8] unused
+00 00 00 00 00 00 00 00 # DD[9] unused
+00 00 00 00 00 00 00 00 # DD[10] unused
+00 00 00 00 00 00 00 00 # DD[11] unused
+60 20 00 00 # DD[12] IAT RVA
+38 00 00 00 # DD[12] IAT Size
+00 00 00 00 00 00 00 00 # DD[13] unused
+00 00 00 00 00 00 00 00 # DD[14] unused
+00 00 00 00 00 00 00 00 # DD[15] unused
+2e 74 65 78 74 00 # .text
+00 00                                  # 0x014e: name pad
+00 04 00 00 # text VirtualSize
+00 10 00 00 # text VirtualAddress
+00 04 00 00 # text SizeOfRawData
+00 02 00 00 # text PointerToRawData
+00 00 00 00 # relocs
+00 00 00 00 # linenums
+00 00 # nrel
+00 00 # nline
+20 00 00 60 # CODE | EXECUTE | READ
+2e 69 64 61 74 61 00 # .idata
+00                                     # 0x0177: name pad
+fa 00 00 00 # idata VirtualSize
+00 20 00 00 # idata VirtualAddress
+00 02 00 00 # idata SizeOfRawData
+00 06 00 00 # idata PointerToRawData
+00 00 00 00 # relocs
+00 00 00 00 # linenums
+00 00 # nrel
+00 00 # nline
+40 00 00 c0 # INITIALIZED_DATA | READ | WRITE
+# --- zero pad 104 bytes to 0x0200: start of .text ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+# [_start @ file 0x0200]
+48 83 e4 f0                            # 0x0200: and rsp, -16
+48 81 ec 80 08 00 00                   # 0x0204: sub rsp, 0x880 (< 4KB guard page)
+48 89 e5                               # 0x020b: mov rbp, rsp
+ff 15 4c 10 00 00 # 0x020e: call GetCommandLineA
+49 89 c6                               # 0x0214: mov r14, rax (cli cursor)
+e8 05 02 00 00 # 0x0217: skip argv[0]
+48 85 c0                               # 0x021c: test rax, rax
+0f 84 6b 02 00 00 # 0x021f: missing argv[0]
+e8 f7 01 00 00 # 0x0225: get argv[1] = input path
+48 85 c0                               # 0x022a: test rax, rax
+0f 84 5d 02 00 00 # 0x022d: missing input path
+49 89 c4                               # 0x0233: mov r12, rax
+e8 e6 01 00 00 # 0x0236: get argv[2] = output path
+48 85 c0                               # 0x023b: test rax, rax
+0f 84 4c 02 00 00 # 0x023e: missing output path
+49 89 c5                               # 0x0244: mov r13, rax
+4c 89 e1                               # 0x0247: mov rcx, r12
+ba 00 00 00 80                         # 0x024a: mov edx, GENERIC_READ
+41 b8 01 00 00 00                      # 0x024f: mov r8d, FILE_SHARE_READ
+45 31 c9                               # 0x0255: xor r9d, r9d
+48 c7 44 24 20 03 00 00 00             # 0x0258: mov qword [rsp+0x20], OPEN_EXISTING
+48 c7 44 24 28 80 00 00 00             # 0x0261: mov qword [rsp+0x28], FILE_ATTRIBUTE_NORMAL
+48 c7 44 24 30 00 00 00 00             # 0x026a: mov qword [rsp+0x30], 0
+ff 15 ef 0f 00 00 # 0x0273: open input
+48 83 f8 ff                            # 0x0279: cmp rax, -1
+0f 84 0d 02 00 00 # 0x027d: open input failed
+49 89 c4                               # 0x0283: mov r12, rax (in_handle)
+4c 89 e9                               # 0x0286: mov rcx, r13
+ba 00 00 00 40                         # 0x0289: mov edx, GENERIC_WRITE
+45 31 c0                               # 0x028e: xor r8d, r8d
+45 31 c9                               # 0x0291: xor r9d, r9d
+48 c7 44 24 20 02 00 00 00             # 0x0294: mov qword [rsp+0x20], CREATE_ALWAYS
+48 c7 44 24 28 80 00 00 00             # 0x029d: mov qword [rsp+0x28], FILE_ATTRIBUTE_NORMAL
+48 c7 44 24 30 00 00 00 00             # 0x02a6: mov qword [rsp+0x30], 0
+ff 15 b3 0f 00 00 # 0x02af: create output
+48 83 f8 ff                            # 0x02b5: cmp rax, -1
+0f 84 d1 01 00 00 # 0x02b9: create output failed
+49 89 c5                               # 0x02bf: mov r13, rax (out_handle)
+45 31 f6                               # 0x02c2: xor r14d, r14d (in_pos = 0)
+45 31 ff                               # 0x02c5: xor r15d, r15d (in_len = 0)
+31 db                                  # 0x02c8: xor ebx, ebx (out_len = 0)
+31 f6                                  # 0x02ca: xor esi, esi (state: bit0=comment, bit1=have_hi)
+31 ff                                  # 0x02cc: xor edi, edi (hi_nibble = 0)
+# [main_loop @ file 0x02ce]
+4d 39 fe                               # 0x02ce: cmp r14, r15
+0f 82 38 00 00 00 # 0x02d1: jb have_byte
+4c 89 e1                               # 0x02d7: mov rcx, r12
+48 8d 55 50                            # 0x02da: lea rdx, [rbp+0x50]
+41 b8 00 04 00 00                      # 0x02de: mov r8d, 1024
+4c 8d 4d 40                            # 0x02e4: lea r9, [rbp+0x40]
+48 c7 44 24 20 00 00 00 00             # 0x02e8: mov qword [rsp+0x20], 0
+ff 15 79 0f 00 00 # 0x02f1: read chunk
+85 c0                                  # 0x02f7: test eax, eax
+0f 84 9c 01 00 00 # 0x02f9: ReadFile failed
+44 8b 7d 40                            # 0x02ff: mov r15d, [rbp+0x40]
+45 31 f6                               # 0x0303: xor r14d, r14d
+4d 85 ff                               # 0x0306: test r15, r15
+0f 84 ad 00 00 00 # 0x0309: EOF
+# [have_byte @ file 0x030f]
+42 0f b6 44 35 50                      # 0x030f: movzx eax, byte [rbp+r14+0x50]
+49 ff c6                               # 0x0315: inc r14
+40 f6 c6 01                            # 0x0318: test sil, 1 (in_comment?)
+0f 84 10 00 00 00 # 0x031c: jz not_comment
+3c 0a                                  # 0x0322: cmp al, LF
+0f 85 a4 ff ff ff # 0x0324: stay in comment
+83 e6 fe                               # 0x032a: and esi, ~1
+e9 9c ff ff ff # 0x032d: jmp main_loop
+# [not_comment @ file 0x0332]
+3c 23                                  # 0x0332: cmp al, '#'
+0f 84 7a 00 00 00 # 0x0334: 
+3c 3b                                  # 0x033a: cmp al, ';'
+0f 84 72 00 00 00 # 0x033c: 
+3c 20                                  # 0x0342: cmp al, 0x20
+0f 86 84 ff ff ff # 0x0344: skip whitespace
+3c 30                                  # 0x034a: cmp al, '0'
+0f 82 49 01 00 00 # 0x034c: invalid char
+3c 39                                  # 0x0352: cmp al, '9'
+0f 87 07 00 00 00 # 0x0354: alpha hex
+2c 30                                  # 0x035a: sub al, '0'
+e9 14 00 00 00 # 0x035c: 
+# [hex_alpha @ file 0x0361]
+0c 20                                  # 0x0361: or al, 0x20 (fold A-F -> a-f)
+3c 61                                  # 0x0363: cmp al, 'a'
+0f 82 30 01 00 00 # 0x0365: 
+3c 66                                  # 0x036b: cmp al, 'f'
+0f 87 28 01 00 00 # 0x036d: 
+2c 57                                  # 0x0373: sub al, 0x57 ('a'-10)
+# [got_nibble @ file 0x0375]
+40 f6 c6 02                            # 0x0375: test sil, 2 (have_hi?)
+0f 85 0b 00 00 00 # 0x0379: 
+0f b6 f8                               # 0x037f: movzx edi, al
+83 ce 02                               # 0x0382: or esi, 2
+e9 44 ff ff ff # 0x0385: 
+# [got_lo @ file 0x038a]
+c1 e7 04                               # 0x038a: shl edi, 4
+09 c7                                  # 0x038d: or edi, eax
+83 e6 fd                               # 0x038f: and esi, ~2
+40 88 bc 1d 50 04 00 00                # 0x0392: mov [rbp+rbx+0x450], dil
+48 ff c3                               # 0x039a: inc rbx
+48 81 fb 00 04 00 00                   # 0x039d: cmp rbx, 1024
+0f 82 24 ff ff ff # 0x03a4: 
+e8 3f 00 00 00 # 0x03aa: call flush_out
+e9 1a ff ff ff # 0x03af: 
+# [enter_comment @ file 0x03b4]
+83 ce 01                               # 0x03b4: or esi, 1
+e9 12 ff ff ff # 0x03b7: 
+# [eof @ file 0x03bc]
+40 f6 c6 02                            # 0x03bc: test sil, 2 (dangling odd nibble?)
+0f 85 d5 00 00 00 # 0x03c0: 
+48 85 db                               # 0x03c6: test rbx, rbx
+0f 84 05 00 00 00 # 0x03c9: 
+e8 1a 00 00 00 # 0x03cf: 
+# [close_all @ file 0x03d4]
+4c 89 e1                               # 0x03d4: mov rcx, r12
+ff 15 a3 0e 00 00 # 0x03d7: close input
+4c 89 e9                               # 0x03dd: mov rcx, r13
+ff 15 9a 0e 00 00 # 0x03e0: close output
+31 c9                                  # 0x03e6: xor ecx, ecx
+ff 15 9a 0e 00 00 # 0x03e8: ExitProcess(0)
+# [flush_out @ file 0x03ee]
+48 83 ec 38                            # 0x03ee: sub rsp, 0x38 (keep 16B align after call)
+4c 89 e9                               # 0x03f2: mov rcx, r13
+48 8d 95 50 04 00 00                   # 0x03f5: lea rdx, [rbp+0x450]
+41 89 d8                               # 0x03fc: mov r8d, ebx
+4c 8d 4d 40                            # 0x03ff: lea r9, [rbp+0x40]
+48 c7 44 24 20 00 00 00 00             # 0x0403: mov qword [rsp+0x20], 0
+ff 15 66 0e 00 00 # 0x040c: WriteFile
+85 c0                                  # 0x0412: test eax, eax
+0f 84 81 00 00 00 # 0x0414: 
+31 db                                  # 0x041a: xor ebx, ebx
+48 83 c4 38                            # 0x041c: add rsp, 0x38
+c3                                     # 0x0420: ret
+# [next_arg @ file 0x0421]
+41 8a 06                               # 0x0421: mov al, [r14]
+84 c0                                  # 0x0424: test al, al
+0f 84 61 00 00 00 # 0x0426: 
+3c 20                                  # 0x042c: cmp al, 0x20
+0f 87 08 00 00 00 # 0x042e: 
+49 ff c6                               # 0x0434: inc r14
+e9 e5 ff ff ff # 0x0437: 
+# [na_start @ file 0x043c]
+3c 22                                  # 0x043c: cmp al, DQUOTE
+0f 85 22 00 00 00 # 0x043e: 
+49 ff c6                               # 0x0444: inc r14
+4c 89 f0                               # 0x0447: mov rax, r14
+# [na_qloop @ file 0x044a]
+41 8a 0e                               # 0x044a: mov cl, [r14]
+84 c9                                  # 0x044d: test cl, cl
+0f 84 37 00 00 00 # 0x044f: 
+80 f9 22                               # 0x0455: cmp cl, DQUOTE (0x22)
+0f 84 27 00 00 00 # 0x0458: 
+49 ff c6                               # 0x045e: inc r14
+e9 e4 ff ff ff # 0x0461: 
+# [na_unquoted @ file 0x0466]
+4c 89 f0                               # 0x0466: mov rax, r14
+# [na_uloop @ file 0x0469]
+41 8a 0e                               # 0x0469: mov cl, [r14]
+84 c9                                  # 0x046c: test cl, cl
+0f 84 18 00 00 00 # 0x046e: 
+80 f9 20                               # 0x0474: cmp cl, 0x20
+0f 86 08 00 00 00 # 0x0477: 
+49 ff c6                               # 0x047d: inc r14
+e9 e4 ff ff ff # 0x0480: 
+# [na_term @ file 0x0485]
+41 c6 06 00                            # 0x0485: mov byte [r14], 0
+49 ff c6                               # 0x0489: inc r14
+# [na_ret @ file 0x048c]
+c3                                     # 0x048c: ret
+# [na_none @ file 0x048d]
+31 c0                                  # 0x048d: xor eax, eax
+c3                                     # 0x048f: ret
+# [die2 @ file 0x0490]
+b9 02 00 00 00                         # 0x0490: mov ecx, 2
+ff 15 ed 0d 00 00 # 0x0495: ExitProcess(2)
+# [die3 @ file 0x049b]
+b9 03 00 00 00                         # 0x049b: mov ecx, 3
+ff 15 e2 0d 00 00 # 0x04a0: ExitProcess(3)
+# --- zero pad 346 bytes to 0x0600: end of .text, start of .idata ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00
+28 20 00 00 # ILT RVA
+00 00 00 00 # TimeDateStamp
+00 00 00 00 # ForwarderChain
+98 20 00 00 # Name RVA (KERNEL32.dll)
+60 20 00 00 # IAT RVA
+00 00 00 00 # Null descriptor
+00 00 00 00 # Null descriptor
+00 00 00 00 # Null descriptor
+00 00 00 00 # Null descriptor
+00 00 00 00 # Null descriptor
+a6 20 00 00 00 00 00 00 # ILT[0] GetCommandLineA
+b8 20 00 00 00 00 00 00 # ILT[1] CreateFileA
+c6 20 00 00 00 00 00 00 # ILT[2] ReadFile
+d2 20 00 00 00 00 00 00 # ILT[3] WriteFile
+de 20 00 00 00 00 00 00 # ILT[4] CloseHandle
+ec 20 00 00 00 00 00 00 # ILT[5] ExitProcess
+00 00 00 00 00 00 00 00 # ILT null
+# [IAT_GetCommandLineA @ file 0x0660]
+a6 20 00 00 00 00 00 00 # IAT[0] GetCommandLineA
+# [IAT_CreateFileA @ file 0x0668]
+b8 20 00 00 00 00 00 00 # IAT[1] CreateFileA
+# [IAT_ReadFile @ file 0x0670]
+c6 20 00 00 00 00 00 00 # IAT[2] ReadFile
+# [IAT_WriteFile @ file 0x0678]
+d2 20 00 00 00 00 00 00 # IAT[3] WriteFile
+# [IAT_CloseHandle @ file 0x0680]
+de 20 00 00 00 00 00 00 # IAT[4] CloseHandle
+# [IAT_ExitProcess @ file 0x0688]
+ec 20 00 00 00 00 00 00 # IAT[5] ExitProcess
+00 00 00 00 00 00 00 00 # IAT null
+4b 45 52 4e 45 4c 33 32 2e 64 6c 6c 00 00 # KERNEL32.dll
+00 00 # hint
+47 65 74 43 6f 6d 6d 61 6e 64 4c 69 6e 65 41 00 # GetCommandLineA
+00 00 # hint
+43 72 65 61 74 65 46 69 6c 65 41 00 # CreateFileA
+00 00 # hint
+52 65 61 64 46 69 6c 65 00 00 # ReadFile
+00 00 # hint
+57 72 69 74 65 46 69 6c 65 00 # WriteFile
+00 00 # hint
+43 6c 6f 73 65 48 61 6e 64 6c 65 00 # CloseHandle
+00 00 # hint
+45 78 69 74 50 72 6f 63 65 73 73 00 # ExitProcess
+# --- zero pad 262 bytes to 0x0800: end of .idata / PE image (2048 bytes) ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00

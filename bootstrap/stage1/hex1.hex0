@@ -1,0 +1,657 @@
+# RuneSys Stage-1 Bootstrap Assembler: hex1 (2-pass symbolic x86-64/PE32+ assembler)
+# Usage: hex1.exe <input.hex1> <output.bin>
+# Directives: :lbl  %rel32  &vaddr  !fileoff  =v <hex>  =p <hex>  =d <A> <B>  "ascii"  <hex>
+4d 5a                                  # 0x0000: MZ
+# --- zero pad 58 bytes to 0x003c: DOS pad ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00
+40 00 00 00 # e_lfanew
+50 45 00 00                            # 0x0040: PE
+64 86 # AMD64
+02 00 # 2 sections
+00 00 00 00 # TimeDateStamp
+00 00 00 00 # symtab
+00 00 00 00 # nsyms
+f0 00 # OptHdr size
+22 00 # EXEC | LARGE_ADDR
+0b 02 # PE32+
+01 00                                  # 0x005a: linker 1.0
+00 08 00 00 # SizeOfCode
+00 02 00 00 # SizeOfInitData
+00 00 00 00 # SizeOfUninitData
+00 10 00 00 # EntryPoint
+00 10 00 00 # BaseOfCode
+00 00 00 40 01 00 00 00 # ImageBase
+00 10 00 00 # SectionAlign
+00 02 00 00 # FileAlign
+06 00 # OSMaj
+00 00 # OSMin
+00 00 # ImgMaj
+00 00 # ImgMin
+06 00 # SubMaj
+00 00 # SubMin
+00 00 00 00 # Win32Ver
+00 30 00 00 # SizeOfImage
+00 02 00 00 # SizeOfHeaders
+00 00 00 00 # CheckSum
+03 00 # WINDOWS_CUI
+60 01 # HIGH_ENTROPY_VA | DYNAMIC_BASE | NX_COMPAT
+00 00 10 00 00 00 00 00 # StackReserve
+00 40 00 00 00 00 00 00 # StackCommit
+00 00 10 00 00 00 00 00 # HeapReserve
+00 40 00 00 00 00 00 00 # HeapCommit
+00 00 00 00 # LoaderFlags
+10 00 00 00 # NumRvaAndSizes
+00 00 00 00 00 00 00 00 # DD[0]
+00 20 00 00 # DD[1] Import RVA
+28 00 00 00 # DD[1] Import Size
+00 00 00 00 00 00 00 00 # DD[2]
+00 00 00 00 00 00 00 00 # DD[3]
+00 00 00 00 00 00 00 00 # DD[4]
+00 00 00 00 00 00 00 00 # DD[5]
+00 00 00 00 00 00 00 00 # DD[6]
+00 00 00 00 00 00 00 00 # DD[7]
+00 00 00 00 00 00 00 00 # DD[8]
+00 00 00 00 00 00 00 00 # DD[9]
+00 00 00 00 00 00 00 00 # DD[10]
+00 00 00 00 00 00 00 00 # DD[11]
+70 20 00 00 # DD[12] IAT RVA
+40 00 00 00 # DD[12] IAT Size
+00 00 00 00 00 00 00 00 # DD[13]
+00 00 00 00 00 00 00 00 # DD[14]
+00 00 00 00 00 00 00 00 # DD[15]
+2e 74 65 78 74 00 # .text
+00 00                                  # 0x014e: pad
+00 08 00 00 # text VSize
+00 10 00 00 # text RVA
+00 08 00 00 # text RawSize
+00 02 00 00 # text RawPtr
+00 00 00 00 # rel
+00 00 00 00 # ln
+00 00 # nr
+00 00 # nl
+20 00 00 60 # CODE | EXEC | READ
+2e 69 64 61 74 61 00 # .idata
+00                                     # 0x0177: pad
+22 01 00 00 # idata VSize
+00 20 00 00 # idata RVA
+00 02 00 00 # idata RawSize
+00 0a 00 00 # idata RawPtr
+00 00 00 00 # rel
+00 00 00 00 # ln
+00 00 # nr
+00 00 # nl
+40 00 00 c0 # DATA | READ | WRITE
+# --- zero pad 104 bytes to 0x0200: start of .text ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+# [_start @ file 0x0200]
+48 83 e4 f0                            # 0x0200: and rsp, -16
+48 81 ec 00 02 00 00                   # 0x0204: sub rsp, 0x200
+48 89 e5                               # 0x020b: mov rbp, rsp
+ff 15 5c 10 00 00 # 0x020e: GetCommandLineA
+49 89 c4                               # 0x0214: mov r12, rax
+e8 cc 06 00 00 # 0x0217: skip argv[0]
+48 85 c0                               # 0x021c: test rax, rax
+0f 84 36 07 00 00 # 0x021f: 
+e8 be 06 00 00 # 0x0225: get input path
+48 85 c0                               # 0x022a: test rax, rax
+0f 84 28 07 00 00 # 0x022d: 
+48 89 45 40                            # 0x0233: mov [rbp+0x40], rax
+e8 ac 06 00 00 # 0x0237: get output path
+48 85 c0                               # 0x023c: test rax, rax
+0f 84 16 07 00 00 # 0x023f: 
+48 89 45 48                            # 0x0245: mov [rbp+0x48], rax
+31 c9                                  # 0x0249: xor ecx, ecx
+ba 00 00 40 00                         # 0x024b: mov edx, 4MB
+41 b8 00 30 00 00                      # 0x0250: mov r8d, 0x3000
+41 b9 04 00 00 00                      # 0x0256: mov r9d, 4
+ff 15 16 10 00 00 # 0x025c: alloc in_buf
+48 85 c0                               # 0x0262: 
+0f 84 f0 06 00 00 # 0x0265: 
+48 89 45 60                            # 0x026b: in_buf
+31 c9                                  # 0x026f: 
+ba 00 00 40 00                         # 0x0271: 4MB
+41 b8 00 30 00 00                      # 0x0276: 
+41 b9 04 00 00 00                      # 0x027c: 
+ff 15 f0 0f 00 00 # 0x0282: alloc out_buf
+48 85 c0                               # 0x0288: 
+0f 84 ca 06 00 00 # 0x028b: 
+48 89 45 68                            # 0x0291: out_buf
+31 c9                                  # 0x0295: 
+ba 00 00 10 00                         # 0x0297: 1MB
+41 b8 00 30 00 00                      # 0x029c: 
+41 b9 04 00 00 00                      # 0x02a2: 
+ff 15 ca 0f 00 00 # 0x02a8: alloc sym_tab
+48 85 c0                               # 0x02ae: 
+0f 84 a4 06 00 00 # 0x02b1: 
+48 89 45 70                            # 0x02b7: sym_tab
+48 8b 4d 40                            # 0x02bb: in_path
+ba 00 00 00 80                         # 0x02bf: GENERIC_READ
+41 b8 01 00 00 00                      # 0x02c4: FILE_SHARE_READ
+45 31 c9                               # 0x02ca: NULL
+48 c7 44 24 20 03 00 00 00             # 0x02cd: OPEN_EXISTING
+48 c7 44 24 28 80 00 00 00             # 0x02d6: FILE_ATTRIBUTE_NORMAL
+48 c7 44 24 30 00 00 00 00             # 0x02df: NULL
+ff 15 92 0f 00 00 # 0x02e8: open input
+48 83 f8 ff                            # 0x02ee: 
+0f 84 63 06 00 00 # 0x02f2: 
+48 89 45 50                            # 0x02f8: in_handle
+48 c7 45 78 00 00 00 00                # 0x02fc: in_len = 0
+# [read_loop @ file 0x0304]
+48 8b 4d 50                            # 0x0304: in_handle
+48 8b 55 60                            # 0x0308: in_buf
+48 03 55 78                            # 0x030c: in_buf + in_len
+41 b8 00 00 40 00                      # 0x0310: 4MB
+44 2b 45 78                            # 0x0316: sub r8d, [rbp+0x78] (remaining)
+0f 86 3b 06 00 00 # 0x031a: file > 4MB
+4c 8d 8d 80 00 00 00                   # 0x0320: lea r9, [rbp+0x80]
+48 c7 44 24 20 00 00 00 00             # 0x0327: NULL
+ff 15 52 0f 00 00 # 0x0330: ReadFile
+85 c0                                  # 0x0336: 
+0f 84 1d 06 00 00 # 0x0338: 
+8b 85 80 00 00 00                      # 0x033e: eax = bytes_read
+85 c0                                  # 0x0344: 
+0f 84 09 00 00 00 # 0x0346: 
+48 01 45 78                            # 0x034c: in_len += bytes_read
+e9 af ff ff ff # 0x0350: 
+# [read_done @ file 0x0355]
+48 8b 4d 50                            # 0x0355: 
+ff 15 39 0f 00 00 # 0x0359: close input
+48 c7 85 88 00 00 00 00 00 00 00       # 0x035f: sym_count = 0
+48 c7 85 90 00 00 00 00 00 00 00       # 0x036a: pass = 0
+48 8b 5d 68                            # 0x0375: rbx = out_buf
+48 8b 75 70                            # 0x0379: rsi = sym_tab
+# [pass_start @ file 0x037d]
+4c 8b 65 60                            # 0x037d: r12 = in_buf
+4d 89 e5                               # 0x0381: r13 = in_buf
+4c 03 6d 78                            # 0x0384: r13 = in_buf + in_len
+45 31 f6                               # 0x0388: r14 = cur_file_off = 0
+45 31 ff                               # 0x038b: r15 = cur_vaddr = 0
+# [tok_loop @ file 0x038e]
+e8 be 03 00 00 # 0x038e: read next token into [rbp+0x100], rcx=len, al=kind(0=eof,1=word,2=str)
+84 c0                                  # 0x0393: test al, al
+0f 84 21 03 00 00 # 0x0395: 
+3c 02                                  # 0x039b: cmp al, 2 (quoted string)
+0f 84 84 00 00 00 # 0x039d: 
+48 8d bd 00 01 00 00                   # 0x03a3: lea rdi, [rbp+0x100]
+8a 07                                  # 0x03aa: mov al, [rdi] (first char)
+3c 3a                                  # 0x03ac: cmp al, ':' (label def)
+0f 84 ae 00 00 00 # 0x03ae: 
+3c 25                                  # 0x03b4: cmp al, '%' (rel32)
+0f 84 3c 01 00 00 # 0x03b6: 
+3c 26                                  # 0x03bc: cmp al, '&' (vaddr32)
+0f 84 3e 01 00 00 # 0x03be: 
+3c 21                                  # 0x03c4: cmp al, '!' (fileoff32)
+0f 84 40 01 00 00 # 0x03c6: 
+3c 3d                                  # 0x03cc: cmp al, '=' (directive)
+0f 84 bc 01 00 00 # 0x03ce: 
+f6 c1 01                               # 0x03d4: test cl, 1
+0f 85 9f 05 00 00 # 0x03d7: odd hex token
+48 85 c9                               # 0x03dd: 
+0f 84 a8 ff ff ff # 0x03e0: 
+# [hex_emit_loop @ file 0x03e6]
+8a 07                                  # 0x03e6: hi char
+e8 9f 04 00 00 # 0x03e8: 
+c1 e0 04                               # 0x03ed: shl eax, 4
+89 c2                                  # 0x03f0: mov edx, eax
+8a 47 01                               # 0x03f2: lo char
+e8 92 04 00 00 # 0x03f5: 
+09 d0                                  # 0x03fa: or eax, edx
+48 83 bd 90 00 00 00 00                # 0x03fc: cmp qword [rbp+0x90], 0
+0f 84 04 00 00 00 # 0x0404: 
+42 88 04 33                            # 0x040a: mov [rbx+r14], al
+# [he_skip_w @ file 0x040e]
+49 ff c6                               # 0x040e: inc r14 (file_off)
+49 ff c7                               # 0x0411: inc r15 (vaddr)
+48 83 c7 02                            # 0x0414: add rdi, 2
+48 83 e9 02                            # 0x0418: sub rcx, 2
+0f 85 c4 ff ff ff # 0x041c: 
+e9 67 ff ff ff # 0x0422: 
+# [tok_str @ file 0x0427]
+48 85 c9                               # 0x0427: 
+0f 84 5e ff ff ff # 0x042a: 
+48 8d bd 00 01 00 00                   # 0x0430: lea rdi, [rbp+0x100]
+# [str_emit_loop @ file 0x0437]
+8a 07                                  # 0x0437: 
+48 83 bd 90 00 00 00 00                # 0x0439: pass == 0?
+0f 84 04 00 00 00 # 0x0441: 
+42 88 04 33                            # 0x0447: mov [rbx+r14], al
+# [se_skip @ file 0x044b]
+49 ff c6                               # 0x044b: inc r14
+49 ff c7                               # 0x044e: inc r15
+48 ff c7                               # 0x0451: inc rdi
+48 ff c9                               # 0x0454: dec rcx
+0f 85 da ff ff ff # 0x0457: 
+e9 2c ff ff ff # 0x045d: 
+# [tok_label @ file 0x0462]
+48 83 e9 01                            # 0x0462: sub rcx, 1 (skip ':')
+0f 86 10 05 00 00 # 0x0466: empty label
+48 83 f9 30                            # 0x046c: cmp rcx, 48
+0f 87 06 05 00 00 # 0x0470: label too long
+48 83 bd 90 00 00 00 00                # 0x0476: only record in pass 0
+0f 85 0a ff ff ff # 0x047e: 
+48 ff c7                               # 0x0484: inc rdi (name start)
+48 89 8d a0 00 00 00                   # 0x0487: save name_len
+48 89 bd a8 00 00 00                   # 0x048e: save name_ptr
+e8 8a 03 00 00 # 0x0495: rax=entry or 0
+48 85 c0                               # 0x049a: 
+0f 85 c3 04 00 00 # 0x049d: duplicate symbol
+48 8b 85 88 00 00 00                   # 0x04a3: sym_count
+48 3d 00 40 00 00                      # 0x04aa: cmp rax, 16384
+0f 83 b0 04 00 00 # 0x04b0: sym_tab full
+48 c1 e0 06                            # 0x04b6: shl rax, 6 (*64)
+48 01 f0                               # 0x04ba: add rax, rsi
+44 89 38                               # 0x04bd: mov [rax+0x00], r15d (vaddr)
+44 89 70 04                            # 0x04c0: mov [rax+0x04], r14d (file_off)
+48 8b 8d a0 00 00 00                   # 0x04c4: name_len
+89 48 08                               # 0x04cb: mov [rax+0x08], ecx
+48 8b bd a8 00 00 00                   # 0x04ce: name_ptr
+48 8d 50 10                            # 0x04d5: lea rdx, [rax+0x10]
+# [lbl_cpy @ file 0x04d9]
+8a 07                                  # 0x04d9: 
+88 02                                  # 0x04db: 
+48 ff c7                               # 0x04dd: 
+48 ff c2                               # 0x04e0: 
+48 ff c9                               # 0x04e3: 
+0f 85 ed ff ff ff # 0x04e6: 
+48 ff 85 88 00 00 00                   # 0x04ec: inc sym_count
+e9 96 fe ff ff # 0x04f3: 
+# [tok_rel32 @ file 0x04f8]
+b8 01 00 00 00                         # 0x04f8: kind = 1 (rel32)
+e9 0f 00 00 00 # 0x04fd: 
+# [tok_vaddr @ file 0x0502]
+b8 02 00 00 00                         # 0x0502: kind = 2 (vaddr)
+e9 05 00 00 00 # 0x0507: 
+# [tok_foff @ file 0x050c]
+b8 03 00 00 00                         # 0x050c: kind = 3 (file_off)
+# [sym_emit_common @ file 0x0511]
+48 83 bd 90 00 00 00 00                # 0x0511: pass 0: just advance 4 bytes
+0f 84 64 00 00 00 # 0x0519: 
+48 89 85 b0 00 00 00                   # 0x051f: save kind
+48 ff c7                               # 0x0526: skip prefix
+48 83 e9 01                            # 0x0529: name_len
+0f 86 3e 04 00 00 # 0x052d: 
+48 89 bd a8 00 00 00                   # 0x0533: save name_ptr
+48 89 8d a0 00 00 00                   # 0x053a: save name_len
+e8 de 02 00 00 # 0x0541: 
+48 85 c0                               # 0x0546: 
+0f 84 22 04 00 00 # 0x0549: unknown symbol
+48 8b 95 b0 00 00 00                   # 0x054f: load kind
+83 fa 01                               # 0x0556: rel32?
+0f 85 0d 00 00 00 # 0x0559: 
+8b 00                                  # 0x055f: eax = sym.vaddr
+44 29 f8                               # 0x0561: sub eax, r15d
+83 e8 04                               # 0x0564: sub eax, 4
+e9 13 00 00 00 # 0x0567: 
+# [se_not_rel @ file 0x056c]
+83 fa 02                               # 0x056c: vaddr?
+0f 85 07 00 00 00 # 0x056f: 
+8b 00                                  # 0x0575: eax = sym.vaddr
+e9 03 00 00 00 # 0x0577: 
+# [se_foff @ file 0x057c]
+8b 40 04                               # 0x057c: eax = sym.file_off
+# [se_write4 @ file 0x057f]
+42 89 04 33                            # 0x057f: mov [rbx+r14], eax
+# [sym_adv4 @ file 0x0583]
+49 83 c6 04                            # 0x0583: r14 += 4
+49 83 c7 04                            # 0x0587: r15 += 4
+e9 fe fd ff ff # 0x058b: 
+# [tok_dir @ file 0x0590]
+48 83 f9 02                            # 0x0590: cmp rcx, 2
+0f 85 e2 03 00 00 # 0x0594: 
+8a 47 01                               # 0x059a: al = directive letter
+3c 76                                  # 0x059d: cmp al, 'v'
+0f 84 15 00 00 00 # 0x059f: 
+3c 70                                  # 0x05a5: cmp al, 'p'
+0f 84 27 00 00 00 # 0x05a7: 
+3c 64                                  # 0x05ad: cmp al, 'd'
+0f 84 6a 00 00 00 # 0x05af: 
+e9 c2 03 00 00 # 0x05b5: 
+# [dir_v @ file 0x05ba]
+e8 92 01 00 00 # 0x05ba: arg = hex vaddr
+3c 01                                  # 0x05bf: 
+0f 85 b5 03 00 00 # 0x05c1: 
+e8 eb 02 00 00 # 0x05c7: rax = vaddr
+49 89 c7                               # 0x05cc: mov r15, rax
+e9 ba fd ff ff # 0x05cf: 
+# [dir_p @ file 0x05d4]
+e8 78 01 00 00 # 0x05d4: arg = power-of-2 align
+3c 01                                  # 0x05d9: 
+0f 85 9b 03 00 00 # 0x05db: 
+e8 d1 02 00 00 # 0x05e1: rax = align
+48 85 c0                               # 0x05e6: 
+0f 84 8d 03 00 00 # 0x05e9: 
+48 ff c8                               # 0x05ef: dec rax (mask = align - 1)
+48 89 c1                               # 0x05f2: rcx = mask
+# [dp_loop @ file 0x05f5]
+4c 89 f0                               # 0x05f5: mov rax, r14
+48 21 c8                               # 0x05f8: and rax, rcx
+0f 84 8d fd ff ff # 0x05fb: aligned!
+48 83 bd 90 00 00 00 00                # 0x0601: pass 0?
+0f 84 05 00 00 00 # 0x0609: 
+42 c6 04 33 00                         # 0x060f: mov byte [rbx+r14], 0
+# [dp_skip @ file 0x0614]
+49 ff c6                               # 0x0614: inc r14
+49 ff c7                               # 0x0617: inc r15
+e9 d6 ff ff ff # 0x061a: 
+# [dir_d @ file 0x061f]
+e8 2d 01 00 00 # 0x061f: symA
+3c 01                                  # 0x0624: 
+0f 85 50 03 00 00 # 0x0626: 
+48 83 bd 90 00 00 00 00                # 0x062c: pass 0: skip symB & advance 4
+0f 85 12 00 00 00 # 0x0634: 
+e8 12 01 00 00 # 0x063a: skip symB
+3c 01                                  # 0x063f: 
+0f 85 35 03 00 00 # 0x0641: 
+e9 37 ff ff ff # 0x0647: 
+# [dd_p1 @ file 0x064c]
+48 8d bd 00 01 00 00                   # 0x064c: name_ptr = [rbp+0x100]
+48 89 bd a8 00 00 00                   # 0x0653: 
+48 89 8d a0 00 00 00                   # 0x065a: 
+e8 be 01 00 00 # 0x0661: 
+48 85 c0                               # 0x0666: 
+0f 84 02 03 00 00 # 0x0669: 
+8b 40 04                               # 0x066f: eax = symA.file_off
+89 85 b8 00 00 00                      # 0x0672: save symA.file_off
+e8 d4 00 00 00 # 0x0678: symB
+3c 01                                  # 0x067d: 
+0f 85 f7 02 00 00 # 0x067f: 
+48 8d bd 00 01 00 00                   # 0x0685: name_ptr = [rbp+0x100]
+48 89 bd a8 00 00 00                   # 0x068c: 
+48 89 8d a0 00 00 00                   # 0x0693: 
+e8 85 01 00 00 # 0x069a: 
+48 85 c0                               # 0x069f: 
+0f 84 c9 02 00 00 # 0x06a2: 
+8b 50 04                               # 0x06a8: edx = symB.file_off
+8b 85 b8 00 00 00                      # 0x06ab: eax = symA.file_off
+29 d0                                  # 0x06b1: sub eax, edx
+42 89 04 33                            # 0x06b3: mov [rbx+r14], eax
+e9 c7 fe ff ff # 0x06b7: 
+# [pass_end @ file 0x06bc]
+48 83 bd 90 00 00 00 00                # 0x06bc: was pass 0?
+0f 85 10 00 00 00 # 0x06c4: 
+48 c7 85 90 00 00 00 01 00 00 00       # 0x06ca: pass = 1
+e9 a3 fc ff ff # 0x06d5: 
+# [write_output @ file 0x06da]
+48 8b 4d 48                            # 0x06da: out_path
+ba 00 00 00 40                         # 0x06de: GENERIC_WRITE
+45 31 c0                               # 0x06e3: 0
+45 31 c9                               # 0x06e6: NULL
+48 c7 44 24 20 02 00 00 00             # 0x06e9: CREATE_ALWAYS
+48 c7 44 24 28 80 00 00 00             # 0x06f2: FILE_ATTRIBUTE_NORMAL
+48 c7 44 24 30 00 00 00 00             # 0x06fb: NULL
+ff 15 76 0b 00 00 # 0x0704: create output
+48 83 f8 ff                            # 0x070a: 
+0f 84 47 02 00 00 # 0x070e: 
+48 89 45 58                            # 0x0714: out_handle
+48 89 c1                               # 0x0718: rcx = out_handle
+48 89 da                               # 0x071b: rdx = out_buf
+45 89 f0                               # 0x071e: r8d = cur_file_off
+4c 8d 8d 80 00 00 00                   # 0x0721: r9 = &bytes_rw
+48 c7 44 24 20 00 00 00 00             # 0x0728: NULL
+ff 15 59 0b 00 00 # 0x0731: write output
+85 c0                                  # 0x0737: 
+0f 84 1c 02 00 00 # 0x0739: 
+48 8b 4d 58                            # 0x073f: 
+ff 15 4f 0b 00 00 # 0x0743: close output
+31 c9                                  # 0x0749: 
+ff 15 4f 0b 00 00 # 0x074b: ExitProcess(0)
+# [read_tok @ file 0x0751]
+4d 39 ec                               # 0x0751: cmp r12, r13
+0f 83 c5 00 00 00 # 0x0754: 
+41 8a 04 24                            # 0x075a: mov al, [r12]
+3c 23                                  # 0x075e: cmp al, '#'
+0f 84 18 00 00 00 # 0x0760: 
+3c 3b                                  # 0x0766: cmp al, ';'
+0f 84 10 00 00 00 # 0x0768: 
+3c 20                                  # 0x076e: cmp al, 0x20
+0f 87 25 00 00 00 # 0x0770: 
+49 ff c4                               # 0x0776: inc r12
+e9 d3 ff ff ff # 0x0779: 
+# [rt_cmt @ file 0x077e]
+4d 39 ec                               # 0x077e: cmp r12, r13
+0f 83 98 00 00 00 # 0x0781: 
+41 8a 04 24                            # 0x0787: mov al, [r12]
+49 ff c4                               # 0x078b: inc r12
+3c 0a                                  # 0x078e: cmp al, LF
+0f 85 e8 ff ff ff # 0x0790: 
+e9 b6 ff ff ff # 0x0796: 
+# [rt_begin @ file 0x079b]
+48 8d bd 00 01 00 00                   # 0x079b: rdi = tok_buf
+31 c9                                  # 0x07a2: rcx = 0
+3c 22                                  # 0x07a4: cmp al, DQUOTE
+0f 85 33 00 00 00 # 0x07a6: 
+49 ff c4                               # 0x07ac: skip opening quote
+# [rt_sloop @ file 0x07af]
+4d 39 ec                               # 0x07af: 
+0f 83 c4 01 00 00 # 0x07b2: unterminated string
+41 8a 04 24                            # 0x07b8: 
+49 ff c4                               # 0x07bc: 
+3c 22                                  # 0x07bf: 
+0f 84 15 00 00 00 # 0x07c1: 
+48 83 f9 7e                            # 0x07c7: cmp rcx, 126
+0f 83 ab 01 00 00 # 0x07cb: string tok too long
+88 04 0f                               # 0x07d1: mov [rdi+rcx], al
+48 ff c1                               # 0x07d4: inc rcx
+e9 d3 ff ff ff # 0x07d7: 
+# [rt_sdone @ file 0x07dc]
+b0 02                                  # 0x07dc: mov al, 2 (str)
+c3                                     # 0x07de: ret
+# [rt_word @ file 0x07df]
+4d 39 ec                               # 0x07df: 
+0f 83 34 00 00 00 # 0x07e2: 
+41 8a 04 24                            # 0x07e8: 
+3c 20                                  # 0x07ec: 
+0f 86 28 00 00 00 # 0x07ee: 
+3c 23                                  # 0x07f4: 
+0f 84 20 00 00 00 # 0x07f6: 
+3c 3b                                  # 0x07fc: 
+0f 84 18 00 00 00 # 0x07fe: 
+48 83 f9 7e                            # 0x0804: cmp rcx, 126
+0f 83 6e 01 00 00 # 0x0808: 
+88 04 0f                               # 0x080e: mov [rdi+rcx], al
+48 ff c1                               # 0x0811: inc rcx
+49 ff c4                               # 0x0814: inc r12
+e9 c3 ff ff ff # 0x0817: 
+# [rt_wdone @ file 0x081c]
+b0 01                                  # 0x081c: mov al, 1 (word)
+c3                                     # 0x081e: ret
+# [rt_eof @ file 0x081f]
+30 c0                                  # 0x081f: xor al, al
+31 c9                                  # 0x0821: xor ecx, ecx
+c3                                     # 0x0823: ret
+# [sym_find @ file 0x0824]
+4c 8b 85 88 00 00 00                   # 0x0824: r8 = sym_count
+45 31 c9                               # 0x082b: r9 = 0 (idx)
+4c 8b 95 a0 00 00 00                   # 0x082e: r10 = name_len
+4c 8b 9d a8 00 00 00                   # 0x0835: r11 = name_ptr
+# [sf_loop @ file 0x083c]
+4d 39 c1                               # 0x083c: cmp r9, r8
+0f 83 44 00 00 00 # 0x083f: 
+4c 89 c8                               # 0x0845: rax = r9
+48 c1 e0 06                            # 0x0848: shl rax, 6
+48 01 f0                               # 0x084c: rax = entry ptr
+8b 48 08                               # 0x084f: ecx = entry.name_len
+4c 39 d1                               # 0x0852: cmp rcx, r10
+0f 85 25 00 00 00 # 0x0855: 
+48 8d 50 10                            # 0x085b: rdx = entry.name
+31 c9                                  # 0x085f: i = 0
+# [sf_cmp @ file 0x0861]
+4c 39 d1                               # 0x0861: cmp rcx, r10
+0f 84 1e 00 00 00 # 0x0864: 
+41 8a 3c 0b                            # 0x086a: mov dil, [r11+rcx]
+40 3a 3c 0a                            # 0x086e: cmp dil, [rdx+rcx] (REX required for dil!)
+0f 85 08 00 00 00 # 0x0872: 
+48 ff c1                               # 0x0878: inc rcx
+e9 e1 ff ff ff # 0x087b: 
+# [sf_next @ file 0x0880]
+49 ff c1                               # 0x0880: inc r9
+e9 b4 ff ff ff # 0x0883: 
+# [sf_found @ file 0x0888]
+c3                                     # 0x0888: ret (rax=entry)
+# [sf_none @ file 0x0889]
+31 c0                                  # 0x0889: xor eax, eax
+c3                                     # 0x088b: ret
+# [hex_nib @ file 0x088c]
+0f b6 c0                               # 0x088c: movzx eax, al
+3c 30                                  # 0x088f: 
+0f 82 e5 00 00 00 # 0x0891: 
+3c 39                                  # 0x0897: 
+0f 87 03 00 00 00 # 0x0899: 
+2c 30                                  # 0x089f: sub al, '0'
+c3                                     # 0x08a1: ret
+# [hn_a @ file 0x08a2]
+0c 20                                  # 0x08a2: fold case
+3c 61                                  # 0x08a4: 
+0f 82 d0 00 00 00 # 0x08a6: 
+3c 66                                  # 0x08ac: 
+0f 87 c8 00 00 00 # 0x08ae: 
+2c 57                                  # 0x08b4: sub al, 'a'-10
+c3                                     # 0x08b6: ret
+# [parse_hex_u64 @ file 0x08b7]
+48 85 c9                               # 0x08b7: 
+0f 84 bc 00 00 00 # 0x08ba: 
+48 8d bd 00 01 00 00                   # 0x08c0: rdi = tok_buf
+45 31 c0                               # 0x08c7: r8 = acc = 0
+# [ph_loop @ file 0x08ca]
+8a 07                                  # 0x08ca: al = [rdi]
+e8 bb ff ff ff # 0x08cc: 
+49 c1 e0 04                            # 0x08d1: shl r8, 4
+49 09 c0                               # 0x08d5: or r8, rax
+48 ff c7                               # 0x08d8: inc rdi
+48 ff c9                               # 0x08db: dec rcx
+0f 85 e6 ff ff ff # 0x08de: 
+4c 89 c0                               # 0x08e4: mov rax, r8
+c3                                     # 0x08e7: ret
+# [next_arg @ file 0x08e8]
+41 8a 04 24                            # 0x08e8: mov al, [r12]
+84 c0                                  # 0x08ec: 
+0f 84 64 00 00 00 # 0x08ee: 
+3c 20                                  # 0x08f4: 
+0f 87 08 00 00 00 # 0x08f6: 
+49 ff c4                               # 0x08fc: 
+e9 e4 ff ff ff # 0x08ff: 
+# [na_start @ file 0x0904]
+3c 22                                  # 0x0904: 
+0f 85 23 00 00 00 # 0x0906: 
+49 ff c4                               # 0x090c: skip quote
+4c 89 e0                               # 0x090f: mov rax, r12
+# [na_q @ file 0x0912]
+41 8a 0c 24                            # 0x0912: mov cl, [r12]
+84 c9                                  # 0x0916: 
+0f 84 39 00 00 00 # 0x0918: 
+80 f9 22                               # 0x091e: cmp cl, DQUOTE
+0f 84 28 00 00 00 # 0x0921: 
+49 ff c4                               # 0x0927: 
+e9 e3 ff ff ff # 0x092a: 
+# [na_unq @ file 0x092f]
+4c 89 e0                               # 0x092f: mov rax, r12
+# [na_u @ file 0x0932]
+41 8a 0c 24                            # 0x0932: 
+84 c9                                  # 0x0936: 
+0f 84 19 00 00 00 # 0x0938: 
+80 f9 20                               # 0x093e: 
+0f 86 08 00 00 00 # 0x0941: 
+49 ff c4                               # 0x0947: 
+e9 e3 ff ff ff # 0x094a: 
+# [na_term @ file 0x094f]
+41 c6 04 24 00                         # 0x094f: NUL
+49 ff c4                               # 0x0954: 
+# [na_ret @ file 0x0957]
+c3                                     # 0x0957: ret
+# [na_none @ file 0x0958]
+31 c0                                  # 0x0958: 
+c3                                     # 0x095a: 
+# [die2 @ file 0x095b]
+b9 02 00 00 00                         # 0x095b: 2
+ff 15 3a 09 00 00 # 0x0960: ExitProcess(2)
+# [die4 @ file 0x0966]
+b9 04 00 00 00                         # 0x0966: 4 (sym dup/full)
+ff 15 2f 09 00 00 # 0x096b: ExitProcess(4)
+# [die5 @ file 0x0971]
+b9 05 00 00 00                         # 0x0971: 5 (sym missing)
+ff 15 24 09 00 00 # 0x0976: ExitProcess(5)
+# [die6 @ file 0x097c]
+b9 06 00 00 00                         # 0x097c: 6 (syntax)
+ff 15 19 09 00 00 # 0x0981: ExitProcess(6)
+# --- zero pad 121 bytes to 0x0a00: end of .text, start of .idata ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00
+30 20 00 00 # ILT RVA
+00 00 00 00 # ts
+00 00 00 00 # fwd
+b0 20 00 00 # Name RVA
+70 20 00 00 # IAT RVA
+00 00 00 00 # null desc
+00 00 00 00 # null desc
+00 00 00 00 # null desc
+00 00 00 00 # null desc
+00 00 00 00 # null desc
+00 00 00 00 00 00 00 00 # pad
+be 20 00 00 00 00 00 00 # ILT GetCommandLineA
+d0 20 00 00 00 00 00 00 # ILT VirtualAlloc
+e0 20 00 00 00 00 00 00 # ILT CreateFileA
+ee 20 00 00 00 00 00 00 # ILT ReadFile
+fa 20 00 00 00 00 00 00 # ILT WriteFile
+06 21 00 00 00 00 00 00 # ILT CloseHandle
+14 21 00 00 00 00 00 00 # ILT ExitProcess
+00 00 00 00 00 00 00 00 # ILT null
+# [IAT_GetCommandLineA @ file 0x0a70]
+be 20 00 00 00 00 00 00 # IAT GetCommandLineA
+# [IAT_VirtualAlloc @ file 0x0a78]
+d0 20 00 00 00 00 00 00 # IAT VirtualAlloc
+# [IAT_CreateFileA @ file 0x0a80]
+e0 20 00 00 00 00 00 00 # IAT CreateFileA
+# [IAT_ReadFile @ file 0x0a88]
+ee 20 00 00 00 00 00 00 # IAT ReadFile
+# [IAT_WriteFile @ file 0x0a90]
+fa 20 00 00 00 00 00 00 # IAT WriteFile
+# [IAT_CloseHandle @ file 0x0a98]
+06 21 00 00 00 00 00 00 # IAT CloseHandle
+# [IAT_ExitProcess @ file 0x0aa0]
+14 21 00 00 00 00 00 00 # IAT ExitProcess
+00 00 00 00 00 00 00 00 # IAT null
+4b 45 52 4e 45 4c 33 32 2e 64 6c 6c 00 00 # KERNEL32.dll
+00 00 # h
+47 65 74 43 6f 6d 6d 61 6e 64 4c 69 6e 65 41 00 # GetCommandLineA
+00 00 # h
+56 69 72 74 75 61 6c 41 6c 6c 6f 63 00 00 # VirtualAlloc
+00 00 # h
+43 72 65 61 74 65 46 69 6c 65 41 00 # CreateFileA
+00 00 # h
+52 65 61 64 46 69 6c 65 00 00 # ReadFile
+00 00 # h
+57 72 69 74 65 46 69 6c 65 00 # WriteFile
+00 00 # h
+43 6c 6f 73 65 48 61 6e 64 6c 65 00 # CloseHandle
+00 00 # h
+45 78 69 74 50 72 6f 63 65 73 73 00 # ExitProcess
+# --- zero pad 222 bytes to 0x0c00: end of hex1.exe (3072 bytes) ---
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00

@@ -1,0 +1,1 @@
+r4 cap[ffi] ext[libSystem.B.dylib:puts,strlen] :u lit[0] bytes[48656c6c6f2052756e6553797300] sptr1 xcall02 xcall12 add34
