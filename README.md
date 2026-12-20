@@ -259,7 +259,6 @@ RuneSys/
 ├── runesys.gbnf                   # LLM 受限解码 GBNF 文法
 ├── RuneSys_Preprint_Paper.pdf     # arXiv 风格学术预印本技术论文
 ├── .gitignore                     # 排除构建产物、可执行文件与本地临时文件
-├── GEMINI.md                      # r1 第二版形式化规范与验收向量
 ├── LICENSE                        # MITNC-1.0 + 商用申请授权：排除 Anthropic, PBC 及其关联方
 ├── compiler/runec.RuneSys         # 自举编译器源码（r3 协议，1,029 fns）
 ├── tools/                         # 2 个纯 r4 原生工具（runec_lsp.rn, runec_registry.rn）
