@@ -1,0 +1,3 @@
+r4
+xm:u lit[0] lit[1] lit[10] lit[48] lit[57] lit[1844674407370955161] lit[5] lit[8] len0 eq(10)2 if(11) ret2 end cell2 cell2 loop load(12) lt(14)(10) brf(15) get0(14) lt(16)5 lt6(16) if(17) ret2 end if(18) ret2 end sub(16)5 load(13) lt7(20) if(21) ret2 end eq(20)7 if(22) lt8(19) if(23) ret2 end end mul(20)4 add(24)(19) store(13)(25) add(14)3 store(12)(27) end load(13) msetlen19 mwq12(29) ret3 lit[0]
+um:u lit[0] lit[1] lit[10] lit[48] cell0 msetlen12 loop load6 rem84 add59 mpush1(10) div84 store6(12) lt2(12) brf(14) end mlen1 cell2 cell(15) loop load(16) load(17) lt(18)(19) brf(20) sub(19)3 mget1(18) mget1(21) mset1(18)(23) mset1(21)(22) add(18)3 store(16)(26) store(17)(21) end ret(15) lit[0]

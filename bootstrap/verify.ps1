@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = "Stop"
+﻿param([switch]$BuildOnly)
+$ErrorActionPreference = "Stop"
 
 # RuneSys Zero-Compiler Bare-Metal Self-Hosting & Multi-ISA Verification Pipeline
 # Uses ZERO external compilers (no cargo, rustc, gcc, clang, cl, link, nasm, masm, csc, or python).
@@ -9,7 +10,10 @@ try {
     . (Join-Path $PSScriptRoot "sim_isa.ps1")
 
     $out = Join-Path $PSScriptRoot "out"
-    if (Test-Path $out) {
+    if ($BuildOnly) {
+        # Keep earlier test evidence and other builds intact.
+        $out = Join-Path $out ("build_" + [guid]::NewGuid().ToString('N'))
+    } elseif (Test-Path $out) {
         try {
             Remove-Item -Recurse -Force $out -ErrorAction Stop
         } catch {
@@ -58,7 +62,7 @@ try {
     $compilerSrc = "compiler\runec.RuneSys"
     $s1 = Join-Path $out "runec_stage1.exe"
     $s2 = Join-Path $out "runec_stage2.exe"
-    $s3 = "runec.exe"
+    $s3 = if ($BuildOnly) { Join-Path $out "runec.exe" } else { "runec.exe" }
     & $runec0Exe build $compilerSrc -o $s1 --allow-cap=cli,fs.r,fs.w,io | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "runec0 -> stage1 failed ($LASTEXITCODE)" }
     & $s1 build $compilerSrc -o $s2 --allow-cap=cli,fs.r,fs.w,io | Out-Null
@@ -71,6 +75,11 @@ try {
     if ($fp2A -ne $fp2B) { throw "Fixed Point #2 FAILED: $fp2A != $fp2B" }
     Write-Host ("      FIXED_POINT_2=True size={0} SHA256={1}" -f (Get-Item $s3).Length, $fp2B)
 
+    if ($BuildOnly) {
+        Copy-Item -LiteralPath $s3 -Destination (Join-Path $root 'runec.exe') -Force
+        Write-Host "Compiler ready. Build evidence in $out"
+        return
+    }
     Write-Host "[6/18] Building HelloKitty.exe with self-hosted runec.exe and verifying live GUI..."
     $denOut = & .\$s3 check HelloKitty.RuneSys
     if ($LASTEXITCODE -ne 1 -or $denOut -notmatch "E_CAP_DENIED") { throw "Capability gate failed: $denOut" }

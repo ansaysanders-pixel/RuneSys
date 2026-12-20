@@ -1,0 +1,5 @@
+r4
+u:u lit[10] lit[48] lit[36] lit[87] lt01 if5 add02 ret6 end lt03 if7 add04 ret8 end lit[255]
+u:u lit[48] lit[10] lit[32] lit[97] lit[26] sub01 lt62 if7 ret6 end or03 sub84 lt95 if(10) add92 ret(11) end lit[255]
+xum:b lit[0] lit[2] lit[1] lit[36] lit[43] lit[18446744073709551615] lit[8] msetlen23 lt14 if(11) eq53 ret(12) end lt61 if(13) eq53 ret(14) end len0 eq(15)3 if(16) eq53 ret(17) end get03 eq(18)7 sel(19)53 eq(20)(15) if(21) eq53 ret(22) end cell(20) cell3 loop load(23) lt(25)(15) brf(26) get0(25) call1(27) lt(28)1 not(29) if(30) ret(29) end load(24) sub8(28) div(32)1 lt(33)(31) if(34) eq35 ret(35) end mul(31)1 add(36)(28) store(24)(37) add(25)5 store(23)(39) end load(24) msetlen29 mwq23(41) eq33
+uum:u lit[0] lit[2] lit[36] lit[1] msetlen23 lt14 if8 ret3 end lt51 if9 ret3 end cell0 loop load(10) rem(11)1 call0(12) mpush2(13) div(11)1 store(10)(15) lt3(15) brf(17) end mlen2 shr(18)6 cell3 loop load(20) lt(21)(19) brf(22) add(21)6 sub(18)(23) mget2(21) mget2(24) mset2(21)(26) mset2(24)(25) store(20)(23) end ret(18) lit[0]

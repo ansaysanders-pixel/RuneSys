@@ -1,0 +1,11 @@
+r4 named region[checked]
+mu:u zero=lit[0] mset(0,zero,1) mget(0,zero)
+m:u offset=lit[0] mget(0,offset)
+:u
+size=lit[8] value=lit[42] buffer=mnew(size) msetlen(buffer,size)
+mut=bmut(buffer) call(0,mut,value) unb(mut)
+owner=move(buffer)
+first=bsh(owner) second=bsh(owner)
+a=call(1,first) b=call(1,second)
+unb(first) unb(second) mfree(owner)
+sub(a,b)

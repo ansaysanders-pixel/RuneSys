@@ -1,0 +1,5 @@
+r4
+m:u lit[0] msetlen01 lit[0]
+mu:u lit[0] lit[8] msetlen03 mwq021 ret1 lit[0]
+m:b lit[8] mlen0 eq12
+mu:u lit[0] call20 if3 mrq02 ret4 end ret1 lit[0]

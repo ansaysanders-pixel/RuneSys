@@ -1,0 +1,8 @@
+r4 use[std/numeric.rn]
+:u
+a = lit[48]
+b = lit[18]
+g = mcall #0 #0 a b
+expected = lit[6]
+rc = sub g expected
+ret rc

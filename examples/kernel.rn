@@ -1,0 +1,14 @@
+r4 named bare[x86_64] layout[65536,196608,128,524288,1016] entry[1] disk
+u:u v=pair(0,0) twice=vadd(v,v) low=vlo(twice) add(low,0)
+:u
+zero=lit[0] one=lit[1] stop=lit[7] count=cell(zero) total=cell(zero)
+loop i=load(count) go=lt(i,stop) brf(go)
+old=load(total) v=call(0,i) next=add(old,v) store(total,next)
+inc=add(i,one) store(count,inc) end
+p=ram[8] result=load(total) poke(p,result)
+r=lit[82] send(r) s=lit[83] send(s) colon=lit[58] send(colon)
+o=lit[79] send(o) k=lit[75] send(k) space=lit[32] send(space) ten=lit[10] ascii=lit[48]
+high=div(result,ten) low=rem(result,ten) h=add(high,ascii) l=add(low,ascii) send(h) send(l)
+lf=lit[10] send(lf)
+peek(p)
+:u lit[99]

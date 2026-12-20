@@ -1,0 +1,12 @@
+r4
+u:u lit[2147483647] and01
+u:b lit[2147483648] lit[0] and01 lt23
+u:b lit[2139095040] call00 lt12
+u:b lit[2139095040] call00 eq21
+u:b lit[2139095040] call00 lt21
+u:b lit[2139095040] lit[0] lit[1] and01 eq42 if5 eq23 ret6 end lt41
+u:b lit[0] lit[1] lit[8388608] call00 eq41 if5 eq12 ret6 end lt43
+uu:u lit[2147483648] call00 and12 or34
+u:u lit[2139095040] lit[0] lit[1] call20 if4 ret0 end eq01 if5 ret0 end call00 eq62 if7 ret3 end call10 sub03 add03 sel89(10)
+u:u lit[2147483648] xor01 call82 xor31
+uu:u lit[4294967295] lit[2147483648] lit[2] lit[1] lit[0] call10 call11 sel723 sel823 xor09 xor1(10) lt(11)(12) lt(12)(11) sel(14)45 sel(13)6(15)

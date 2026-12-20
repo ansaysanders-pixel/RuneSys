@@ -1,0 +1,8 @@
+r4
+uu:b lit[64] lit[0] lit[1] eq12 if5 ret5 end lt12 if6 lt31 if7 shr01 eq83 ret9 end end eq43
+uu:u lit[64] lit[0] lit[1] lt12 if5 lt31 if6 sub14 shl47 shl41 sub94 and0(10) xor(11)8 sub(12)8 ret(13) end end ret0 lit[0]
+uu:b lit[0] lit[1] lit[64] eq12 if5 eq23 ret6 end lt41 if7 eq32 ret8 end call101 eq90
+uum:b lit[8] lit[0] call001 if5 msetlen23 mwq240 else msetlen24 end ret5 eq44
+uum:b lit[8] lit[0] call201 if5 msetlen23 mwq240 else msetlen24 end ret5 eq44
+b:u lit[1] lit[0] sel012
+um:b lit[0] lit[8] lt20 if4 msetlen13 mwq120 else msetlen12 end ret4 eq22

@@ -1,0 +1,12 @@
+r4
+mu:u lit[16] lit[0] lit[8] msetlen02 mwq033 mwq041 ret1 lit[0]
+mu:u lit[16] lit[0] lit[1] lit[8] msetlen02 mwq034 mwq051 ret1 lit[0]
+m:b lit[16] lit[0] lit[1] mlen0 eq41 if5 mrq02 eq62 ret7 end eq23
+m:b lit[16] lit[0] lit[1] mlen0 eq41 if5 mrq02 eq63 ret7 end eq23
+mu:u lit[8] call20 if3 mrq02 ret4 end ret1 lit[0]
+mu:u lit[8] call30 if3 mrq02 ret4 end ret1 lit[0]
+mm:b lit[8] lit[0] call20 if4 mrq02 msetlen12 mwq135 else msetlen13 end ret4 eq33
+mm:b lit[8] lit[0] call30 if4 mrq02 msetlen12 mwq135 else msetlen13 end ret4 eq33
+mm:b lit[8] lit[0] call20 if4 mrq02 call015 ret4 end call30 if7 mrq02 call118 else msetlen13 end ret7 eq33
+mmm:b call20 if3 call812 ret4 end call802
+mmm:b call30 if3 call812 ret4 end call802

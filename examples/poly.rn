@@ -1,0 +1,9 @@
+r4 named cap[ffi] own[strict]
+poly[ub] T:T ret(0) endpoly
+poly[xm] T:b lit[0] eq(1,1) endpoly
+:u
+zero=lit[0] size=lit[8] value=lit[42]
+same=call(0,value) ok=eq(same,value) flag=call(1,ok)
+data=bytes[616263] a=call(2,data)
+buf=mnew(size) owner=move(buf) b=call(3,owner) mfree(owner)
+if(a) if(b) if(flag) ret(zero) end end end lit[1]

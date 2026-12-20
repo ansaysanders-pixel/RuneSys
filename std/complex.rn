@@ -1,0 +1,11 @@
+r4
+muu:u lit[16] lit[0] lit[8] msetlen03 mwq041 mwq052 lit[0]
+m:u lit[0] mrq01
+m:u lit[8] mrq01
+mm:u lit[9223372036854775808] call10 call20 xor42 call0135
+m:u call10 call20 fmul11 fmul22 fadd34
+m:u call40 fsqrt1
+mmm:u call10 call20 call11 call21 fadd35 fadd46 call0278
+mmm:u call10 call20 call11 call21 fsub35 fsub46 call0278
+mmm:u call10 call20 call11 call21 fmul35 fmul46 fmul36 fmul45 fsub78 fadd9(10) call02(11)(12)
+mmm:u call41 call10 call20 call11 call21 fmul46 fmul57 fmul47 fmul56 fadd89 fsub(11)(10) fdiv(12)3 fdiv(13)3 call02(14)(15)

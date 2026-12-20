@@ -1,0 +1,9 @@
+r4
+u:u lit[0] lit[1] cell0 cell1 loop load3 lt15 brf6 sub52 and57 store38 load4 add(10)2 store4(11) end load4
+u:b lit[1] call00 eq21
+u:u lit[0] lit[1] cell0 cell1 loop load3 lt15 brf6 shr52 store37 load4 add92 store4(10) end load4
+u:u lit[64] call20 sub12
+u:u lit[0] lit[1] lit[64] eq01 if4 ret3 end sub10 and05 call26 sub72
+uu:u lit[63] lit[64] and12 sub34 and52 shl04 shr06 or78
+uu:u lit[0] sub21 call503
+u:u lit[0] lit[1] lit[8] lit[255] cell0 cell1 cell1 loop load7 lt83 brf9 load5 load6 and(10)4 shl(11)3 or(13)(12) store6(14) shr(10)3 store5(16) add82 store7(18) end load6

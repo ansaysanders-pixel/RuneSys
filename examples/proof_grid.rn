@@ -1,0 +1,5 @@
+r4 total[finite] ureq[0,0,12] ureq[1,0,16] returneq[p0*p1]
+uu:u lit[0] lit[1] cell2 cell2
+loop load4 lt60 brf7 cell2
+loop load8 lt91 brf(10) load5 add(11)3 store5(12) add93 store8(14) end
+add63 store4(16) end load5

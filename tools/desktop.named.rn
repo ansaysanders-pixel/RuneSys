@@ -1,0 +1,78 @@
+r4 named cap[ffi]
+ext[user32.dll:CreateWindowExW,DestroyWindow,GetDC,ReleaseDC,ShowWindow,PeekMessageW,TranslateMessage,DispatchMessageW,IsWindow,SetLayeredWindowAttributes,GetSystemMetrics,GetCursorPos,GetWindowRect,SetCapture,GetCapture,ReleaseCapture,SetWindowPos]
+ext[gdi32.dll:CreateCompatibleDC,CreateCompatibleBitmap,SelectObject,DeleteObject,DeleteDC,StretchBlt]
+ext[kernel32.dll:GetModuleHandleW,Sleep,FreeConsole]
+
+uuuu:u
+zero=lit[0] one=lit[1] pad=lit[48]
+ex=lit[524424] cls=bytes[5300540041005400490043000000] kind=sptr(cls)
+style=lit[2147483904] screenW=xcall(10,zero) screenH=xcall(10,one)
+x0=sub(screenW,1) y0=sub(screenH,1) x=sub(x0,pad) y=sub(y0,pad)
+instance=xcall(23,zero)
+hwnd=xcall(0,ex,kind,0,style,x,y,1,1,zero,zero,instance,zero)
+failed=eq(hwnd,zero) if(failed) ret(zero) end
+ok=xcall(9,hwnd,2,zero,one) bad=eq(ok,zero)
+if(bad) xcall(1,hwnd) ret(zero) end
+visible=eq(3,zero)
+if(visible) cmd=lit[4] xcall(4,hwnd,cmd) end
+ret(hwnd) lit[0]
+
+uu:u
+zero=lit[0] one=lit[1] two=lit[2] four=lit[4] eight=lit[8]
+sixty=lit[64] eighty=lit[80] pt=add(1,sixty) rect=add(1,eighty)
+msg=add(1,eight) down=lit[513] up=lit[514] move=lit[512] close=lit[517]
+flag=cell(one)
+loop
+got=xcall(5,1,zero,zero,zero,one) more=lt(zero,got) brf(more)
+id=prd(msg)
+quit=eq(id,close) if(quit) xcall(1,0) ret(zero) end
+pressed=eq(id,down) if(pressed)
+xcall(13,0) lOff=lit[24] lp=add(1,lOff) coords=prd(lp)
+pwd(rect,coords) store(flag,two)
+end
+moving=eq(id,move) if(moving)
+owner=xcall(14) mine=eq(owner,0) if(mine)
+xcall(12,0,pt) xa=prd(pt) yPtr=add(pt,four) ya=prd(yPtr)
+off=lit[24] ptr=add(1,off) now=prd(ptr) prev=prd(rect)
+mask=lit[65535] bit=lit[32768] shift=lit[16]
+lx=and(now,mask) ly=shr(now,shift) xx=xor(lx,bit) yy=xor(ly,bit)
+cx=sub(xx,bit) cy=sub(yy,bit) origX=and(prev,mask) origY=shr(prev,shift)
+dx=sub(cx,origX) dy=sub(cy,origY)
+left=add(xa,dx) top=add(ya,dy) flags=lit[21]
+xcall(16,0,zero,left,top,zero,zero,flags)
+end end
+release=eq(id,up) if(release) xcall(15) end
+xcall(6,1) xcall(7,1)
+end
+alive=xcall(8,0) status=load(flag) good=lt(zero,alive) sel(good,status,zero)
+
+uuuuuu:u
+zero=lit[0] one=lit[1] two=lit[2] invalid=lit[18446744073709551615]
+scale=mul(1,2) empty=eq(scale,zero) if(empty) ret(one) end
+hwnd=call(0,0,scale,3,5) fail=eq(hwnd,zero) if(fail) ret(one) end
+dc=xcall(2,hwnd) err=eq(dc,zero) if(err) xcall(1,hwnd) ret(two) end
+back=xcall(17,dc) missing=eq(back,zero) if(missing) xcall(3,hwnd,dc) xcall(1,hwnd) ret(two) end
+bmp=xcall(18,dc,1,1) nobmp=eq(bmp,zero) if(nobmp) xcall(21,back) xcall(3,hwnd,dc) xcall(1,hwnd) ret(two) end
+old=xcall(19,back,bmp)
+bad=eq(old,zero) error=eq(old,invalid)
+if(bad) xcall(20,bmp) xcall(21,back) xcall(3,hwnd,dc) xcall(1,hwnd) ret(two) end
+if(error) xcall(20,bmp) xcall(21,back) xcall(3,hwnd,dc) xcall(1,hwnd) ret(two) end
+length=lit[128] buf=mnew(length) msetlen(buf,length) ptr=mptr(buf)
+srcCopy=lit[13369376] delay=lit[45] step=lit[256]
+counter=cell(zero) reaction=cell(zero) rc=cell(zero) manual=eq(5,zero)
+loop
+event=call(1,hwnd,ptr) running=lt(zero,event) brf(running)
+span=lit[16] click=eq(event,two) if(click) store(reaction,span) end
+frame=load(counter) left=load(reaction) active=lt(zero,left) extra=sel(active,step,zero)
+phase=rem(frame,step) time=add(phase,extra) result=icall(4,back,time)
+painted=eq(result,zero) broken=not(painted) if(broken) store(rc,result) end brf(painted)
+shown=xcall(22,dc,zero,zero,scale,scale,back,zero,zero,1,1,srcCopy)
+blit=lt(zero,shown) lost=not(blit) if(lost) store(rc,two) end brf(blit)
+next=add(frame,one) store(counter,next)
+if(active) fewer=sub(left,one) store(reaction,fewer) end
+pending=lt(next,5) count=sel(pending,one,zero) stay=sel(manual,one,count) more=eq(stay,one) brf(more)
+if(manual) xcall(24,delay) end
+end
+xcall(19,back,old) xcall(20,bmp) xcall(21,back) xcall(3,hwnd,dc)
+has=xcall(8,hwnd) live=lt(zero,has) if(live) xcall(1,hwnd) end
+mfree(buf) load(rc)

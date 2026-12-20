@@ -1,0 +1,6 @@
+r4
+m:u mlen0 lit[8] div12
+m:b mlen0 lit[0] eq12
+mu:u mlen0 lit[8] add23 msetlen04 mwq021 div43
+m:u mlen0 lit[8] lit[0] lt12 if4 ret3 end sub12 mrq05
+m:u mlen0 lit[8] lit[0] lt12 if4 ret3 end sub12 mrq05 msetlen05 ret6 lit[0]

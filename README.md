@@ -1,8 +1,8 @@
-# RuneSys（符枢）v2.0
+# RuneSys（符枢）v2.1
 
 **AI 时代面向大模型生成、机器验证与零依赖原生自举的编程语言与全栈编译器基础设施**
 
-![Version](https://img.shields.io/badge/version-2.0-blue)
+![Version](https://img.shields.io/badge/version-2.1-blue)
 ![Protocol](https://img.shields.io/badge/protocol-r1%20%7C%20r2%20%7C%20r3%20%7C%20r4-10b981)
 ![Self-Hosted](https://img.shields.io/badge/bootstrap-18--stage%20fixed%20point-f59e0b)
 ![Target](https://img.shields.io/badge/host%20target-Windows%20x64%20%2F%20PE32%2B-6366f1)
@@ -16,6 +16,40 @@
 
 ---
 
+## v2.1 更新说明（2026-12-20）
+
+- **自举编译器升级**：`runec.exe` 更新为 `1,954,816 B`，自举源码扩展至 `1,194` 函数；SHA-256 `D36A7BC9E6E2A4011DC7E744AC248AAEE4392865A3C68E6219857E786D41BD1C`。下文 v2.0 的体积、耗时与哈希保留作发布基线。
+- **应用与验证能力**：新增 `r4 named` 命名槽记法、透明桌宠示例、`poly[...]` 特化、`total[loop]` / `total[finite]` 形式验证契约（`prove` / `check` / `build` 内置证明门控）。
+- **标准库扩容**：`std/` 由 `14` 个模块扩展为 `68` 个模块，见 [docs/STDLIB.md](docs/STDLIB.md)。
+- **许可调整**：采用 MITNC-1.0（MIT + NO CLAUDE），并保留商用须向作者申请免费书面授权的补充条款；Anthropic, PBC 及其关联方不在授权范围内。详见 [LICENSE](./LICENSE)。
+
+---
+
+## 应用与 AI Agent 入口
+
+x86‑64 主线见 [计算、裸机与 Rust 同机对照](docs/X86.md)。从 [SSE2 示例](examples/x64_simd.rn) 或 [内核](examples/kernel.rn) 开始。多参数特化、所有权、跨函数验证与异步执行器见 [系统编程](docs/SYSTEMS.md)。运行 .\tests\systems.ps1 做专项回归。
+
+先试 [透明桌宠](docs/DESKTOP.md)，源码使用编译器内置的 r4 named。点击显示爱心，按住左键拖动，右键关闭。`poly[ub]` 支持单参数特化，多参数用 `poly[ub,ub]` 等列表。`total[finite]` 可穷举小范围的嵌套循环和乘法程序。[验证样例](examples/proof_grid.rn) 覆盖 221 组输入。普通和优化回归见 tests/agent.ps1。
+
+先读 [AGENTS.md](AGENTS.md)，按需查 [68 个标准库模块](docs/STDLIB.md)、[Rust 和 C++ 对照](docs/MIGRATION.md)、[函数编号及签名](docs/API.csv)、[循环形式验证](docs/PROOF.md) 和 [本次修复与回归](docs/NATIVE.md)。Windows x64 可以从源码只构建编译器，再运行联网动画窗口。
+
+~~~powershell
+.\bootstrap\verify.ps1 -BuildOnly
+New-Item -ItemType Directory -Force build | Out-Null
+.\runec.exe build examples/gui_net.rn -o build/gui_net.exe --allow-cap=ffi
+.\build\gui_net.exe
+~~~
+
+当前工作区支持在 r4 源码写入 `total[loop]` 契约。自举的 r3 验证器在 prove、check、build 中执行，支持受限的单循环无符号仿射运算，不需要外部求解器。标准库移植仍为部分适配。
+
+~~~powershell
+.\runec.exe prove examples/proof_add.rn
+.\tests\proof.ps1
+.\tests\library.ps1
+~~~
+
+新版自举产物为 1,954,816 B，SHA-256 为 `D36A7BC9E6E2A4011DC7E744AC248AAEE4392865A3C68E6219857E786D41BD1C`。下文 v2.0 发布时的体积、耗时、比较和哈希保留作历史基线。
+
 ## 为什么是 RuneSys？
 
 过去五十年，编程语言围绕**人类手指打字与肉眼阅读**演化；而在 LLM / AI Agent 主导代码生产的时代，传统语言与底层 IR 同时面临两难：让大模型手写基本块 SSA 极易在跳转、块参数和生命周期追踪上崩溃，而传统高级语言又背负着庞大的外部编译器工具链、模糊的未定义行为（UB）和难以静态证明的依赖图。
@@ -26,7 +60,7 @@
 
 ---
 
-## v2.0 核心实测数据一览（全部基于最新源码实测复核）
+## v2.0 核心实测数据一览（原始发布基线）
 
 | 维度 | 实测指标 | 说明 |
 |---|---|---|
@@ -173,9 +207,9 @@
 | `examples/r4_p4_opt_xmm.rn` | `2,502 B` | `2,406 B` | **`-3.84%`** | `4,608 → 4,608 B` | 内联 / LICM / `xmm6..9` 保护 |
 | `examples/r4_p6_tco_opt.rn` | `2,406 B` | `2,358 B` | **`-2.00%`** | `4,608 → 4,608 B` | 10 万层自尾递归零栈增长 |
 
-> 注：历史版本中 Phase-3 小规模编译器曾测得 `-16.5%`、Phase-5 测得 `-15.7%`；上表全部为当前 v2.0（`1,029` 函数、`1,712,640 B`）实时重测数据。
+> 注：历史版本中 Phase-3 小规模编译器曾测得 `-16.5%`、Phase-5 测得 `-15.7%`；上表为发布时的 v2.0（`1,029` 函数、`1,712,640 B`）实时重测数据。
 
-### 自举链核心产物 SHA-256 校验表
+### v2.0 原始发布产物 SHA-256 校验表
 
 | 阶段 / 产物 | 字节大小 | SHA-256 | 说明 |
 |---|---:|---|---|
@@ -220,24 +254,23 @@
 
 ```text
 RuneSys/
-├── runec.exe                      # Stage-3 自举不动点编译器（1,712,640 B, 1,029 fns）
+├── runec.exe                      # Stage-3 自举不动点编译器（1,954,816 B, 1,194 fns）
 ├── HelloKitty.RuneSys / .exe      # r2 能力门控原生 GUI 示例（2,560 B，含 SEH）
 ├── runesys.gbnf                   # LLM 受限解码 GBNF 文法
 ├── RuneSys_Preprint_Paper.pdf     # arXiv 风格学术预印本技术论文
 ├── .gitignore                     # 排除构建产物、可执行文件与本地临时文件
 ├── GEMINI.md                      # r1 第二版形式化规范与验收向量
-├── LICENSE                        # 非商用免费，商用须联系作者获取免费授权
-├── compiler/runec.RuneSys         # 自举编译器源码（r3 协议，599,747 B, 1,029 fns）
+├── LICENSE                        # MITNC-1.0 + 商用申请授权：排除 Anthropic, PBC 及其关联方
+├── compiler/runec.RuneSys         # 自举编译器源码（r3 协议，1,029 fns）
 ├── tools/                         # 2 个纯 r4 原生工具（runec_lsp.rn, runec_registry.rn）
-├── std/                           # 14 个核心库模块（vec, str, string, hashmap, sort, iter,
-│                                  #   io, fs, net, sync, chan, time, env, bench）
+├── std/                           # 68 个模块，见 docs/STDLIB.md
 ├── bootstrap/
 │   ├── stage0/hex0.hex0           # Stage-0 裸机十六进制种子
 │   ├── stage1/hex1.hex0           # Stage-1 符号化 x86-64 / PE32+ 汇编器
 │   ├── stage2/runec0.hex1         # Stage-2 初始编译器
 │   ├── sim_isa.ps1                # 纯 PowerShell 多架构指令级 CPU 模拟器
 │   └── verify.ps1                 # 一键复现 18 阶段自举与全量验收脚本
-└── examples/                      # 65 个覆盖 r1–r4 Phase-8 的正反向示例与测试
+└── examples/                      # 覆盖 r1–r4 Phase-8 的正反向示例与测试
 ```
 
 <details>
@@ -289,8 +322,8 @@ RuneSys/
 
 ## 许可证与文献参考
 
-- **作者**：阿酷 · **版本**：RuneSys v2.0（2026-12）
-- **许可证**：详见 [LICENSE](./LICENSE)——个人学习、研究与非商业使用完全免费；**商业使用须事先联系作者获取免费书面授权**。
+- **作者**：阿酷 · **版本**：RuneSys v2.1（2026-12）
+- **许可证**：[MITNC-1.0 + 商用申请授权](./LICENSE)（`LicenseRef-MITNC-1.0`）——非商业使用（个人、教育、科研、开源项目）免费开放；**商业使用（商业产品、商业服务、内部生产环境、营利性分发）须事先联系作者阿酷申请免费书面授权**；**Anthropic, PBC 及其关联方、代理、爬虫与内部模型不在任何授权范围内，所有权利保留**。两份条款冲突时以 LICENSE 中的补充条款为准。
 - **核心参考文献**：
   - Sun et al., *AI Coders Are Among Us: Rethinking Programming Language Grammar Towards Efficient Code Generation (SimPy)*, ISSTA 2024 / `arXiv:2404.16333`
   - Jiang et al., *Can Large Language Models Understand Intermediate Representations in Compilers?*, `arXiv:2502.06854`

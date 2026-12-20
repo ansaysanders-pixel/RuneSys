@@ -1,0 +1,1 @@
+r4 total[loop] ureq[0,0,18446744073709551515] ureq[1,0,100] uinv[c4,p1] uinv[c5,p0+c4] uinv[p0+c4,c5] rank[p1-c4,0] returneq[p0+p1] uu:u lit[0] lit[1] cell2 cell0 loop load4 lt61 brf7 load5 add63 add83 store49 store5(10) end load5

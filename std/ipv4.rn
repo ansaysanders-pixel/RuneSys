@@ -1,0 +1,10 @@
+r4
+uuuu:u lit[24] lit[16] lit[8] shl04 shl15 shl26 or78 or93 or(10)(11)
+uu:u lit[3] lit[256] lit[255] lt21 if5 ret3 end sub21 shl62 shr07 and84
+u:b lit[0] lit[127] call101 eq32
+u:b lit[0] lit[1] lit[10] lit[192] lit[168] lit[172] lit[4] call101 call102 eq83 if(10) ret(10) end eq84 if(11) eq95 ret(12) end eq86 if(13) shr97 eq(14)2 ret(15) end eq12
+u:b lit[16] lit[43518] shr01 eq32
+u:b lit[28] lit[14] shr01 eq32
+u:b lit[0] eq01
+u:b lit[4294967295] eq01
+xm:b lit[0] lit[1] lit[46] lit[8] lit[3] lit[48] lit[57] lit[10] lit[255] len0 cell2 cell2 cell2 cell2 cell2 eq23 cell2 loop load(16) eq(19)(11) lt(19)(11) if(21) get0(19) store(18)(22) end load(18) eq(24)4 sel(20)32 sel(25)3(26) eq(27)3 load(14) load(15) if(28) eq(29)2 if(31) ret(17) end load(12) shl(32)5 or(33)(30) store(12)(34) load(13) if(20) eq(36)6 if(37) msetlen15 mwq12(34) end ret(37) end eq(36)6 if(40) ret(17) end add(36)3 store(13)(41) store(15)2 store(14)2 else lt(24)7 lt8(24) if(45) ret(17) end if(46) ret(17) end lt2(29) if(47) eq(30)2 if(48) ret(17) end end mul(30)9 sub(24)7 add(49)(50) lt(10)(51) if(52) ret(17) end store(15)(51) add(29)3 store(14)(54) end add(19)3 store(16)(56) end eq23

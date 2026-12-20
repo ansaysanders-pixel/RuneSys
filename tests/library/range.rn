@@ -1,0 +1,2 @@
+r4 use[std/range.rn]
+:u lit[512] lit[10] lit[4] lit[0] lit[1] lit[3] lit[2] lit[6] lit[5] lit[18446744073709551615] lit[7] lit[11] lit[8] lit[9] mnew0 mnew0 mnew0 mnew0 mcall0012 eq(18)3 not(19) if(20) ret4 end mcall0042 eq(21)5 not(22) if(23) ret6 end mcall0155 not(24) if(25) ret5 end mcall02677 if(26) ret2 end mcall03677 not(27) if(28) ret8 end mcall046753 eq(29)8 not(30) if(31) ret7 end mcall04679(10) eq(32)(10) not(33) if(34) ret(10) end mcall053(11)5 eq(35)2 not(36) if(37) ret(12) end mcall063668 if(38) ret(13) end mcall062(13)67 not(39) if(40) ret1 end ret3 lit[0]

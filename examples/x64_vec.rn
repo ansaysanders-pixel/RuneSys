@@ -1,0 +1,3 @@
+r4 named bare[x86_64] layout[4198400,4718592,64,5242880,0] entry[0] win64
+:u a=lit[10] b=lit[20] v=pair(a,b) sum=vadd(v,v) p=ram[0] vstore(p,sum)
+before=vload(p) q=vsub(before,v) x=vlo(q) y=vhi(q) add(x,y)

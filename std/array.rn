@@ -1,0 +1,7 @@
+r4 use[std/algorithm.rn]
+m:u mlen0 lit[8] div12
+mu:u mcall0201
+muu:u lit[8] call00 lt14 if5 mul13 mrq06 ret7 end ret2 lit[0]
+muu:u lit[8] call00 lt14 if5 mul13 mwq062 lit[1] ret8 end lit[0]
+mu:u lit[0] call2021
+mu:u lit[1] call00 sub32 call2041

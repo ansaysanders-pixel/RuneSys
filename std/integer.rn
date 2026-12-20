@@ -1,0 +1,20 @@
+r4
+uum:b lit[0] lit[8] add01 lt50 if6 msetlen23 else msetlen24 mwq235 end not6
+uum:b lit[0] lit[8] lt01 if5 msetlen23 else sub01 msetlen24 mwq237 end not5
+uum:b lit[0] lit[18446744073709551615] lit[1] lit[8] lt31 if7 div41 lt80 if9 msetlen23 eq35 ret(11) end end mul01 msetlen26 mwq23(12) eq33
+uum:b lit[0] lit[8] lt31 if5 div01 msetlen24 mwq236 else msetlen23 end ret5 eq33
+uum:b lit[0] lit[8] lt31 if5 rem01 msetlen24 mwq236 else msetlen23 end ret5 eq33
+uu:u lit[18446744073709551615] add01 lt30 sel423
+uu:u lit[0] sub01 lt01 sel423
+uu:u lit[0] lit[18446744073709551615] lt21 if4 div31 lt50 if6 ret3 end end mul01
+uu:u sub01 sub10 lt01 sel432
+uu:u lit[0] lit[1] div01 rem01 lt25 sel632 add47
+uu:b lit[0] eq12 if3 eq02 ret4 end rem01 eq52
+uu:u lit[1] lit[0] cell0 cell1 cell2 loop load5 lt37 brf8 load4 and72 eq(10)2 if(11) load6 mul(12)9 store6(13) end mul99 store4(15) shr72 store5(17) end load6
+u:u lit[0] lit[4294967296] lit[1] cell1 cell2 loop load4 load5 add63 lt87 brf9 add67 shr(10)3 mul(11)(11) lt0(12) if(13) store5(11) else store4(11) end end load4
+u:u lit[0] lit[1] cell0 cell1 loop load3 lt25 brf6 shr52 store37 load4 add92 store4(10) end load4
+u:u lit[0] lit[9] lit[10] lit[1] cell0 cell1 loop load5 lt27 brf8 div73 store59 load6 add(11)4 store6(12) end load6
+u:u lit[0] lit[1] eq01 if3 ret1 end call(13)0 shl24
+u:u lit[2] lit[1] lt01 if3 ret2 end sub02 call(15)4 shl52
+uum:b lit[64] lit[8] lit[0] lt13 if6 shl01 msetlen24 mwq257 else msetlen25 end ret6 eq55
+uum:b lit[64] lit[8] lit[0] lt13 if6 shr01 msetlen24 mwq257 else msetlen25 end ret6 eq55

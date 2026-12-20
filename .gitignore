@@ -1,5 +1,7 @@
 # Build outputs and generated binaries (reproducible via bootstrap/verify.ps1)
 bootstrap/out/
+/build/
+__pycache__/
 *.exe
 *.dll
 *.obj
@@ -19,3 +21,6 @@ RuneSys_v2.0_Whitepaper.pdf
 /0
 /1
 /SECOND
+
+# WorkBuddy workspace-local data
+.workbuddy-ai/

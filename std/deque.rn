@@ -1,0 +1,15 @@
+r4
+mu:b lit[2305843009213693948] lit[0] lit[1] lit[8] lit[24] lit[16] lt21 eq13 if8 eq34 ret(10) end if9 eq34 ret(11) end mul15 add(12)6 msetlen0(13) mwq031 mwq053 mwq073 eq33
+m:u lit[0] mrq01
+m:u lit[16] mrq01
+m:b lit[0] call20 eq21
+mu:u lit[8] lit[24] mrq02 call10 add41 rem65 mul72 add83
+mu:b lit[1] lit[16] lit[0] call10 call20 lt65 if7 call406 mwq081 add62 mwq03(10) end ret7 eq44
+mu:b lit[8] lit[1] lit[0] lit[16] call10 call20 lt76 if8 mrq02 add96 sub(10)3 rem(11)6 mwq02(12) call404 mwq0(14)1 add73 mwq05(16) end ret8 eq44
+muu:u call20 lt13 if4 call401 mrq05 ret6 end ret2 lit[0]
+mu:u lit[0] call7021
+mu:u lit[1] call20 sub32 call7041
+mu:u lit[0] lit[8] lit[1] lit[16] call20 eq62 if7 ret1 end call801 mrq03 add94 call10 rem(10)(11) mwq03(12) sub64 mwq05(14) ret8 lit[0]
+mu:u lit[0] lit[1] lit[16] call20 eq52 if6 ret1 end call901 sub53 mwq048 ret7 lit[0]
+muu:b lit[0] lit[1] call20 lt15 lt25 if6 if7 call401 call402 mrq08 mrq09 mwq08(11) mwq09(10) eq33 ret(14) end end eq34
+m:u lit[8] lit[0] lit[16] mwq012 mwq032 lit[0]

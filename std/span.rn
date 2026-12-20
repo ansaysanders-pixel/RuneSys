@@ -1,0 +1,6 @@
+r4
+x:u len0
+x:b lit[0] len0 eq21
+xu:u get01
+xuuu:u len0 lit[0] lt41 if6 ret3 end sub41 lt27 if8 add12 get09 ret(10) end ret3 lit[0]
+xx:b len0 len1 lit[0] lit[1] lt23 if6 eq45 ret7 end cell4 loop load8 lt93 brf(10) get09 get19 eq(11)(12) not(13) if(14) ret(13) end add95 store8(15) end eq44

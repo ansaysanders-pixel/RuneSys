@@ -1,0 +1,8 @@
+r4
+uu:u lit[0] cell0 cell1 loop load3 load4 lt26 brf7 rem56 store36 store48 end load3
+muu:b lit[0] lit[1] lit[16] lit[8] eq23 if7 eq34 ret8 end call012 div19 div29 msetlen05 mwq03(10) mwq06(11) eq33
+m:u lit[0] mrq01
+m:u lit[8] mrq01
+uu:b lit[0] lit[18446744073709551615] eq02 if4 ret4 end div30 lt51 not6
+mmm:b call20 call30 call21 call31 call036 call045 div37 div58 div48 div67 call49(10) not(13) if(14) ret(13) end call4(11)(12) not(15) if(16) ret(15) end mul9(10) mul(11)(12) call12(17)(18)
+mmm:b lit[0] lit[1] call20 call30 call21 call31 call068 div69 div89 call45(11) not(12) if(13) ret(12) end call47(10) not(14) if(15) ret(14) end call4(10)8 not(16) if(17) ret(16) end mul5(11) mul7(10) add(18)(19) lt(20)(18) if(21) eq34 ret(22) end mul(10)8 call12(20)(23)

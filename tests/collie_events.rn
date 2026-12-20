@@ -1,0 +1,24 @@
+r4 named cap[ffi]
+ext[user32.dll:FindWindowW,GetWindowRect,PostMessageW,GetDC,ReleaseDC,GetLayeredWindowAttributes]
+ext[kernel32.dll:Sleep] ext[gdi32.dll:GetPixel]
+:u
+label=bytes[520075006e006500530079007300200043006f006c006c0069006500200054006500730074000000] title=sptr(label)
+z=lit[0] one=lit[1] n=lit[64] buf=mnew(n) msetlen(buf,n) p=mptr(buf)
+hwnd=xcall(0,z,title) none=eq(hwnd,z)
+if(none) ret(one) end
+ok=xcall(5,hwnd,p,z,z) no=eq(ok,z) if(no) e=lit[2] ret(e) end
+key=prd(p) expected=lit[16711935] good=eq(key,expected) wrong=not(good)
+if(wrong) b=lit[3] ret(b) end
+xcall(1,hwnd,p) x=prd(p)
+down=lit[513] move=lit[512] up=lit[514] close=lit[517]
+first=lit[7864440] last=lit[7864400] delay=lit[125]
+xcall(2,hwnd,down,one,first) xcall(6,delay)
+xcall(2,hwnd,move,one,last) xcall(6,delay) xcall(2,hwnd,up,z,last)
+xcall(1,hwnd,p) after=prd(p) shift=sub(x,after) wanted=lit[40] done=eq(shift,wanted)
+dc=xcall(3,hwnd) px=lit[207] py=lit[17] heart=xcall(7,dc,px,py)
+xcall(4,hwnd,dc)
+xcall(2,hwnd,close,z,last)
+missed=not(done) if(missed) d=lit[4] ret(d) end
+blank=eq(heart,expected) if(blank) f=lit[5] ret(f) end
+invalid=lit[4294967295] failed=eq(heart,invalid) if(failed) g=lit[6] ret(g) end
+mfree(buf) ret(z) lit[0]

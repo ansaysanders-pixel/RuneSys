@@ -1,0 +1,8 @@
+r4
+uu:u lt01 sel201
+uu:u lt01 sel210
+uuu:u call101 call032
+uu:u and01 xor01 lit[1] shr34 add25 lt10 and34 lit[0] sel789 add6(10)
+uu:b eq01
+uu:b lt10
+uu:b lt01 not2

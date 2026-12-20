@@ -1,0 +1,9 @@
+r4
+mu:u lit[8] lit[0] msetlen02 mwq031 ret1 lit[0]
+m:u lit[0] mrq01
+mu:u call10 call001 ret2 lit[0]
+m:u lit[0] call201
+mm:u call10 call11 call003 call012 ret2 lit[0]
+mu:u lit[8] mlen0 eq32 if4 call10 ret5 end ret1 lit[0]
+mu:b lit[0] mlen0 eq32 if4 call001 end ret4 eq22
+mm:b lit[8] lit[0] mlen0 eq42 if5 call10 call016 msetlen03 else msetlen13 end ret5 eq33

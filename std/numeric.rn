@@ -1,0 +1,7 @@
+r4
+uu:u lit[0] cell0 cell1 loop load3 load4 lt26 brf7 rem56 store36 store48 end load3
+uu:u lit[0] call001 eq32 if4 ret2 end div03 mul51
+mu:u lit[0] lit[8] mlen0 cell2 cell1 loop load5 add73 lt48 not9 brf(10) mrq07 load6 add(12)(11) store6(13) store58 end load6
+mu:u lit[0] lit[1] lit[8] mlen0 cell2 cell1 loop load6 add84 lt59 not(10) brf(11) load7 mwq08(12) add(12)3 store7(14) store69 end load7
+m:u lit[0] lit[8] mlen0 cell1 cell1 loop load4 add62 lt37 not8 brf9 mrq06 load5 add(11)(10) store5(12) mwq06(12) store47 end load5
+mmu:u lit[0] lit[8] mlen0 mlen1 lt56 sel756 cell3 cell2 loop load9 add(11)4 lt8(12) not(13) brf(14) mrq0(11) mrq1(11) load(10) mul(15)(16) add(17)(18) store(10)(19) store9(12) end load(10)

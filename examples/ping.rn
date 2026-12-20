@@ -1,0 +1,2 @@
+r4 cap[ffi,io] use[std/net.rn]
+:u bytes[7777772e62616964752e636f6d00] sptr0 mcall0(12)1 ret2

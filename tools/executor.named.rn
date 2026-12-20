@@ -1,0 +1,63 @@
+r4 named cap[ffi]
+mu:u
+z=lit[0] one=lit[1] eight=lit[8] max=lit[65535] header=lit[32] stride=lit[64]
+empty=eq(1,z) if(empty) ret(z) end huge=lt(max,1) if(huge) ret(z) end
+size=mul(1,stride) bytes=add(header,size) len=mlen(0) short=lt(len,bytes) if(short) ret(z) end
+i=cell(z) loop j=load(i) more=lt(j,bytes) brf(more) mwq(0,j,z) next=add(j,eight) store(i,next) end
+mwq(0,z,1) add(z,one)
+
+mu:u
+z=lit[0] header=lit[32] stride=lit[64] mask=lit[65535] idx=and(1,mask)
+empty=eq(1,z) if(empty) ret(z) end cap=mrq(0,z) valid=lt(idx,cap) if(valid)
+off=mul(stride,idx) p=add(off,header) id=mrq(0,p) found=eq(id,1) if(found) ret(p) end end lit[0]
+
+mu:u
+z=lit[0] eight=lit[8] p=call(1,0,1) none=eq(p,z) if(none) ret(z) end st=add(p,eight) mrq(0,st)
+
+muuu:u
+z=lit[0] one=lit[1] eight=lit[8] six=lit[6] sixteen=lit[16] a=lit[24] header=lit[32] d=lit[40] r=lit[48] dep=lit[56] stride=lit[64] max=lit[281474976710655]
+null=eq(1,z) if(null) ret(z) end
+wait=lt(z,3) if(wait) state=call(2,0,3) invalid=eq(state,z) if(invalid) ret(z) end end
+gen=mrq(0,sixteen) full=eq(gen,max) if(full) ret(z) end
+cap=mrq(0,z) i=cell(z) loop idx=load(i) more=lt(idx,cap) brf(more)
+off=mul(idx,stride) p=add(header,off) old=mrq(0,p) free=eq(old,z)
+if(free) g=add(gen,one) mwq(0,sixteen,g) high=shl(g,sixteen) id=or(high,idx)
+st=add(p,eight) cb=add(p,sixteen) arg=add(p,a) tick=add(p,header) deadline=add(p,d) result=add(p,r) parent=add(p,dep)
+status=sel(wait,six,one) mwq(0,p,id) mwq(0,st,status) mwq(0,cb,1) mwq(0,arg,2) mwq(0,tick,z) mwq(0,deadline,z) mwq(0,result,z) mwq(0,parent,3)
+ret(id) end next=add(idx,one) store(i,next) end lit[0]
+
+muu:u
+z=lit[0] one=lit[1] two=lit[2] five=lit[5] eight=lit[8]
+p=call(1,0,1) null=eq(p,z) if(null) ret(z) end s=add(p,eight) state=mrq(0,s)
+wake=eq(2,one) if(wake) pending=eq(state,two) if(pending) mwq(0,s,one) ret(one) end ret(z) end
+cancel=eq(2,five) if(cancel) done=lit[4] ready=eq(state,done) if(ready) ret(z) end old=eq(state,five) if(old) ret(z) end mwq(0,s,five) ret(one) end lit[0]
+
+mu:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] six=lit[6] eight=lit[8] sixteen=lit[16] a=lit[24] header=lit[32] d=lit[40] r=lit[48] dep=lit[56] stride=lit[64]
+last=mrq(0,a) backwards=lt(1,last) if(backwards) ret(z) end mwq(0,a,1)
+cap=mrq(0,z) first=mrq(0,eight) i=cell(z)
+loop j=load(i) more=lt(j,cap) brf(more)
+raw=add(first,j) idx=rem(raw,cap) offset=mul(idx,stride) p=add(header,offset)
+s=add(p,eight) deadline=add(p,d) state=mrq(0,s)
+sleep=eq(state,three) if(sleep) when=mrq(0,deadline) due=lt(1,when) now=not(due) if(now) mwq(0,s,one) end end
+waiting=eq(state,six) if(waiting) at=add(p,dep) parent=mrq(0,at) ps=call(2,0,parent)
+ok=eq(ps,four) if(ok) mwq(0,s,one) end failed=eq(ps,five) if(failed) mwq(0,s,five) end end
+current=mrq(0,s) run=eq(current,one) if(run)
+id=mrq(0,p) next=add(idx,one) cursor=rem(next,cap) mwq(0,eight,cursor)
+cb=add(p,sixteen) arg=add(p,a) tick=add(p,header) result=add(p,r) fn=mrq(0,cb) val=mrq(0,arg) stage=mrq(0,tick)
+poll=icall(fn,val,stage,1) inc=add(stage,one) mwq(0,tick,inc)
+tag=and(poll,three) value=shr(poll,two) block=eq(tag,z) if(block) mwq(0,s,two) end
+timer=eq(tag,two) if(timer) until=add(value,1) wrap=lt(until,1) if(wrap) mwq(0,s,five) ret(id) end mwq(0,deadline,until) mwq(0,s,three) end
+complete=eq(tag,three) if(complete) mwq(0,result,value) mwq(0,s,four) end ret(id) end
+k=add(j,one) store(i,k) end lit[0]
+
+mu:u
+z=lit[0] four=lit[4] r=lit[48] st=call(2,0,1) done=eq(st,four) if(done) p=call(1,0,1) at=add(p,r) val=mrq(0,at) ret(val) end lit[0]
+
+mu:u
+z=lit[0] one=lit[1] four=lit[4] five=lit[5] six=lit[6] eight=lit[8] header=lit[32] dep=lit[56] stride=lit[64]
+st=call(2,0,1) early=lt(st,four) if(early) ret(z) end late=lt(five,st) if(late) ret(z) end
+cap=mrq(0,z) i=cell(z) loop idx=load(i) more=lt(idx,cap) brf(more)
+off=mul(idx,stride) addr=add(header,off) s=add(addr,eight) state=mrq(0,s) waiting=eq(state,six)
+if(waiting) at=add(addr,dep) parent=mrq(0,at) busy=eq(parent,1) if(busy) ret(z) end end
+next=add(idx,one) store(i,next) end p=call(1,0,1) pos=add(p,eight) mwq(0,pos,z) mwq(0,p,z) add(z,one)

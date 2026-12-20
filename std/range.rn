@@ -1,0 +1,8 @@
+r4
+uu:u lit[0] lt01 sub10 sel342
+uu:b lt01 not2
+uuu:b lit[0] lit[1] lt20 if5 eq34 ret6 end lt21
+uuu:b lit[0] lit[1] lt20 if5 eq34 ret6 end lt12 not7
+uuuu:u call001 lt24 add02 sel563
+uuu:u lit[0] lit[1] call001 div52 rem52 lt37 sel843 add69
+uuuu:b lt02 lt13 sel420 sel513 lt67

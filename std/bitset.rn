@@ -1,0 +1,9 @@
+r4
+uu:b lit[64] lit[1] lit[0] lt12 if5 shr01 and63 eq73 ret8 end eq43
+uu:u lit[64] lit[1] lt12 if4 shl31 or05 ret6 end ret0 lit[0]
+uu:u lit[0] lit[18446744073709551615] call121 xor34 and05
+uu:u lit[0] call121 xor03
+u:b lit[18446744073709551615] eq01
+u:b lit[0] lt10
+u:b lit[0] eq01
+u:u lit[0] lit[1] cell0 cell1 loop load3 lt15 brf6 sub52 and57 store38 load4 add(10)2 store4(11) end load4

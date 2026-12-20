@@ -1,0 +1,12 @@
+r4 named cap[ffi] use[std/thread.rn]
+u:u
+one=lit[1] add(0,one)
+:u
+zero=lit[0] fail=lit[1] arg=lit[41] expected=lit[42] size=lit[8] timeout=lit[3000]
+id=mcall(0,3) invalid=eq(id,zero) if(invalid) ret(fail) end
+mcall(0,5) mcall(0,4,zero)
+worker=fnptr(0) handle=mcall(0,0,worker,arg)
+missing=eq(handle,zero) if(missing) ret(fail) end
+out=mnew(size) status=mcall(0,1,handle,timeout,out) closed=mcall(0,2,handle)
+result=mrq(out,zero) mfree(out)
+ok=eq(status,zero) if(ok) if(closed) difference=sub(result,expected) ret(difference) end end ret(fail) lit[1]

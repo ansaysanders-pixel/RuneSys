@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/gdi.rn]
+:u lit[660] lit[90] mcall0301 lit[0] lit[1] eq23 sel543 ret6

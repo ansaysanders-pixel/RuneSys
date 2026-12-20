@@ -1,0 +1,1 @@
+r4 total[loop] uinv[0,c3] uinv[c3,p0] rank[c3,0] returneq[0] u:u lit[0] lit[1] cell0 loop load3 lt14 brf5 sub42 store36 end load3

@@ -1,0 +1,11 @@
+r4 named bare[rv32im] layout[2147483648,2147549184,64,2147565568,268435456] entry[1] elf
+u:u three=lit[3] mul(0,three)
+:u
+zero=lit[0] one=lit[1] stop=lit[7] count=cell(zero) total=cell(zero)
+loop i=load(count) go=lt(i,stop) brf(go)
+old=load(total) v=call(0,i) next=add(old,v) store(total,next)
+inc=add(i,one) store(count,inc) end
+p=ram[8] result=load(total) poke(p,result)
+o=lit[79] send(o) k=lit[75] send(k) lf=lit[10] send(lf)
+peek(p)
+:u lit[99]

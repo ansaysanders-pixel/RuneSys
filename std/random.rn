@@ -1,0 +1,6 @@
+r4
+mu:u lit[2147483647] lit[0] lit[1] lit[8] rem12 eq63 sel746 msetlen05 mwq038 ret8 lit[0]
+m:u lit[0] lit[48271] lit[2147483647] mrq01 mul42 rem53 mwq016 ret6 lit[0]
+m:u lit[0] lit[16807] lit[2147483647] mrq01 mul42 rem53 mwq016 ret6 lit[0]
+mu:u lit[0] lit[18446744073709551615] lit[2147483646] lit[1] eq12 if6 ret3 end lt41 if7 ret3 end rem41 sub48 loop call10 sub(10)5 lt(11)9 if(12) rem(11)1 ret(13) end end lit[0]
+mm:u lit[3] lit[2147483646] lit[0] lit[1] mlen1 shr62 lt37 if8 ret4 end cell7 loop load9 lt5(10) brf(11) call30(10) sub(10)5 shl(13)2 shl(12)2 mrq1(14) mrq1(15) mwq1(14)(17) mwq1(15)(16) store9(13) end ret7 lit[0]

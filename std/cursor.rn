@@ -1,0 +1,7 @@
+r4
+m:u lit[8] lit[0] msetlen01 mwq022 lit[0]
+m:u lit[0] mrq01
+mxu:b lit[0] lit[1] len1 lt52 if6 eq34 ret7 end mwq032 eq33
+mxmu:u lit[0] lit[1] len1 call10 lt76 not8 if9 msetlen24 ret4 end sub67 lt(11)3 sel(12)(11)3 msetlen2(13) cell4 loop load(15) lt(16)(13) brf(17) add7(16) get1(18) mset2(16)(19) add(16)5 store(15)(21) end add7(13) mwq04(23) ret(13) lit[0]
+mxmu:b lit[0] lit[1] len1 call10 lt67 if8 eq45 ret9 end sub67 lt(10)3 if(11) eq45 ret(12) end call30123 eq(13)3
+mxmuu:u lit[1] call10 len1 cell6 loop load8 lt97 brf(10) sub96 lt(11)4 brf(12) get19 add95 store8(14) eq(13)3 not(16) brf(17) end load8 sub(18)6 call3012(19)

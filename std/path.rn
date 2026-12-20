@@ -1,0 +1,10 @@
+r4
+u:b lit[47] lit[92] eq01 if3 ret3 end eq02
+x:b lit[2] lit[0] lit[1] lit[58] lit[3] lit[32] lit[97] lit[122] len0 lt91 if(10) eq23 ret(11) end get02 get03 call0(12) if(14) call0(13) ret(15) end eq(13)4 if(16) lt95 if(17) eq23 ret(18) end or(12)6 lt(19)7 lt8(19) if(20) eq23 ret(22) end if(21) eq23 ret(23) end get01 call0(24) ret(25) end eq23
+x:u lit[0] lit[1] len0 cell3 loop load4 lt15 brf6 sub52 get07 call08 if9 ret5 end store47 end lit[0]
+x:u lit[1] lit[46] lit[2] len0 call20 cell4 loop load6 lt57 brf8 sub71 get09 eq(10)2 if(11) eq95 if(12) ret4 end sub45 eq(13)3 if(14) get05 eq(15)2 if(16) ret4 end end ret9 end store69 end ret4 lit[0]
+xuum:u lit[18446744073709551615] lit[0] lit[1] sub21 len0 lt21 if9 ret4 end lt82 if(10) ret4 end msetlen37 cell5 loop load(12) lt(13)7 brf(14) add(13)1 get0(15) mset3(13)(16) add(13)6 store(12)(18) end ret7 lit[0]
+xm:u call20 len0 call40231
+xm:u call20 call30 call40231
+xm:u call30 len0 call40231
+xm:u lit[1] call30 len0 lt34 add32 sel564 call40741

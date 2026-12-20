@@ -1,0 +1,108 @@
+r4 named cap[cli,fs.r,io] use[std/charconv.rn]
+
+xu:u
+one=lit[1] two=lit[2] three=lit[3] eight=lit[8] sixteen=lit[16] shift=lit[24]
+p=add(1,one) q=add(1,two) r=add(1,three)
+a=get(0,1) b=get(0,p) c=get(0,q) d=get(0,r)
+h=shl(b,eight) j=shl(c,sixteen) k=shl(d,shift)
+ab=or(a,h) cd=or(j,k) or(ab,cd)
+
+uu:u
+t=xor(0,1) sub(t,1)
+
+u:u
+cap=lit[32] buf=mnew(cap) len=mcall(0,1,0,buf) zero=lit[0] txt=mslice(buf,zero,len) out(txt)
+lf=bytes[0a] out(lf) ret(zero) lit[0]
+
+uuuuu:u
+zero=lit[0] one=lit[1] three=lit[3] four=lit[4] five=lit[5] six=lit[6] seven=lit[7]
+subop=lit[32] diff=eq(3,subop) if(diff) d=sub(0,1) ret(d) end
+mulop=eq(3,one) if(mulop)
+prod=eq(2,zero) if(prod) m=mul(0,1) ret(m) end
+divop=eq(2,five) if(divop) byzero=eq(1,zero) if(byzero) all=lit[18446744073709551615] ret(all) end v=div(0,1) ret(v) end
+remop=eq(2,seven) if(remop) by0=eq(1,zero) if(by0) ret(0) end r=rem(0,1) ret(r) end
+end
+sum=eq(2,zero) if(sum) s=add(0,1) ret(s) end
+less=eq(2,three) if(less) l=lt(0,1) val=sel(l,one,zero) ret(val) end
+andop=eq(2,seven) if(andop) a=and(0,1) ret(a) end
+orop=eq(2,six) if(orop) b=or(0,1) ret(b) end
+xorop=eq(2,four) if(xorop) c=xor(0,1) ret(c) end
+shift=and(1,4) left=eq(2,one) if(left) ls=shl(0,shift) ret(ls) end
+shr(0,shift)
+
+:u
+zero=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] six=lit[6] seven=lit[7] eight=lit[8]
+ten=lit[10] twelve=lit[12] fifteen=lit[15] twenty=lit[20] shift=lit[25] mask=lit[31] max=lit[63] low=lit[127]
+byte=lit[255] low32=lit[4294967295] full=lit[18446744073709551615] flag=lit[2048]
+uart=lit[268435456] header=lit[4096] maxRam=lit[16777216] limit=lit[2000000]
+path=argv(0) img=fsr(path) len=len(img) small=lt(len,header) if(small) ret(one) end
+magic=call(0,img,zero) elf=lit[1179403647] ok=eq(magic,elf) nope=not(ok) if(nope) ret(one) end
+kind=get(img,four) wide=eq(kind,two) bits=sel(wide,full,low32) shmask=sel(wide,max,mask)
+entry=lit[24] rom=call(0,img,entry) bank32=lit[92] bank64=lit[136] size32=lit[104] size64=lit[160]
+rb=sel(wide,bank64,bank32) rs=sel(wide,size64,size32) base=call(0,img,rb) size=call(0,img,rs)
+large=lt(maxRam,size) if(large) ret(two) end
+mem=mnew(size) msetlen(mem,size)
+poison=lit[165] cursor=cell(zero)
+loop at=load(cursor) left=lt(at,size) brf(left) mset(mem,at,poison) inc=add(at,one) store(cursor,inc) end
+regBytes=lit[256] regs=mnew(regBytes) msetlen(regs,regBytes)
+pc=cell(rom) steps=cell(zero) serial=mnew(one) msetlen(serial,one)
+opImm=lit[19] opR=lit[51] opS=lit[35] opJ=lit[111] opRet=lit[103] opB=lit[99]
+loop
+clock=load(steps) budget=lt(clock,limit) brf(budget) tick=add(clock,one) store(steps,tick)
+addr=load(pc) code=sub(addr,rom) index=add(code,header) end=add(index,three) align=and(addr,three) mis=lt(zero,align) if(mis) ret(three) end
+outside=lt(addr,rom) if(outside) ret(three) end
+inside=lt(end,len) bad=not(inside) if(bad) ret(three) end
+ins=call(0,img,index) fall=add(addr,four) store(pc,fall)
+op=and(ins,low) chunk=shr(ins,seven) dest=and(chunk,mask) dp=shl(dest,three)
+part=shr(ins,twelve) f=and(part,seven) ext=shr(ins,shift)
+leftbits=shr(ins,fifteen) regA=and(leftbits,mask) ap=shl(regA,three) x=mrq(regs,ap)
+imm=shr(ins,twenty) regB=and(imm,mask) bp=shl(regB,three) y=mrq(regs,bp)
+signed=call(1,imm,flag)
+halt=eq(ins,opJ) if(halt)
+spOff=lit[16] sp=mrq(regs,spOff) top=add(base,size) restored=eq(sp,top) broken=not(restored) if(broken) ret(four) end
+a0=lit[80] exit=mrq(regs,a0) result=bytes[726573756c743d] out(result) call(2,exit)
+cnt=bytes[73746570733d] out(cnt) call(2,tick) ret(zero)
+end
+res=cell(zero) write=cell(zero)
+isI=eq(op,opImm) if(isI) a=call(3,x,signed,f,zero,shmask) store(res,a) store(write,one) end
+isR=eq(op,opR) if(isR) b=call(3,x,y,f,ext,shmask) store(res,b) store(write,one) end
+isJ=eq(op,opJ) if(isJ)
+mh=lit[1044480] hi=and(ins,mh) m10=lit[1023] s21=lit[21] loRaw=shr(ins,s21) lo10=and(loRaw,m10) lo=shl(lo10,one)
+b11=and(imm,one) eleven=lit[11] mid=shl(b11,eleven) signbit=shr(ins,mask) bit=shl(signbit,twenty)
+off1=or(hi,lo) off2=or(mid,bit) encoded=or(off1,off2) sign=lit[1048576] delta=call(1,encoded,sign)
+target=add(addr,delta) store(pc,target) store(res,fall) store(write,one)
+end
+back=eq(op,opRet) if(back) store(pc,x) store(res,fall) store(write,one) end
+branch=eq(op,opB) if(branch)
+beq=eq(f,zero) same=eq(x,y) equals=sel(same,one,zero) differs=sel(same,zero,one) jump=sel(beq,equals,differs)
+yes=eq(jump,one) if(yes) rel=and(dest,mask) next=add(addr,rel) store(pc,next) end
+store(write,two)
+end
+put=eq(op,opS) get=eq(op,three) p=sel(put,one,zero) g=sel(get,one,zero) both=or(p,g) memop=eq(both,one)
+if(memop)
+upper=shl(ext,five) storeBits=or(upper,dest) disp=call(1,storeBits,flag) adj=sel(put,disp,signed)
+abs=add(x,adj) address=and(abs,bits)
+byteOp=eq(f,zero) byteRead=eq(f,four) q=sel(byteOp,one,zero) single=sel(byteRead,one,q) narrow=eq(single,one)
+dword=eq(f,two) words=sel(dword,four,eight) width=sel(narrow,one,words)
+mmio=eq(address,uart)
+if(mmio)
+if(put) mset(serial,zero,y) str=mslice(serial,zero,one) out(str) else store(res,zero) end
+else
+offset=sub(address,base) below=lt(address,base) if(below) ret(five) end
+finish=add(offset,width) above=lt(size,finish) if(above) ret(five) end
+rem=rem(address,width) invalid=lt(zero,rem) if(invalid) ret(six) end
+idx=cell(zero)
+loop
+i=load(idx) again=lt(i,width) brf(again)
+location=add(offset,i) bitsShift=mul(i,eight)
+if(put) item=shr(y,bitsShift) mset(mem,location,item)
+else v=mget(mem,location) shifted=shl(v,bitsShift) acc=load(res) combined=or(acc,shifted) store(res,combined) end
+ni=add(i,one) store(idx,ni)
+end
+end
+action=sel(put,two,one) store(write,action)
+end
+actionId=load(write) unknown=eq(actionId,zero) if(unknown) ret(seven) end
+writing=eq(actionId,one) if(writing) nz=lt(zero,dest) if(nz) rv=load(res) value=and(rv,bits) mwq(regs,dp,value) end end
+end
+ret(eight) lit[8]

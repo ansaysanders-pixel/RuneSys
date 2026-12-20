@@ -1,0 +1,6 @@
+r4
+x:u lit[0] lit[1] len0 cell1 loop load4 lt53 brf6 get05 lt17 brf8 add52 store49 end load4
+x:b lit[1] len0 call00 add31 eq24
+xm:b lit[1] lit[0] len0 call00 eq45 if6 add42 msetlen17 cell3 loop load9 lt(10)4 brf(11) get0(10) mset1(10)(12) add(10)2 store9(14) end mset143 end ret6 eq33
+xx:u lit[0] lit[2] lit[1] call00 call01 lt56 sel756 cell2 loop load9 lt(10)8 brf(11) get0(10) get1(10) lt(12)(13) if(14) ret2 end lt(13)(12) if(15) ret3 end add(10)4 store9(16) end eq56 sel723 sel(18)4(19)
+xu:u lit[0] lit[1] lit[18446744073709551615] call00 cell2 loop load6 lt75 brf8 get07 eq91 if(10) ret7 end add73 store6(11) end eq12 if(13) len0 lt5(14) if(15) ret5 end end ret4 lit[0]

@@ -1,0 +1,2 @@
+r4 use[std/tuple.rn]
+:u lit[512] lit[4] lit[9] lit[2] lit[1] lit[3] lit[5] lit[6] lit[7] lit[8] lit[0] mnew0 mnew0 mnew0 mnew0 mcall00(11)12 eq(15)3 not(16) if(17) ret4 end mcall00(12)21 eq(18)3 not(19) if(20) ret3 end mcall01(11) eq(21)1 not(22) if(23) ret5 end mcall02(11) eq(24)2 not(25) if(26) ret1 end mcall04(11)(12) if(27) ret6 end mcall05(11)(12) not(28) if(29) ret7 end mcall03(12) eq(30)3 not(31) if(32) ret8 end mcall04(11)(12) not(33) if(34) ret9 end ret(10) lit[0]

@@ -1,0 +1,21 @@
+r4 named cap[ffi] ext[kernel32.dll:CreateThread,WaitForSingleObject,GetExitCodeThread,CloseHandle,GetCurrentThreadId,Sleep,SwitchToThread]
+
+uu:u
+zero=lit[0] xcall(0,zero,zero,0,1,zero,zero)
+
+uum:u
+zero=lit[0] mask=lit[4294967295] timeout=lit[258]
+status=xcall(1,0,1) word=and(status,mask) timed=eq(word,timeout)
+if(timed) ret(timeout) end
+done=eq(word,zero)
+if(done)
+code=cell(zero) ptr=cptr(code) got=xcall(2,0,ptr) valid=lt(zero,got)
+if(valid)
+value=load(code) low=and(value,mask) bytes=lit[8] msetlen(2,bytes) mwq(2,zero,low)
+ret(zero)
+end end ret(mask) lit[0]
+
+u:b zero=lit[0] closed=xcall(3,0) lt(zero,closed)
+:u mask=lit[4294967295] id=xcall(4) and(id,mask)
+u:u xcall(5,0) lit[0]
+:b zero=lit[0] switched=xcall(6) lt(zero,switched)

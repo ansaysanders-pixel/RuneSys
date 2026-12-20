@@ -1,0 +1,7 @@
+r4 use[std/stack.rn]
+m:u mcall000
+m:b mcall010
+mu:u mcall0201
+m:u mlen0 lit[8] lit[0] lt12 if4 ret3 end mrq03
+m:u mlen0 lit[8] lit[0] lt12 if4 ret3 end mrq03 cell2 loop load6 lt71 brf8 mrq07 sub72 mwq0(10)9 add72 store6(12) end sub12 msetlen0(14) ret5 lit[0]
+m:u mcall030

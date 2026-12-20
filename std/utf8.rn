@@ -1,0 +1,11 @@
+r4
+u:b lit[1114111] lit[0] lit[1] lit[55296] lit[57343] lt10 if6 eq23 ret7 end lt04 if8 ret8 end lt50
+u:u lit[0] lit[128] lit[1] lit[2048] lit[2] lit[65536] lit[3] lit[4] call00 not9 if(10) ret1 end lt02 if(11) ret3 end lt04 if(12) ret5 end lt06 sel(13)78
+xu:u lit[1114112] lit[128] lit[194] lit[244] lit[224] lit[240] lit[3] lit[4] lit[2] lit[15] lit[7] lit[31] lit[1] lit[192] lit[6] lit[63] len0 lt1(18) not(19) if(20) ret2 end get01 lt(21)3 if(22) ret(21) end lt(21)4 if(23) ret2 end lt5(21) if(24) ret2 end lt(21)6 lt(21)7 sel(26)89 sel(25)(10)(27) sub(18)1 lt(29)(28) if(30) ret2 end sel(26)(11)(12) sel(25)(13)(31) and(21)(32) cell(33) cell(14) loop load(35) lt(36)(28) brf(37) add1(36) get0(38) and(39)(15) eq(40)3 not(41) if(42) ret2 end load(34) shl(43)(16) and(39)(17) or(44)(45) store(34)(46) add(36)(14) store(35)(48) end load(34) call1(50) eq(51)(28) sel(52)(50)2
+x:u lit[0] len0 cell1 loop load3 lt42 brf5 call204 call16 lt17 brf8 add47 store39 end load3
+x:b len0 call30 eq12
+x:u lit[0] lit[18446744073709551615] lit[1] len0 cell1 cell1 loop load5 lt74 brf8 call207 call19 eq(10)1 if(11) ret2 end add7(10) store5(12) load6 add(14)3 store6(15) end load6
+xu:b lit[0] lit[1] lit[192] lit[128] len0 eq16 if7 ret7 end lt61 if8 eq23 ret9 end get01 and(10)4 eq(11)5 not(12)
+um:u lit[0] lit[1] lit[63] lit[128] lit[6] lit[2] lit[3] lit[224] lit[240] lit[192] call10 eq(12)2 if(13) ret2 end msetlen1(12) eq(12)3 if(15) mset120 ret3 end cell(12) cell0 loop load(17) lt3(19) brf(20) sub(19)3 load(18) and(22)4 or(23)5 mset1(21)(24) shr(22)6 store(18)(26) store(17)(21) end eq(12)7 eq(12)8 sel(30)9(10) sel(29)(11)(31) load(18) or(32)(33) mset12(34) ret(12) lit[0]
+u:u lit[65536] lit[1] lit[2] call00 if4 lt01 sel523 ret6 end lit[0]
+um:u lit[0] lit[1] lit[2] lit[8] lit[65536] lit[10] lit[1023] lit[55296] lit[56320] lit[4] lit[3] call80 eq(13)2 if(14) ret2 end eq(13)3 if(15) msetlen14 mset120 shr05 mset13(18) ret3 end sub06 shr(20)7 and(20)8 add(21)9 add(22)(10) msetlen1(11) mset12(23) shr(23)5 mset13(27) mset14(24) shr(24)5 mset1(12)(30) ret(13) lit[0]

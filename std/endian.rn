@@ -1,0 +1,13 @@
+r4
+mu:u lit[0] lit[2] lit[1] lit[3] mlen0 lt61 if7 ret2 end sub61 lt83 if9 ret2 end cell2 cell2 loop load(11) lt(12)3 brf(13) add1(12) sub4(12) shl(12)5 mget0(14) shl(17)(16) load(10) or(18)(19) store(10)(20) add(12)4 store(11)(22) end load(10)
+muu:u lit[0] lit[2] lit[1] lit[3] mlen0 lt71 if8 ret3 end sub71 lt94 if(10) ret3 end cell3 loop load(11) lt(12)4 brf(13) add1(12) sub5(12) shl(12)6 shr2(16) mset0(14)(17) add(12)5 store(11)(19) end ret4 lit[0]
+mu:u lit[0] lit[2] lit[1] lit[3] mlen0 lt61 if7 ret2 end sub61 lt83 if9 ret2 end cell2 cell2 loop load(11) lt(12)3 brf(13) add1(12) sub4(12) shl(15)5 mget0(14) shl(17)(16) load(10) or(18)(19) store(10)(20) add(12)4 store(11)(22) end load(10)
+muu:u lit[0] lit[2] lit[1] lit[3] mlen0 lt71 if8 ret3 end sub71 lt94 if(10) ret3 end cell3 loop load(11) lt(12)4 brf(13) add1(12) sub5(12) shl(15)6 shr2(16) mset0(14)(17) add(12)5 store(11)(19) end ret4 lit[0]
+mu:u lit[0] lit[4] lit[3] lit[1] mlen0 lt61 if7 ret2 end sub61 lt83 if9 ret2 end cell2 cell2 loop load(11) lt(12)3 brf(13) add1(12) sub4(12) shl(12)4 mget0(14) shl(17)(16) load(10) or(18)(19) store(10)(20) add(12)5 store(11)(22) end load(10)
+muu:u lit[0] lit[4] lit[3] lit[1] mlen0 lt71 if8 ret3 end sub71 lt94 if(10) ret3 end cell3 loop load(11) lt(12)4 brf(13) add1(12) sub5(12) shl(12)5 shr2(16) mset0(14)(17) add(12)6 store(11)(19) end ret4 lit[0]
+mu:u lit[0] lit[4] lit[3] lit[1] mlen0 lt61 if7 ret2 end sub61 lt83 if9 ret2 end cell2 cell2 loop load(11) lt(12)3 brf(13) add1(12) sub4(12) shl(15)4 mget0(14) shl(17)(16) load(10) or(18)(19) store(10)(20) add(12)5 store(11)(22) end load(10)
+muu:u lit[0] lit[4] lit[3] lit[1] mlen0 lt71 if8 ret3 end sub71 lt94 if(10) ret3 end cell3 loop load(11) lt(12)4 brf(13) add1(12) sub5(12) shl(15)5 shr2(16) mset0(14)(17) add(12)6 store(11)(19) end ret4 lit[0]
+mu:u lit[0] lit[8] lit[7] lit[3] lit[1] mlen0 lt71 if8 ret2 end sub71 lt93 if(10) ret2 end cell2 cell2 loop load(12) lt(13)3 brf(14) add1(13) sub4(13) shl(13)5 mget0(15) shl(18)(17) load(11) or(19)(20) store(11)(21) add(13)6 store(12)(23) end load(11)
+muu:u lit[0] lit[8] lit[7] lit[3] lit[1] mlen0 lt81 if9 ret3 end sub81 lt(10)4 if(11) ret3 end cell3 loop load(12) lt(13)4 brf(14) add1(13) sub5(13) shl(13)6 shr2(17) mset0(15)(18) add(13)7 store(12)(20) end ret4 lit[0]
+mu:u lit[0] lit[8] lit[7] lit[3] lit[1] mlen0 lt71 if8 ret2 end sub71 lt93 if(10) ret2 end cell2 cell2 loop load(12) lt(13)3 brf(14) add1(13) sub4(13) shl(16)5 mget0(15) shl(18)(17) load(11) or(19)(20) store(11)(21) add(13)6 store(12)(23) end load(11)
+muu:u lit[0] lit[8] lit[7] lit[3] lit[1] mlen0 lt81 if9 ret3 end sub81 lt(10)4 if(11) ret3 end cell3 loop load(12) lt(13)4 brf(14) add1(13) sub5(13) shl(16)6 shr2(17) mset0(15)(18) add(13)7 store(12)(20) end ret4 lit[0]

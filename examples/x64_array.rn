@@ -1,0 +1,10 @@
+r4 named bare[x86_64] layout[4198400,4718592,64,5242880,0] entry[0] win64
+:u p=ram[8] z=lit[0] one=lit[1] n=lit[7] i=cell(z) total=cell(z)
+loop j=load(i) more=lt(j,n) brf(more)
+value=mul(j,j) putq(p,j,value) next=add(j,one) store(i,next) end
+store(i,z)
+loop idx=load(i) ok=lt(idx,n) brf(ok)
+v=getq(p,idx,z) old=load(total) sum=add(old,v) store(total,sum)
+inc=add(idx,one) store(i,inc) end
+invalid=putq(p,n,one) if(invalid) store(total,z) end
+answer=load(total) getq(p,n,answer)

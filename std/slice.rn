@@ -1,0 +1,12 @@
+r4
+m:u lit[3] mlen0 shr21
+muu:u lit[3] call00 lt14 if5 shl13 mrq06 ret7 end ret2 lit[0]
+mu:u lit[0] lit[1] lit[3] call00 cell2 cell5 loop load6 load7 lt89 brf(10) add89 shr(11)3 shl(12)4 mrq0(13) lt(14)1 if(15) add(12)3 store6(16) else store7(12) end end load6
+mu:u lit[0] lit[1] lit[3] call00 cell2 cell5 loop load6 load7 lt89 brf(10) add89 shr(11)3 shl(12)4 mrq0(13) lt1(14) if(15) store7(12) else add(12)3 store6(17) end end load6
+mum:b lit[8] lit[0] lit[3] lit[1] call201 call00 msetlen23 mwq247 lt78 if(11) shl75 mrq0(12) eq(13)1 ret(14) end eq46
+m:b lit[1] lit[3] lit[8] lit[0] call00 cell1 loop load6 lt75 brf8 shl72 sub93 mrq0(10) mrq09 lt(12)(11) if(13) eq41 ret(14) end add71 store6(15) end eq44
+muu:b lit[0] lit[1] lit[3] call00 lt62 if7 eq34 ret8 end lt21 if9 eq34 ret(10) end cell1 cell2 loop load(11) load(12) lt(13)(14) brf(15) sub(14)4 shl(13)5 shl(16)5 mrq0(17) mrq0(18) mwq0(17)(20) mwq0(18)(19) add(13)4 store(11)(23) store(12)(16) end eq33
+mu:b lit[0] lit[1] call00 lt41 if5 eq23 ret6 end call6021 call6014 call6024
+mu:b lit[0] lit[1] call00 lt41 if5 eq23 ret6 end sub41 call707
+m:u lit[0] lit[1] lit[3] lit[8] call00 eq51 if6 ret1 end cell2 cell2 loop load7 lt95 brf(10) load8 shl93 shl(11)3 sub(13)4 mrq0(12) mrq0(14) eq(15)(16) not(17) if(18) mwq0(13)(15) add(11)2 store8(20) end add92 store7(22) end load8 shl(24)3 msetlen0(25) ret(24) lit[0]
+muu:u lit[1] lit[3] call00 lt15 if6 sub53 shl74 shl14 mrq09 mrq08 mwq09(11) msetlen08 ret(10) end ret2 lit[0]

@@ -1,0 +1,6 @@
+r4 named
+poly[ub,ub] TU:U ret(1) endpoly
+poly[ub,ub,ub] TUV:V ret(2) endpoly
+:u
+seven=lit[7] yes=eq(seven,seven) a=call(2,yes,seven) b=call(1,a,yes)
+x=call(9,b,a,b) if(x) r=sub(a,seven) ret(r) end lit[1]

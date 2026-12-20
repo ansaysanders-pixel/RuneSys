@@ -1,0 +1,25 @@
+r4 cap[ffi]
+:u
+capacity = lit[16]
+buffer = mnew capacity
+msetlen buffer capacity
+zero = lit[0]
+first = lit[65]
+index = cell zero
+step = lit[1]
+loop
+i = load index
+more = lt i capacity
+brf more
+byte = add first i
+mset buffer i byte
+next = add i step
+store index next
+end
+last = lit[15]
+actual = mget buffer last
+expected = lit[80]
+rc = sub actual expected
+mfree buffer
+ret rc
+lit[0]

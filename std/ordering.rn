@@ -1,0 +1,10 @@
+r4
+uu:u lit[2] lit[1] lit[0] lt01 lt10 sel623 sel547
+u:u lit[2] sub10
+uu:u lit[1] eq02 sel310
+u:b lit[0] eq01
+u:b lit[1] eq01
+u:b lit[2] eq01
+u:b lit[2] lt01
+u:b lit[0] lt10
+u:b lit[1] eq01 not2

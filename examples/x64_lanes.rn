@@ -1,0 +1,11 @@
+r4 named bare[x86_64] layout[4198400,4718592,64,5242880,0] entry[0] win64
+:u
+n=lit[50000000] z=lit[0] one=lit[1] i=cell(z)
+two=lit[2] seed=pair(one,two) acc=vcell(seed)
+a=lit[1664525] b=lit[69069] step=pair(a,b)
+x=lit[123456789] y=lit[987654321] mask=pair(x,y)
+loop idx=load(i) more=lt(idx,n) brf(more)
+state=vget(acc) sum=vadd(state,step)
+result=vxor(sum,mask) vset(acc,result)
+next=add(idx,one) store(i,next) end
+final=vget(acc) lo=vlo(final) hi=vhi(final) xor(lo,hi)

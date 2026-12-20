@@ -1,0 +1,19 @@
+r4
+u:b lit[128] lt01
+u:b lit[65] lit[0] lit[1] lit[91] lt01 if5 eq23 ret6 end lt04
+u:b lit[97] lit[0] lit[1] lit[123] lt01 if5 eq23 ret6 end lt04
+u:b lit[48] lit[0] lit[1] lit[58] lt01 if5 eq23 ret6 end lt04
+u:b lit[33] lit[0] lit[1] lit[127] lt01 if5 eq23 ret6 end lt04
+u:b lit[32] lit[0] lit[1] lit[127] lt01 if5 eq23 ret6 end lt04
+u:b lit[32] or01 call22
+u:b call30 if1 ret1 end call60
+u:b lit[32] lit[97] lit[0] lit[1] lit[103] call30 if6 ret6 end or01 lt72 if8 eq34 ret9 end lt75
+u:b lit[32] lit[9] lit[10] lit[12] lit[13] eq01 if6 ret6 end eq02 if7 ret7 end eq03 if8 ret8 end eq04 if9 ret9 end eq05
+u:b lit[11] eq01 if2 ret2 end call90
+u:b lit[32] lit[127] lt01 if3 ret3 end eq02
+u:b lit[0] lit[1] call40 if3 call70 not4 ret5 end eq12
+u:u lit[32] call10 or01 sel230
+u:u lit[32] call20 sub01 sel230
+uu:b call(13)0 call(13)1 eq23
+uuu:u lit[2] lit[36] lit[87] lit[48] lt13 if7 ret2 end lt41 if8 ret2 end call60 call30 call(13)0 sub(11)5 sub06 sel(10)(13)2 sel9(12)(14) lt(15)1 sel(16)(15)2
+uuu:u lit[36] lit[10] lit[87] lit[48] lt31 if7 ret2 end lt01 if8 lt04 add05 add06 sel9(11)(10) ret(12) end ret2 lit[0]
