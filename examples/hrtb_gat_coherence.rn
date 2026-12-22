@@ -1,0 +1,11 @@
+r4 named cap[ffi] rec[8]
+crate[app]
+trait[Reader:1]
+u:u add(0,0)
+gfn[id:T] T:T ret(0) endgfn
+impl[Reader:0:0]
+hrtb[for<r>Reader]
+:u
+let[a:?]=lit[21]
+v=gcall(id,_,a)
+tcall(Reader,0,0,v)

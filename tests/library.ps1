@@ -10,7 +10,7 @@ try {
         $module = $group.Name
         $lines = Get-Content "std/$module.rn" | Where-Object { $_.Trim() -ne '' }
         $calls = Get-Content "tests/library/$module.rn" -Raw
-        if ($lines.Count -ne $group.Count + 1 -or $lines[0] -ne 'r4') {throw "API count mismatch $module"}
+        if ($lines.Count -ne $group.Count + 1 -or $lines[0] -notmatch '^r4(\s+(cap|ext)\[[^\]]*\])*$') {throw "API count mismatch $module"}
         $ordinal = 0
         foreach ($item in $group.Group) {
             $operand = if ($ordinal -lt 10) { "$ordinal" } else { "($ordinal)" }
@@ -35,7 +35,7 @@ try {
             $file = [IO.Path]::GetFileNameWithoutExtension($src)
             $exe = "$dir/$file-$mode.exe"
             $caps = @()
-            if ($src -in @('tests/stdlib.rn','tests/containers.rn','tests/thread.rn','examples/poly.rn')) { $caps = @('--allow-cap=ffi') }
+            if ($src -in @('tests/stdlib.rn','tests/containers.rn','tests/thread.rn','examples/poly.rn') -or ((Get-Content $src -Raw) -match 'cap\[')) { $caps = @('--allow-cap=ffi,io,fs.r,fs.w') }
             $json = & $Compiler build $src -o $exe @flags @caps | ConvertFrom-Json
             if ($LASTEXITCODE -or !$json.built) { throw "$mode $src $($json.err.code)" }
             $proc = Start-Process -FilePath ".\$exe" -WindowStyle Hidden -PassThru

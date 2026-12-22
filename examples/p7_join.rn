@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+uu:u sub(0,1)
+asyncfn[left] x=lit[61] d=lit[5] await_sleep(d) await_ready(x) endasync
+asyncfn[right] y=lit[19] await_yield await_ready(y) endasync
+:u join_on(left,right,0)

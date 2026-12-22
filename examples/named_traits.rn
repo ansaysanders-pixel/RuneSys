@@ -1,0 +1,12 @@
+r4 named cap[ffi] rec[8]
+trait[Base:1] trait[Mid:1] trait[Top:1]
+super[Mid:Base] super[Top:Mid]
+blanket[Top:Base+Mid:0?Mid=u]
+blanket_item[Mid:0:u]
+require[0:Base+Mid+Top]
+blanket[Mid:Base:0]
+u:u add(0,0)
+impl[Base:0:0]
+:u
+v=lit[21]
+tcall(Top,0,0,v)

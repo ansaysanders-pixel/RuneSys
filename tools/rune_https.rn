@@ -1,0 +1,267 @@
+r4 named cap[cli,ffi,io,fs.w] use[std/crypto.rn] ext[winhttp.dll:WinHttpOpen,WinHttpConnect,WinHttpOpenRequest,WinHttpSendRequest,WinHttpReceiveResponse,WinHttpQueryHeaders,WinHttpReadData,WinHttpCloseHandle,WinHttpSetTimeouts]
+mx:u
+c0=lit[0]
+c1=lit[1]
+n=len(1)
+i=cell(c0)
+loop
+  iv=load(i)
+  go=lt(iv,n)
+  brf(go)
+  b=get(1,iv)
+  mpush(0,b)
+  mpush(0,c0)
+  iv1=add(iv,c1)
+  store(i,iv1)
+end
+mpush(0,c0)
+mpush(0,c0)
+ret(n)
+x:u
+c0=lit[0]
+c1=lit[1]
+c10=lit[10]
+c48=lit[48]
+n=len(0)
+acc=cell(c0)
+i=cell(c0)
+loop
+  iv=load(i)
+  go=lt(iv,n)
+  brf(go)
+  b=get(0,iv)
+  d=sub(b,c48)
+  ok=lt(d,c10)
+  if(ok)
+    av=load(acc)
+    a1=mul(av,c10)
+    a2=add(a1,d)
+    store(acc,a2)
+  end
+  iv1=add(iv,c1)
+  store(i,iv1)
+end
+r=load(acc)
+ret(r)
+u:u
+c10=lit[10]
+c48=lit[48]
+c87=lit[87]
+isD=lt(0,c10)
+d1=add(0,c48)
+d2=add(0,c87)
+r=sel(isD,d1,d2)
+ret(r)
+u:u
+c32=lit[32]
+c65=lit[65]
+c91=lit[91]
+geA=lt(0,c65)
+notGe=not(geA)
+ltZ=lt(0,c91)
+lo=add(0,c32)
+r=sel(notGe,0,0)
+if(notGe)
+  if(ltZ)
+    ret(lo)
+  end
+end
+ret(0)
+:u
+argc0=argc
+c0=lit[0]
+c1=lit[1]
+c2=lit[2]
+c3=lit[3]
+c4=lit[4]
+c5=lit[5]
+c15=lit[15]
+c16=lit[16]
+c32=lit[32]
+c45=lit[45]
+c64=lit[64]
+c200=lit[200]
+c300=lit[300]
+c1024=lit[1024]
+c4096=lit[4096]
+c15000=lit[15000]
+cMaxBody=lit[4194304]
+cSecure=lit[8388608]
+cQStatus=lit[536870931]
+cMask32=lit[4294967295]
+has4=lt(c3,argc0)
+noArgs=not(has4)
+if(noArgs) ret(c1) end
+hostArg=argv(c0)
+portArg=argv(c1)
+pathArg=argv(c2)
+tlsArg=argv(c3)
+portNum=call(1,portArg)
+tlsNum=call(1,tlsArg)
+isTls=eq(tlsNum,c1)
+reqFlags=sel(isTls,cSecure,c0)
+hostW=mnew(c1024)
+msetlen(hostW,c0)
+call(0,hostW,hostArg)
+pathW=mnew(c4096)
+msetlen(pathW,c0)
+call(0,pathW,pathArg)
+uaW=bytes[520075006e0065005300790073002f0032000000]
+uaP=sptr(uaW)
+hSess=xcall(0,uaP,c0,c0,c0,c0)
+badS=eq(hSess,c0)
+if(badS) mfree(hostW) mfree(pathW) ret(c2) end
+xcall(8,hSess,c15000,c15000,c15000,c15000)
+hostP=mptr(hostW)
+hConn=xcall(1,hSess,hostP,portNum,c0)
+badC=eq(hConn,c0)
+if(badC) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c2) end
+pathP=mptr(pathW)
+hReq=xcall(2,hConn,c0,pathP,c0,c0,c0,reqFlags)
+badR=eq(hReq,c0)
+if(badR) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c2) end
+okSend=xcall(3,hReq,c0,c0,c0,c0,c0,c0)
+badSend=eq(okSend,c0)
+if(badSend) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c2) end
+okRecv=xcall(4,hReq,c0)
+badRecv=eq(okRecv,c0)
+if(badRecv) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c2) end
+stCell=cell(c0)
+stLenCell=cell(c4)
+stPtr=cptr(stCell)
+stLenPtr=cptr(stLenCell)
+okHdr=xcall(5,hReq,cQStatus,c0,stPtr,stLenPtr,c0)
+badHdr=eq(okHdr,c0)
+if(badHdr) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c2) end
+stVal0=load(stCell)
+stCode=and(stVal0,cMask32)
+lt200=lt(stCode,c200)
+ge300=lt(stCode,c300)
+badSt1=not(ge300)
+if(lt200) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c3) end
+if(badSt1) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(hostW) mfree(pathW) ret(c3) end
+bodyBuf=mnew(cMaxBody)
+msetlen(bodyBuf,c0)
+chunk=mnew(c4096)
+msetlen(chunk,c4096)
+chunkP=mptr(chunk)
+rdCell=cell(c0)
+rdPtr=cptr(rdCell)
+loop
+  store(rdCell,c0)
+  okRd=xcall(6,hReq,chunkP,c4096,rdPtr)
+  notOkRd=eq(okRd,c0)
+  if(notOkRd) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(chunk) mfree(bodyBuf) mfree(hostW) mfree(pathW) ret(c2) end
+  got0=load(rdCell)
+  got=and(got0,cMask32)
+  hasGot=lt(c0,got)
+  brf(hasGot)
+  curL=mlen(bodyBuf)
+  newL=add(curL,got)
+  tooBig=lt(cMaxBody,newL)
+  if(tooBig) xcall(7,hReq) xcall(7,hConn) xcall(7,hSess) mfree(chunk) mfree(bodyBuf) mfree(hostW) mfree(pathW) ret(c2) end
+  ci=cell(c0)
+  loop
+    cv=load(ci)
+    goC=lt(cv,got)
+    brf(goC)
+    cb=mget(chunk,cv)
+    mpush(bodyBuf,cb)
+    cv1=add(cv,c1)
+    store(ci,cv1)
+  end
+end
+xcall(7,hReq)
+xcall(7,hConn)
+xcall(7,hSess)
+mfree(chunk)
+mfree(hostW)
+mfree(pathW)
+hasSha=lt(c5,argc0)
+if(hasSha)
+  expHex=argv(c5)
+  expLen=len(expHex)
+  okExpLen=eq(expLen,c64)
+  badExpLen=not(okExpLen)
+  if(badExpLen)
+    errJson=bytes[7b226f6b223a66616c73652c22657272223a7b22636f6465223a22455f52454749535452595f48415348227d7d0a]
+    out(errJson)
+    mfree(bodyBuf)
+    ret(c4)
+  end
+  dig=mnew(c32)
+  msetlen(dig,c32)
+  mcall(0,5,bodyBuf,dig)
+  actHex=mnew(c64)
+  msetlen(actHex,c0)
+  hi=cell(c0)
+  loop
+    hv=load(hi)
+    goH=lt(hv,c32)
+    brf(goH)
+    db=mget(dig,hv)
+    nibHi=shr(db,c4)
+    nibLo=and(db,c15)
+    chHi=call(2,nibHi)
+    chLo=call(2,nibLo)
+    mpush(actHex,chHi)
+    mpush(actHex,chLo)
+    hv1=add(hv,c1)
+    store(hi,hv1)
+  end
+  mfree(dig)
+  mismatch=cell(c0)
+  mi=cell(c0)
+  loop
+    mv=load(mi)
+    goM=lt(mv,c64)
+    brf(goM)
+    ab=mget(actHex,mv)
+    eb0=get(expHex,mv)
+    eb=call(3,eb0)
+    eqB=eq(ab,eb)
+    neB=not(eqB)
+    if(neB) store(mismatch,c1) end
+    mv1=add(mv,c1)
+    store(mi,mv1)
+  end
+  mfree(actHex)
+  mmv=load(mismatch)
+  isBadH=eq(mmv,c1)
+  if(isBadH)
+    errJson2=bytes[7b226f6b223a66616c73652c22657272223a7b22636f6465223a22455f52454749535452595f48415348227d7d0a]
+    out(errJson2)
+    mfree(bodyBuf)
+    ret(c4)
+  end
+end
+bodyLen=mlen(bodyBuf)
+bodySl=mslice(bodyBuf,c0,bodyLen)
+hasOut=lt(c4,argc0)
+wroteFile=cell(c0)
+if(hasOut)
+  outArg=argv(c4)
+  outLen=len(outArg)
+  isDash=cell(c0)
+  isLen1=eq(outLen,c1)
+  if(isLen1)
+    ob0=get(outArg,c0)
+    isD0=eq(ob0,c45)
+    if(isD0) store(isDash,c1) end
+  end
+  dv=load(isDash)
+  notDash=eq(dv,c0)
+  if(notDash)
+    stored=fsw(outArg,bodySl)
+    failed=eq(stored,c0)
+    if(failed) mfree(bodyBuf) ret(c2) end
+    store(wroteFile,c1)
+  end
+end
+wf=load(wroteFile)
+needStdout=eq(wf,c0)
+if(needStdout)
+  out(bodySl)
+end
+mfree(bodyBuf)
+ret(c0)

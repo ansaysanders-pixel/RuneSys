@@ -1,0 +1,3 @@
+r4 named :u
+  a=lit[9] b=lit[5] c=mul(a,b)
+  d=lit[3] sub(c,d)

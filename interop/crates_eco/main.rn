@@ -1,0 +1,84 @@
+r4 named cap[ffi] ext[rune_eco.dll:rune_json_parse_handle,rune_json_get_u64,rune_json_free_handle,rune_serde_sum_and_encode,rune_rayon_par_sum_sq,rune_regex_count_matches]
+gstruct[HandleBox:T:handle:T]
+m:u
+p=mptr(0)
+h=sget(HandleBox<u64>,handle,p)
+xcall(2,h)
+:u
+z=lit[0]
+one=lit[1]
+c2=lit[2]
+c3=lit[3]
+c4=lit[4]
+c5=lit[5]
+c6=lit[6]
+c42=lit[42]
+c100=lit[100]
+c123=lit[123]
+c256=lit[256]
+c800=lit[800]
+rc=cell(c42)
+jsonIn=bytes[7b226e616d65223a2252756e65537973222c2262617365223a33352c22626f6e7573223a377d]
+jPtr=sptr(jsonIn)
+jLen=len(jsonIn)
+outBuf=mnew(c256)
+msetlen(outBuf,c256)
+outP=mptr(outBuf)
+written=xcall(3,jPtr,jLen,outP,c256)
+okW=lt(z,written)
+badW=not(okW)
+if(badW) store(rc,c3) end
+b0=mgetb(outBuf,z)
+okB0=eq(b0,c123)
+badB0=not(okB0)
+if(badB0) store(rc,c4) end
+mfree(outBuf)
+arr=mnew(c800)
+msetlen(arr,c800)
+i=cell(z)
+loop
+  iv=load(i)
+  go=lt(iv,c100)
+  brf(go)
+  val=add(iv,one)
+  msetq(arr,iv,val)
+  store(i,val)
+end
+arrP=mptr(arr)
+parSum=xcall(4,arrP,c100)
+mfree(arr)
+expSum=lit[338350]
+okPar=eq(parSum,expSum)
+badPar=not(okPar)
+if(badPar) store(rc,c5) end
+pat=bytes[5b302d395d2b]
+patP=sptr(pat)
+patL=len(pat)
+txt=bytes[7631322d6265746133342d72633536]
+txtP=sptr(txt)
+txtL=len(txt)
+mcnt=xcall(5,patP,patL,txtP,txtL)
+okRe=eq(mcnt,c3)
+badRe=not(okRe)
+if(badRe) store(rc,c6) end
+jbSz=ssize(HandleBox<u64>)
+jb=mnew(jbSz)
+msetlen(jb,jbSz)
+jbP=mptr(jb)
+h=xcall(0,jPtr,jLen)
+sset(HandleBox<u64>,handle,jbP,h)
+kBase=bytes[62617365]
+kBaseP=sptr(kBase)
+kBaseL=len(kBase)
+kBon=bytes[626f6e7573]
+kBonP=sptr(kBon)
+kBonL=len(kBon)
+hCur=sget(HandleBox<u64>,handle,jbP)
+vBase=xcall(1,hCur,kBaseP,kBaseL)
+vBon=xcall(1,hCur,kBonP,kBonL)
+call(0,jb)
+mfree(jb)
+sum1=add(vBase,vBon)
+ok1=eq(sum1,c42)
+rcVal=load(rc)
+sel(ok1,rcVal,c2)

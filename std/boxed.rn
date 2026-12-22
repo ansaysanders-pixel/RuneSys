@@ -1,0 +1,7 @@
+r4 cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc,HeapFree]
+u:u lit[8] xcall0 xcall1211 lit[0] lt43 if5 pwq30 end ret3 lit[0]
+u:u prq0
+uu:u pwq01 ret1 lit[0]
+u:u ret0 lit[0]
+u:u ret0 lit[0]
+u:b lit[0] xcall0 xcall2210 lit[4294967295] and34 lt15

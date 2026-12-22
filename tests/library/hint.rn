@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/hint.rn]
+:u lit[0] lit[42] eq00 lit[1] lit[2] lit[3] mcall001 eq61 not7 if8 ret3 end mcall01 mcall022 not(10) if(11) ret4 end mcall032 not(12) if(13) ret5 end lit[0]

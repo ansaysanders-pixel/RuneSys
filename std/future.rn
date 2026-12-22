@@ -1,0 +1,7 @@
+r4
+mu:u lit[0] lit[1] lit[8] lit[16] msetlen05 mwq023 mwq041 ret1 lit[0]
+m:u lit[0] lit[8] lit[16] msetlen03 mwq011 mwq021 ret1 lit[0]
+m:b lit[0] lit[1] mrq01 eq32
+m:u lit[8] mrq01
+mm:b lit[0] lit[1] mrq02 mrq12 eq43 eq53 sel632 sel732 and89 eq(10)3
+mm:u lit[0] lit[1] lit[2] mrq02 mrq12 eq53 if7 ret3 end eq63 if8 ret4 end ret2 lit[0]

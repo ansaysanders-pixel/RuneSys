@@ -1,0 +1,2 @@
+compiler/runec.RuneSys text eol=lf
+examples/workspace/* text eol=lf

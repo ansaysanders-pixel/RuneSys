@@ -1,0 +1,5 @@
+r4
+:u lit[0]
+:b lit[0] lit[1] eq01
+:u lit[0]
+m:u lit[0] mlen0 mfill012 ret2 lit[0]

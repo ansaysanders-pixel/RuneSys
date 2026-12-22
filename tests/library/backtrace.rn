@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/backtrace.rn]
+:u lit[0] lit[8] lit[128] lit[1] lit[2] mnew2 msetlen52 mcall0051 lt07 not8 if9 ret3 end mcall0150 lt0(10) not(11) if(12) ret4 end mfree5 lit[0]

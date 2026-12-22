@@ -1,0 +1,2 @@
+r4 use[std/regex.rn]
+:u lit[0] lit[1] lit[2] lit[3] lit[1] lit[2] lit[3] lit[4] lit[5] lit[6] bytes[68656c6c6f2072756e657379732032303236] bytes[72756e65] bytes[5e68656c] bytes[2e2e323624] bytes[61622a63] bytes[65] bytes[5e72756e65] mcall02(11)(10) not(17) if(18) ret4 end mcall02(12)(10) not(19) if(20) ret5 end mcall02(13)(10) not(21) if(22) ret6 end bytes[6162626263] mcall02(14)(23) not(24) if(25) ret7 end mcall02(16)(10) if(26) ret8 end mcall03(15)(10) eq(27)2 not(28) if(29) ret9 end mcall00(11)(10)00 mcall01(11)(10) lit[6] eq(31)(32) not(33) if(34) ret9 end lit[0]

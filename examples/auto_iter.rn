@@ -1,0 +1,6 @@
+r4 named
+closure[aff(x):u] t=mul(x,sc) add(t,bi) endclosure
+closure[below(x):b] lt(x,lim) endclosure
+:u
+n=lit[10] sc=lit[2] bi=lit[1] lim=lit[16] s1=lit[1] t3=lit[3]
+iter[range:n|rev|map(aff)|filter(below)|skip(s1)|take(t3)|sum]

@@ -1,0 +1,11 @@
+r4 cap[ffi]
+mu:u lit[0] lit[1] lit[10] lit[48] mlen0 eq62 if7 ret2 end eq12 if8 msetb025 ret3 end lit[32] mnew(10) msetlen(11)(10) cell1 cell2 loop load(13) lt2(15) brf(16) rem(15)4 add(17)5 load(14) msetb(11)(19)(18) add(19)3 store(14)(21) div(15)4 store(13)(23) end load(14) lt6(25) if(26) mfree(11) ret2 end cell2 loop load(28) lt(29)(25) brf(30) sub(25)3 sub(31)(29) mgetb(11)(32) msetb0(29)(33) add(29)3 store(28)(35) end mfree(11) ret(25) lit[0]
+mu:u lit[0] lit[1] lit[10] lit[45] lit[48] mlen0 eq72 if8 ret2 end slt12 if9 lit[32] mnew(10) msetlen(11)(10) sub21 cell(13) cell2 loop load(14) lt2(16) brf(17) rem(16)4 add(18)6 load(15) msetb(11)(20)(19) add(20)3 store(15)(22) div(16)4 store(14)(24) end load(15) add(26)3 lt7(27) if(28) mfree(11) ret2 end msetb025 cell2 loop load(31) lt(32)(26) brf(33) sub(26)3 sub(34)(32) mgetb(11)(35) add(32)3 msetb0(37)(36) add(32)3 store(31)(39) end mfree(11) ret(27) end call001 ret(42) lit[0]
+mu:u lit[0] lit[1] lit[4] lit[10] lit[15] lit[48] lit[87] mlen0 eq92 if(10) ret2 end eq12 if(11) msetb027 ret3 end lit[32] mnew(13) msetlen(14)(13) cell1 cell2 loop load(16) lt2(18) brf(19) and(18)6 lt(20)5 sel(21)78 add(20)(22) load(17) msetb(14)(24)(23) add(24)3 store(17)(26) shr(18)4 store(16)(28) end load(17) lt9(30) if(31) mfree(14) ret2 end cell2 loop load(33) lt(34)(30) brf(35) sub(30)3 sub(36)(34) mgetb(14)(37) msetb0(34)(38) add(34)3 store(33)(40) end mfree(14) ret(30) lit[0]
+mb:u lit[0] lit[1] lit[2] lit[3] lit[4] lit[5] mlen0 if1 lt86 if9 ret2 end lit[116] lit[114] lit[117] lit[101] msetb02(10) msetb03(11) msetb04(12) msetb05(13) ret6 end lt87 if(18) ret2 end lit[102] lit[97] lit[108] lit[115] lit[101] msetb02(19) msetb03(20) msetb04(21) msetb05(22) msetb06(23) ret7 lit[0]
+u:u lit[4294967295] lit[18446744073709551615] lt10 sel320
+u:u lit[65535] lit[18446744073709551615] lt10 sel320
+u:u lit[255] lit[18446744073709551615] lt10 sel320
+uu:u lit[0] lit[1] lit[2] lt01 if5 ret2 end eq01 sel634
+uuu:u lt01 if3 ret1 end lt20 sel420
+mu:u lit[0] lit[1] lit[14695981039346656037] lit[1099511628211] cell4 cell2 loop load7 lt81 brf9 mgetb08 load6 xor(11)(10) mul(12)5 store6(13) add83 store7(15) end load6

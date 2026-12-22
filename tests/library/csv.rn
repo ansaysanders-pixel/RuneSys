@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/csv.rn]
+:u lit[0] lit[1] lit[2] lit[3] lit[4] lit[5] lit[32] bytes[612c22622c2222632222222c34320a31302c32302c33300a] len7 mnew8 msetlen98 cell0 loop load(11) lt(12)8 brf(13) get7(12) msetb9(12)(14) add(12)1 store(11)(16) end mcall009 eq(18)2 not(19) if(20) ret1 end mcall0190 eq(21)3 not(22) if(23) ret2 end mnew6 msetlen(24)6 mcall02901(24) eq(26)5 not(27) if(28) ret3 end mgetb(24)0 lit[98] eq(29)(30) not(31) if(32) ret4 end mcall03902 lit[42] eq(33)(34) not(35) if(36) ret5 end lit[0]

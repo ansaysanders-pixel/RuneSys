@@ -1,0 +1,8 @@
+r4
+mmu:u lit[0] lit[1] cell3 cell3 loop load6 lt72 brf8 mgetfd07 mgetfd17 load5 ffma9(10)(11) store5(12) add74 store6(14) end load5
+ummu:u lit[0] lit[1] cell4 loop load6 lt73 brf8 mgetfd17 mgetfd27 ffma09(10) msetfd27(11) add75 store6(13) end lit[0]
+mmmuuu:u lit[0] lit[1] cell6 cell6 cell6 cell6 loop load8 lt(12)3 brf(13) store96 loop load9 lt(15)5 brf(16) store(11)6 store(10)6 loop load(10) lt(19)4 brf(20) mul(12)4 add(21)(19) mgetfd0(22) mul(19)5 add(24)(15) mgetfd1(25) load(11) ffma(23)(26)(27) store(11)(28) add(19)7 store(10)(30) end mul(12)5 add(32)(15) load(11) msetfd2(33)(34) add(15)7 store9(36) end add(12)7 store8(38) end lit[0]
+mmuu:u lit[0] lit[1] cell4 cell4 loop load6 lt82 brf9 store74 loop load7 lt(11)3 brf(12) mul83 add(13)(11) mgetfd0(14) mul(11)2 add(16)8 msetfd1(17)(15) add(11)5 store7(19) end add85 store6(21) end lit[0]
+mmmuu:u lit[0] lit[1] cell5 cell5 cell5 loop load7 lt(10)3 brf(11) store95 store85 loop load8 lt(14)4 brf(15) mul(10)4 add(16)(14) mgetfd0(17) mgetfd1(14) load9 ffma(18)(19)(20) store9(21) add(14)6 store8(23) end load9 msetfd2(10)(25) add(10)6 store7(27) end lit[0]
+mu:u lit[0] lit[1] cell2 cell2 loop load5 lt61 brf7 mul61 add86 mgetfd09 load4 fadd(11)(10) store4(12) add63 store5(14) end load4
+muu:u lit[0] lit[1] mul12 cell3 cell3 loop load7 lt85 brf9 mgetfd08 load6 ffma(10)(10)(11) store6(12) add84 store7(14) end load6 fsqrt(16)

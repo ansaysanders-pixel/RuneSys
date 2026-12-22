@@ -1,0 +1,4 @@
+r4
+u:u ret0 lit[0]
+mm:u mlen0 mcopy102 msetlen12 ret2 lit[0]
+mm:u lit[0] lit[1] mlen0 mlen1 eq45 not6 eq23 if7 ret2 end cell2 loop load9 lt(10)4 brf(11) mget0(10) mget1(10) eq(12)(13) not(14) if(15) ret2 end add(10)3 store9(16) end ret3 lit[0]

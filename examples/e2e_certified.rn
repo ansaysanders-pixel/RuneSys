@@ -1,0 +1,4 @@
+r4 named :u
+  a=lit[19] b=lit[23] c=lit[0]
+  sum=add(a,b)
+  add(sum,c)

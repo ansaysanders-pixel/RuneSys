@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/process.rn]
+:u lit[0] lit[64] lit[1] lit[2] lit[3] mcall00 lt05 not6 if7 ret2 end bytes[636d642e657865202f632065786974203700] mnew1 msetlen91 len8 lit[0] cell0 lit[1] loop load(13) lt(15)(11) brf(16) get8(15) mset9(15)(17) add(15)(14) store(13)(19) end mcall019 lit[7] eq(21)(22) not(23) if(24) ret3 end mfree9 mcall020 lit[0]

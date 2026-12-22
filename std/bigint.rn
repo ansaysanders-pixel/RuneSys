@@ -1,0 +1,10 @@
+r4
+mu:u lit[0] lit[1] cell1 loop load4 lt25 brf6 sub53 mgetd07 eq82 brf9 sub53 store4(10) end load4
+mu:u lit[0] lit[1] lit[2] lit[32] lit[4294967295] eq12 if7 ret2 end and16 shr15 msetd028 eq92 if(11) ret3 end msetd039 ret4 lit[0]
+mu:u lit[0] lit[1] lit[32] eq12 if5 ret2 end mgetd02 eq13 if7 ret6 end mgetd03 shl84 or69
+mumu:u lit[0] lit[1] lit[2] call001 call023 lt78 if9 ret4 end lt87 if(10) ret6 end cell7 loop load(11) lt4(12) brf(13) sub(12)5 mgetd0(14) mgetd2(14) lt(15)(16) if(17) ret4 end lt(16)(15) if(18) ret6 end store(11)(14) end ret5 lit[0]
+mumum:u lit[0] lit[1] lit[32] lit[4294967295] lt13 sel931 cell5 cell5 loop load(12) lt(13)(10) brf(14) lt(13)1 mgetd0(13) sel(15)(16)5 lt(13)3 mgetd2(13) sel(18)(19)5 add(17)(20) load(11) add(21)(22) and(23)8 msetd4(13)(24) shr(23)7 store(11)(26) add(13)6 store(12)(28) end load(11) lt5(30) if(31) msetd4(10)(30) add(10)6 ret(33) end call04(10)
+mumum:u lit[0] lit[1] lit[2] lit[32] lit[4294967295] call30123 lt(10)7 if(11) ret5 end cell5 cell5 loop load(13) lt(14)1 brf(15) mgetd0(14) lt(14)3 mgetd2(14) sel(17)(18)5 load(12) add(19)(20) lt(16)(21) if(22) shl68 add(16)(23) sub(24)(21) and(25)9 msetd4(14)(26) store(12)6 else sub(16)(21) msetd4(14)(29) store(12)5 end add(14)6 store(13)(32) end call041
+mumum:u lit[0] lit[1] lit[32] lit[4294967295] add13 cell5 loop load(10) lt(11)9 brf(12) msetd4(11)5 add(11)6 store(10)(14) end cell5 cell5 store(10)5 loop load(10) lt(19)1 brf(20) mgetd0(19) store(17)5 store(16)5 loop load(16) lt(24)3 brf(25) add(19)(24) mgetd2(24) mgetd4(26) mul(21)(27) add(28)(29) load(17) add(30)(31) and(32)8 msetd4(26)(33) shr(32)7 store(17)(35) add(24)6 store(16)(37) end load(17) lt5(39) if(40) add(19)3 mgetd4(41) add(42)(39) msetd4(41)(43) end add(19)6 store(10)(45) end call049
+mum:u lit[0] lit[1] lit[31] lit[4294967295] cell3 cell3 loop load8 lt91 brf(10) mgetd09 shl(11)4 load7 or(12)(13) and(14)6 msetd29(15) shr(11)5 store7(17) add94 store8(19) end load7 lt3(21) if(22) msetd21(21) add14 ret(24) end call021
+mum:u lit[0] lit[1] lit[31] cell3 cell1 loop load7 lt38 brf9 sub84 mgetd0(10) shr(11)4 load6 shl(13)5 or(12)(14) msetd2(10)(15) and(11)4 store6(17) store7(10) end call021

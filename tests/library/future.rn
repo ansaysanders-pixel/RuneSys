@@ -1,0 +1,2 @@
+r4 use[std/future.rn]
+:u lit[0] lit[1] lit[2] lit[16] lit[42] lit[99] lit[1] lit[2] lit[3] lit[4] lit[5] mnew3 mnew3 mcall00(11)4 mcall01(12) mcall02(11) not(15) if(16) ret6 end mcall02(12) if(17) ret7 end mcall03(11) eq(18)4 not(19) if(20) ret8 end mcall04(11)(12) if(21) ret9 end mcall05(11)(12) eq(22)1 not(23) if(24) ret(10) end lit[0]

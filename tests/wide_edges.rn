@@ -1,0 +1,15 @@
+r4 named cap[ffi] use[std/wideint.rn]
+:u z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] eight=lit[8] big=lit[516] max=lit[4294967295]
+a=mnew(eight) msetlen(a,four) b=mnew(four) msetlen(b,four) q=mnew(big) msetlen(q,four) r=mnew(four) msetlen(r,four)
+mcall(0,2,a,max) mcall(0,2,b,z)
+divzero=mcall(0,15,a,b,q,r) ok=eq(divzero,one) wrong=not(ok) if(wrong) ret(one) end
+mcall(0,2,b,one)
+same=mcall(0,15,a,b,q,q) ok2=eq(same,two) bad2=not(ok2) if(bad2) ret(two) end
+carry=mcall(0,5,a,b,q) ok3=eq(carry,one) bad3=not(ok3) if(bad3) ret(three) end
+low=mgetd(q,z) ok4=eq(low,z) bad4=not(ok4) if(bad4) ret(four) end
+borrow=mcall(0,6,q,b,r) ok5=eq(borrow,one) bad5=not(ok5) if(bad5) ret(eight) end
+negative=mcall(0,4,r,b) ok6=eq(negative,z) bad6=not(ok6) if(bad6) ret(eight) end
+msetlen(a,eight) mismatch=mcall(0,5,a,b,q) ok7=eq(mismatch,two) bad7=not(ok7) if(bad7) ret(eight) end
+msetlen(q,big) oversize=mcall(0,0,q) ok8=eq(oversize,z) bad8=not(ok8) if(bad8) ret(eight) end
+msetlen(q,three) partial=mcall(0,0,q) ok9=eq(partial,z) bad9=not(ok9) if(bad9) ret(eight) end
+mfree(a) mfree(b) mfree(q) mfree(r) lit[0]

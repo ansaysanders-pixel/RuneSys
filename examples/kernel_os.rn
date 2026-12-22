@@ -1,0 +1,27 @@
+r4 named bare[x86_64] layout[65536,196608,4096,524288,1016] entry[1] disk
+u:u
+z0=lit[0]
+p=ram[0]
+cur=peek(p)
+next=add(cur,0)
+poke(p,next)
+add(cur,z0)
+:u
+z=lit[0]
+pgsz=lit[4096]
+base=lit[1048576]
+com1=lit[1016]
+com1_lsr=lit[1021]
+ok_b=lit[79]
+cli
+cr3=rcr3
+p0=ram[0]
+poke(p0,base)
+a0=call(0,pgsz)
+lsr=inb(com1_lsr)
+outb(com1,ok_b)
+sti
+mask=lit[255]
+z2=and(cr3,z)
+add(a0,z2)
+:u lit[99]

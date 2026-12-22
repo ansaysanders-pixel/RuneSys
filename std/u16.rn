@@ -1,0 +1,19 @@
+r4
+:u lit[0]
+:u lit[65535]
+uu:u lit[65535] add01 and32
+uu:u lit[65535] sub01 and32
+uu:u lit[65535] mul01 and32
+uu:u lit[65535] and02 and12 add34 lt25 sel625
+uu:u lit[65535] and02 and12 lt34 lit[0] sub34 sel567
+uum:b lit[65535] lit[0] lit[8] and03 and13 add67 lt38 if9 msetlen24 else msetlen25 mwq248 end not9
+uum:b lit[65535] lit[0] lit[8] and03 and13 lt67 if8 msetlen24 else msetlen25 sub67 mwq24(11) end not8
+uum:b lit[65535] lit[0] lit[8] and03 and13 mul67 lt38 if9 msetlen24 else msetlen25 mwq248 end not9
+uum:b lit[65535] lit[0] lit[8] and03 and13 eq74 if8 msetlen24 else msetlen25 div67 mwq24(11) end not8
+u:u lit[65535] lit[16] lit[64] and01 clz4 sub32 sub56
+u:u lit[65535] lit[16] and01 ctz3 lt24 sel524
+u:u lit[65535] and01 popcnt2
+u:u lit[255] lit[8] and01 shr02 and41 shl32 or65
+uu:u lit[65535] lit[16] lit[15] and02 and14 shl56 sub36 shr58 or79 and(10)2
+uu:u lit[65535] lit[16] lit[15] and02 and14 shr56 sub36 shl58 or79 and(10)2
+uuu:u lit[65535] and03 and13 and23 lt45 sel754 lt68 sel968

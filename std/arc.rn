@@ -1,0 +1,13 @@
+r4 cap[ffi]
+mu:u lit[1] lit[0] lit[8] lit[16] msetlen05 mptr0 astore72 add74 pwq91 ret2 lit[0]
+m:u lit[1] mptr0 axadd21 add31
+m:u mptr0 aload1
+m:u lit[1] mptr0 axsub21 sub31
+m:u lit[8] mrq01
+m:u lit[0] lit[8] msetlen02 mptr0 astore41
+m:b lit[0] lit[1] lit[18446744073709551615] mptr0 aload4 eq53 if6 eq12 ret7 end add52 acas458 eq95
+m:u lit[1] mptr0 axsub21
+m:b lit[0] lit[18446744073709551615] mptr0 acas312 eq41
+m:u lit[0] mptr0 astore21
+mu:u lit[0] lit[8] lit[16] msetlen04 mwq021 mptr0 add73 astore82
+m:b lit[0] lit[1] lit[8] mptr0 mrq01 add43 axadd62 add72 eq85

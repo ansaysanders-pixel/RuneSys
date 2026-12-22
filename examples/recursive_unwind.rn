@@ -1,0 +1,19 @@
+r4 named cap[ffi] unwind[on]
+struct[Node:val:8,next:box[Node]]
+mu:u panic(1) lit[99]
+:u
+n1=box_new(Node) n2=box_new(Node) n3=box_new(Node) n4=box_new(Node) n5=box_new(Node)
+z0=box_null(Node)
+v1=lit[10] v2=lit[8] v3=lit[7] v4=lit[9] v5=lit[8]
+box_set(Node,val,n1,v1) box_set(Node,next,n1,n2)
+box_set(Node,val,n2,v2) box_set(Node,next,n2,n3)
+box_set(Node,val,n3,v3) box_set(Node,next,n3,n4)
+box_set(Node,val,n4,v4) box_set(Node,next,n4,n5)
+box_set(Node,val,n5,v5) box_set(Node,next,n5,z0)
+acc=cell(z0) cur=cell(n1)
+loop p=load(cur) g=lt(z0,p) brf(g) v=box_get(Node,val,p) s=load(acc) s2=add(s,v) store(acc,s2) nx=box_get(Node,next,p) store(cur,nx) end
+drop_box(Node,n1)
+sum=load(acc)
+r=catch_unwind(0,sum)
+u=is_unwound()
+mul(r,u)

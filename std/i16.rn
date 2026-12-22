@@ -1,0 +1,15 @@
+r4
+:u lit[18446744073709518848]
+:u lit[32767]
+u:u lit[65535] and01 sextw2
+uu:u lit[65535] add01 and32 sextw4
+uu:u lit[65535] sub01 and32 sextw4
+uu:u lit[65535] mul01 and32 sextw4
+uu:u lit[18446744073709518848] lit[32767] call20 call21 add45 sgt63 slt62 sel736 sel829
+uu:u lit[18446744073709518848] lit[32767] call20 call21 sub45 sgt63 slt62 sel736 sel829
+uum:b lit[0] lit[8] lit[18446744073709518848] lit[32767] call20 call21 add78 sgt96 slt95 lit[1] sel(10)(12)3 sel(11)(12)(13) eq(14)(12) if(15) msetlen23 else msetlen24 mwq239 end not(15)
+u:u call20 sabs1
+u:u call20 sneg1
+uu:b call20 call21 slt23
+uu:b call20 call21 sgt23
+uuu:u call20 call21 call22 slt34 sel643 sgt75 sel857

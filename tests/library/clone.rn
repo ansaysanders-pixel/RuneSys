@@ -1,0 +1,2 @@
+r4 use[std/clone.rn]
+:u lit[0] lit[1] lit[8] lit[42] lit[65] lit[1] lit[2] lit[3] mcall003 eq83 not9 if(10) ret5 end mnew2 mnew2 msetlen(11)2 msetlen(12)2 mfill(11)42 mcall01(11)(12) eq(16)2 not(17) if(18) ret6 end mcall02(11)(12) eq(19)1 not(20) if(21) ret7 end lit[0]

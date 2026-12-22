@@ -1,0 +1,23 @@
+r4 rust
+use proc_macro::TokenStream
+use quote::{quote,quote_spanned}
+use syn::{parse_macro_input,DeriveInput,Ident,ItemFn}
+
+@proc_macro_derive(FieldCount)
+def field_count(input:TokenStream)->TokenStream
+item=parse_macro_input!(input as DeriveInput)
+name=&item.ident
+count=match &item.data {syn::Data::Struct(data)=>data.fields.len(), _=>return syn::Error::new_spanned(name,"FieldCount needs a struct").into_compile_error().into()}
+(params,args,bounds)=item.generics.split_for_impl()
+give quote_spanned!(name.span()=> impl #params #name #args #bounds {pub const FIELD_COUNT:usize=#count;}).into()
+end
+
+@proc_macro_attribute
+def nonzero(attr:TokenStream,item:TokenStream)->TokenStream
+arg=parse_macro_input!(attr as Ident)
+mut function=parse_macro_input!(item as ItemFn)
+local=Ident::new("__rune_value",proc_macro2::Span::mixed_site())
+check=syn::parse_quote_spanned!(arg.span()=> {let #local=&#arg; ::core::assert!(*#local != 0);})
+do function.block.stmts.insert(0,check)
+give quote!(#function).into()
+end

@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/ptr.rn]
+:u lit[0] lit[3] lit[5] lit[8] lit[16] lit[42] lit[65] lit[99] lit[1] lit[2] lit[3] lit[4] lit[5] lit[6] mnew4 mptr(14) add(15)3 mcall01(15)5 mcall00(15) eq(18)5 not(19) if(20) ret8 end mcall01(16)7 mcall03(15)(16) mcall00(15) eq(23)7 not(24) if(25) ret9 end mcall04(15)5 eq(26)7 not(27) if(28) ret(10) end mcall05(16)63 mcall02(15)(16)3 prb(15) eq(31)6 not(32) if(33) ret(11) end mcall06(15)(15) not(34) if(35) ret(12) end mcall0723 eq(36)1 not(37) if(38) ret(13) end mfree(14) lit[0]

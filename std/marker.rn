@@ -1,0 +1,6 @@
+r4
+:u lit[0]
+u:b lit[0] lit[1] and02 eq32
+u:b lit[0] lit[2] and02 eq32
+u:b lit[0] lit[4] and02 eq32
+u:b lit[0] lit[8] and02 eq32

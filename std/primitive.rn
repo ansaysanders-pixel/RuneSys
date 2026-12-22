@@ -1,0 +1,7 @@
+r4
+u:b lit[0] lit[1] lt10 sub02 and04 eq51 sel621 sel371 eq82
+u:u lit[0] lit[1] lit[64] lt02 eq02 if4 ret2 end if5 ret2 end sub02 clz6 sub37 shl28
+uu:u lit[0] lit[1] div01 rem01 lt25 add43 sel674
+uu:u div01 mul21
+uu:u call201 mul21
+uu:u smin01 ret2 lit[0]

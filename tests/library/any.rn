@@ -1,0 +1,2 @@
+r4 use[std/any.rn]
+:u lit[0] lit[1] lit[2] lit[16] lit[99] lit[1] lit[2] lit[3] lit[4] mnew3 mnew3 mcall00914 mcall019 eq(12)1 not(13) if(14) ret5 end mcall0291 not(15) if(16) ret6 end mcall0292 if(17) ret7 end mcall0391(10) not(18) if(19) ret8 end mrq(10)0 eq(20)4 not(21) if(22) ret5 end lit[0]

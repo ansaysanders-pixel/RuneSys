@@ -1,0 +1,10 @@
+r4
+muu:u lit[0] lit[8] lit[16] msetlen05 mwq031 mwq042 ret1 lit[0]
+m:u lit[0] mrq01
+m:u lit[8] mrq01
+m:b lit[0] lit[8] mrq02 slt31
+mmm:u lit[0] lit[1] call10 call20 call11 call21 add57 lt95 sel(10)43 add68 add(12)(11) call029(13)
+mmm:u lit[0] lit[1] call10 call20 call11 call21 lt57 sel943 sub57 sub68 sub(12)(10) call02(11)(13)
+mm:u lit[0] lit[1] call10 call20 sub24 lt24 sel732 sub25 sub98 call016(10)
+mm:b lit[0] lit[1] call10 call20 call11 call21 eq57 lt46 slt57 sel932 sel(10)32 sel8(11)(12) eq(13)3
+mm:b lit[0] lit[1] call10 call20 call11 call21 eq57 eq46 sel932 sel8(10)2 eq(11)3

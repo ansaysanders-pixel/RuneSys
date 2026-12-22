@@ -1,0 +1,3 @@
+r4 cap[ffi] ext[kernel32.dll:RtlCaptureStackBackTrace]
+mu:u lit[0] lit[1] lit[8] lit[65535] mptr0 xcall03162 and75
+mu:u lit[8] mul12 mrq03

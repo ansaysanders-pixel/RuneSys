@@ -1,0 +1,2 @@
+r4 use[std/borrow.rn]
+:u lit[0] lit[16] lit[42] lit[99] lit[1] lit[2] lit[3] lit[4] lit[5] lit[6] mnew1 mcall00(10)2 mcall02(10) not(12) if(13) ret4 end mcall03(10) if(14) ret5 end mcall04(10) eq(15)2 not(16) if(17) ret6 end mcall05(10) eq(18)2 not(19) if(20) ret7 end mcall03(10) not(21) if(22) ret8 end mcall06(10)3 mcall04(10) eq(24)3 not(25) if(26) ret9 end mcall01(10)2 lit[0]

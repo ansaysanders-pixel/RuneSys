@@ -1,0 +1,2 @@
+r4 named :u
+a=lit[40] b=lit[2] or(a,b)

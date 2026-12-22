@@ -1,0 +1,10 @@
+r4 named region[nll]
+m:u z=lit[0] one=lit[1] a=mget(0,z) b=add(a,one) mset(0,z,b)
+:u z=lit[0] n=lit[8] one=lit[1] limit=lit[41]
+acc=own(n) msetlen(acc,n) mset(acc,z,z) i=cell(z)
+loop
+  defer(0,acc)
+  j=load(i) ok=lt(j,limit) brf(ok)
+  next=add(j,one) store(i,next)
+end
+mget(acc,z)

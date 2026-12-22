@@ -1,0 +1,4 @@
+r4
+u:u lit[0] lit[1] lit[10] lit[16] lit[48] lit[57] lit[65] lit[70] lit[97] lit[102] lt05 lt60 sel(11)21 sel(12)21 or(13)(14) eq(15)1 sub05 sel(16)(17)4 lt09 lt(10)0 sel(19)21 sel(20)21 or(21)(22) eq(23)1 sub09 add(25)3 sel(24)(26)(18) lt07 lt80 sel(28)21 sel(29)21 or(30)(31) eq(32)1 sub07 add(34)3 sel(33)(35)(27)
+xm:u lit[0] lit[1] lit[2] lit[4] lit[15] bytes[30313233343536373839616263646566] len0 mul84 msetlen19 cell2 loop load(11) lt(12)8 brf(13) get0(12) shr(14)5 and(14)6 get7(15) get7(16) mul(12)4 add(19)3 msetb1(19)(17) msetb1(20)(18) add(12)3 store(11)(23) end add92
+xm:u lit[0] lit[1] lit[2] lit[4] len0 div64 msetlen17 cell2 loop load9 lt(10)7 brf(11) mul(10)4 add(12)3 get0(12) get0(13) call0(14) call0(15) shl(16)5 or(18)(17) msetb1(10)(19) add(10)3 store9(21) end add72

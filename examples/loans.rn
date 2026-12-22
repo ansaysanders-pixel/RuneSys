@@ -1,0 +1,5 @@
+r4 named region[nll]
+m:u z=lit[0] ref=bsh(0) v=mget(ref,z) w=bmut(0) mset(w,z,v) mget(0,z)
+:u n=lit[8] z=lit[0] one=lit[1] a=mnew(n) msetlen(a,n) mset(a,z,one)
+i=cell(z) loop j=load(i) yes=lt(j,n) brf(yes) t=bsh(a) x=mget(t,z) k=add(j,x) store(i,k) end
+result=call(0,a) mfree(a) sub(result,one)

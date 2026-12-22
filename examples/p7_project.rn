@@ -1,0 +1,8 @@
+r4 named cap[ffi] rec[8]
+trait[Source:1] trait[Filter:1] trait[Pipeline:1]
+blanket[Pipeline:Source+Filter:0?Source=@Filter]
+require[0:Pipeline+Filter=@Source]
+u:u add(0,0)
+impl[Source:0:0] impl[Filter:0:0]
+item[Source:0:u] item[Filter:0:u]
+:u a=lit[21] tcall(Pipeline,0,0,a)

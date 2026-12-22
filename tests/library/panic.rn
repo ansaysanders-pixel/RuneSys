@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/panic.rn]
+:u lit[24] lit[77] lit[9] lit[1] lit[2] lit[3] lit[4] mnew0 mcall007 mcall017 if9 ret3 end mcall0272 mcall0371 mcall017 not(12) if(13) ret4 end mcall047 eq(14)1 not(15) if(16) ret5 end mcall017 if(17) ret6 end mfree7 lit[0] mcall05(19) lit[0]

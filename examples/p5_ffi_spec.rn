@@ -1,0 +1,2 @@
+r4 named cap[ffi] ext[kernel32.dll:GetCurrentProcessId] ffi_spec[0::u]
+:u pid=xcall(0) z=lit[0] ok=lt(z,pid) answer=lit[42] sel(ok,answer,z)

@@ -1,0 +1,8 @@
+r4 named cap[ffi] ext[rune_bridge.dll:decimal_len,display_width,compatible]
+:u zero=lit[0] one=lit[1] two=lit[2] ten=lit[10] twenty=lit[20]
+largest=lit[18446744073709551615] rune=lit[20013]
+length=xcall(0,largest) lengthOk=eq(length,twenty) lengthFail=not(lengthOk) if(lengthFail) ret(one) end
+yes=xcall(2,one,ten,zero) no=xcall(2,two,zero,zero)
+accepted=eq(yes,one) rejected=eq(no,zero) err=not(accepted) if(err) ret(two) end
+wrong=not(rejected) if(wrong) ret(one) end
+width=xcall(1,rune) product=mul(length,two) add(product,width)

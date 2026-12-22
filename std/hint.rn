@@ -1,0 +1,5 @@
+r4 cap[ffi]
+u:u ret0 lit[0]
+:u apause
+b:b lit[0] ret0 eq11
+b:b lit[0] ret0 eq11

@@ -1,0 +1,83 @@
+r4 named cap[ffi]
+m:u
+z=lit[0] max=lit[512] mask=lit[3] shift=lit[2] n=mlen(0)
+over=lt(max,n) if(over) ret(z) end rem=and(n,mask) wrong=lt(z,rem) if(wrong) ret(z) end shr(n,shift)
+
+mu:u
+z=lit[0] one=lit[1] fail=lit[2] n=call(0,0) bad=eq(z,n) if(bad) ret(fail) end
+i=cell(z) loop j=load(i) more=lt(j,n) brf(more) msetd(0,j,1) inc=add(j,one) store(i,inc) end lit[0]
+
+mu:u
+z=lit[0] one=lit[1] bits=lit[32] fail=lit[2] ok=call(1,0,z) invalid=eq(ok,fail) if(invalid) ret(fail) end
+msetd(0,z,1) upper=shr(1,bits) n=call(0,0) fits=lt(one,n) if(fits) msetd(0,one,upper) ret(z) end
+over=lt(z,upper) sel(over,one,z)
+
+mm:u z=lit[0] one=lit[1] fail=lit[3] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end two=lit[2]
+i=cell(n) loop j=load(i) more=lt(z,j) brf(more) k=sub(j,one) a=mgetd(0,k) b=mgetd(1,k)
+less=lt(a,b) if(less) ret(z) end greater=lt(b,a) if(greater) ret(two) end store(i,k) end lit[1]
+
+mm:u z=lit[0] one=lit[1] fail=lit[3] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end sign=lit[31] two=lit[2] last=sub(n,one) a=mgetd(0,last) b=mgetd(1,last) x=shr(a,sign) y=shr(b,sign)
+same=eq(x,y) if(same) val=call(3,0,1) ret(val) end neg=eq(x,one) sel(neg,z,two)
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end i=cell(z) c=cell(z)
+loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) b=mgetd(1,j) prev=load(c)
+ab=add(a,b) result=add(ab,prev) carry=shr(result,bits) store(c,carry) msetd(2,j,result) inc=add(j,one) store(i,inc) end load(c)
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end i=cell(z) c=cell(z)
+loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) b=mgetd(1,j) prev=load(c)
+rhs=add(b,prev) result=sub(a,rhs) under=lt(a,rhs) borrow=sel(under,one,z) store(c,borrow) msetd(2,j,result) inc=add(j,one) store(i,inc) end load(c)
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end size=mlen(0) tmp=mnew(size) msetlen(tmp,size) call(1,tmp,z)
+i=cell(z) j=cell(z) c=cell(z) loop row=load(i) more=lt(row,n) brf(more) a=mgetd(0,row) limit=sub(n,row) store(j,z) store(c,z)
+loop col=load(j) valid=lt(col,limit) brf(valid) k=add(row,col) b=mgetd(1,col) old=mgetd(tmp,k) p=mul(a,b) t=add(p,old) carry=load(c) result=add(t,carry)
+msetd(tmp,k,result) high=shr(result,bits) store(c,high) inc=add(col,one) store(j,inc) end next=add(row,one) store(i,next) end
+store(i,z) loop at=load(i) copy=lt(at,n) brf(copy) value=mgetd(tmp,at) msetd(2,at,value) advance=add(at,one) store(i,advance) end mfree(tmp) lit[0]
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end i=cell(z) loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) b=mgetd(1,j) x=and(a,b) msetd(2,j,x) inc=add(j,one) store(i,inc) end lit[0]
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end i=cell(z) loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) b=mgetd(1,j) x=or(a,b) msetd(2,j,x) inc=add(j,one) store(i,inc) end lit[0]
+
+mmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end i=cell(z) loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) b=mgetd(1,j) x=xor(a,b) msetd(2,j,x) inc=add(j,one) store(i,inc) end lit[0]
+
+mm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end mask=lit[4294967295] i=cell(z) loop j=load(i) more=lt(j,n) brf(more) a=mgetd(0,j) x=xor(a,mask) msetd(1,j,x) inc=add(j,one) store(i,inc) end lit[0]
+
+mmu:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end last=sub(n,one) width=mul(n,bits) fill=lit[0]
+large=lt(2,width) out=not(large) if(out) call(1,1,fill) ret(z) end words=div(2,bits) sh=rem(2,bits) back=sub(bits,sh)
+i=cell(z) x=cell(fill) y=cell(fill)
+loop j=load(i) more=lt(j,n) brf(more) store(x,fill) store(y,fill)
+k=sub(last,j) pos=sub(k,words) valid=lt(pos,n) if(valid) a=mgetd(0,pos) store(x,a)
+adj=sub(pos,one) has=lt(adj,n) if(has) b=mgetd(0,adj) store(y,b) end end
+low=load(x) high=load(y) p=shl(low,sh) q=shr(high,back) v=or(p,q) msetd(1,k,v) inc=add(j,one) store(i,inc) end lit[0]
+
+mmu:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end last=sub(n,one) width=mul(n,bits) fill=lit[0]
+large=lt(2,width) out=not(large) if(out) call(1,1,fill) ret(z) end words=div(2,bits) sh=rem(2,bits) back=sub(bits,sh)
+i=cell(z) x=cell(fill) y=cell(fill)
+loop j=load(i) more=lt(j,n) brf(more) store(x,fill) store(y,fill)
+k=add(j,z) pos=add(k,words) valid=lt(pos,n) if(valid) a=mgetd(0,pos) store(x,a)
+adj=add(pos,one) has=lt(adj,n) if(has) b=mgetd(0,adj) store(y,b) end end
+low=load(x) high=load(y) p=shr(low,sh) q=shl(high,back) v=or(p,q) msetd(1,k,v) inc=add(j,one) store(i,inc) end lit[0]
+
+mmu:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end last=sub(n,one) width=mul(n,bits) mask=lit[4294967295] top=mgetd(0,last) flag=lit[31] sign=shr(top,flag) minus=eq(sign,one) fill=sel(minus,mask,z)
+large=lt(2,width) out=not(large) if(out) call(1,1,fill) ret(z) end words=div(2,bits) sh=rem(2,bits) back=sub(bits,sh)
+i=cell(z) x=cell(fill) y=cell(fill)
+loop j=load(i) more=lt(j,n) brf(more) store(x,fill) store(y,fill)
+k=add(j,z) pos=add(k,words) valid=lt(pos,n) if(valid) a=mgetd(0,pos) store(x,a)
+adj=add(pos,one) has=lt(adj,n) if(has) b=mgetd(0,adj) store(y,b) end end
+low=load(x) high=load(y) p=shr(low,sh) q=shl(high,back) v=or(p,q) msetd(1,k,v) inc=add(j,one) store(i,inc) end lit[0]
+
+mmmm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end len1=call(0,2) eq1=eq(n,len1) bad1=not(eq1) if(bad1) ret(fail) end len2=call(0,3) eq2=eq(n,len2) bad2=not(eq2) if(bad2) ret(fail) end nonzero=cell(z) i=cell(z) loop idx=load(i) more=lt(idx,n) brf(more) w=mgetd(1,idx) prev=load(nonzero) v=or(prev,w) store(nonzero,v) inc=add(idx,one) store(i,inc) end
+all=load(nonzero) zero=eq(all,z) if(zero) ret(one) end
+p=mptr(2) q=mptr(3) same=eq(p,q) if(same) ret(fail) end
+size=mlen(0) quotient=mnew(size) msetlen(quotient,size) remainder=mnew(size) msetlen(remainder,size)
+call(1,quotient,z) call(1,remainder,z) width=mul(n,bits) store(i,width)
+loop left=load(i) morebits=lt(z,left) brf(morebits) bit=sub(left,one) word=div(bit,bits) off=rem(bit,bits)
+limb=mgetd(0,word) sx=shr(limb,off) incoming=and(sx,one)
+call(12,remainder,remainder,one) low=mgetd(remainder,z) lo=or(low,incoming) msetd(remainder,z,lo)
+cmp=call(3,remainder,1) ge=lt(z,cmp) if(ge) call(6,remainder,1,remainder) old=mgetd(quotient,word) mark=shl(one,off) set=or(old,mark) msetd(quotient,word,set) end store(i,bit) end
+store(i,z) loop j=load(i) copy=lt(j,n) brf(copy) a=mgetd(quotient,j) b=mgetd(remainder,j) msetd(2,j,a) msetd(3,j,b) next=add(j,one) store(i,next) end mfree(quotient) mfree(remainder) lit[0]
+
+mm:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end call(11,0,1) c=cell(one) i=cell(z) loop j=load(i) more=lt(j,n) brf(more) prev=load(c) old=mgetd(1,j) x=add(old,prev) msetd(1,j,x) hi=shr(x,bits) store(c,hi) next=add(j,one) store(i,next) end lit[0]
+
+mmu:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end width=mul(n,bits) sh=rem(2,width) back=sub(width,sh) size=mlen(0) tmp=mnew(size) msetlen(tmp,size) call(13,0,tmp,back) call(12,0,1,sh) call(9,1,tmp,1) mfree(tmp) lit[0]
+
+mmu:u z=lit[0] one=lit[1] fail=lit[2] bits=lit[32] n=call(0,0) empty=eq(z,n) if(empty) ret(fail) end len0=call(0,1) eq0=eq(n,len0) bad0=not(eq0) if(bad0) ret(fail) end width=mul(n,bits) sh=rem(2,width) back=sub(width,sh) size=mlen(0) tmp=mnew(size) msetlen(tmp,size) call(12,0,tmp,back) call(13,0,1,sh) call(9,1,tmp,1) mfree(tmp) lit[0]

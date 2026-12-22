@@ -1,0 +1,6 @@
+r4
+u:u lit[10] add01
+u:u lit[99] lit[1] lit[2] add01 add12 add23 add34 add45 add56 add67 add78 add89 add9(10) add(10)(11) add(11)(12) add(12)(13) add(13)(14)
+u:u lit[77] lit[2] mul12 add03 lit[3] add45 lit[4] mul67 lit[5] add89 lit[6] mul(10)(11)
+u:u lit[0] cell1 lt10 if3 lit[5] add04 store25 else lit[3] add07 store28 end load2
+u:u call00 call31

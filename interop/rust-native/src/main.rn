@@ -1,0 +1,72 @@
+r4 rust
+use axum::{routing::get,Json,Router}
+use clap::Parser
+use rayon::prelude::*
+use rune_core::{add_score,total,visit,Guard,Score,Shelf}
+use rune_macros::{FieldCount,nonzero}
+use serde::{Deserialize,Serialize}
+use std::sync::atomic::{AtomicUsize,Ordering}
+use std::time::Duration
+use sqlx::{Connection,SqliteConnection}
+
+@derive(Parser,Debug)
+struct Args { #[arg(long, default_value_t=100)] count:u64, #[arg(long)] offline:bool }
+@derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize,sqlx::FromRow,FieldCount)
+struct Report { total:i64, label:String }
+@derive(FieldCount)
+struct Batch<'a,T,const N:usize>(pub &'a [T;N]) where T:'a;
+
+@nonzero(count)
+async exercise(count:u64,offline:bool)->Result<(),Box<dyn std::error::Error>>
+do assert!(count<=10000)
+do assert_eq!(Report::FIELD_COUNT,2)
+do assert_eq!(Batch::<u64,8>::FIELD_COUNT,1)
+drops=AtomicUsize::new(0)
+guard=Guard(&drops)
+pair=(guard,String::from("alive"))
+detached=pair.1
+do assert_eq!(detached,"alive")
+do drop(pair.0)
+do assert_eq!(drops.load(Ordering::SeqCst),1)
+samples=Shelf((1..=count).collect::<Vec<_>>())
+factor=lit[1u64]
+serial=visit(&samples,|items|total(items.iter().copied(),move |x|factor*x*x))
+parallel=visit(&samples,|items|items.par_iter().map(|x|x*x).sum::<u64>())
+do assert_eq!(serial,Score::from(parallel))
+score=add_score(serial,0.into())
+do assert_eq!(score.0,count*(count+1)*(2*count+1)/6)
+wait mut db=SqliteConnection::connect("sqlite::memory:")
+wait init=sqlx::query("CREATE TABLE scores(total INTEGER, label TEXT)").execute(&mut db)
+do assert_eq!(init.rows_affected(),0)
+wait insert=sqlx::query("INSERT INTO scores VALUES (?,?)").bind(score.0 as i64).bind(score.to_string()).execute(&mut db)
+do assert_eq!(insert.rows_affected(),1)
+wait row=sqlx::query_as::<_,Report>("SELECT total,label FROM scores").fetch_one(&mut db)
+do assert!(regex::Regex::new(r"^score=[0-9]+$")?.is_match(&row.label))
+wire=serde_json::to_vec(&row)?
+payload=serde_json::from_slice::<Report>(&wire)?
+do assert_eq!(payload,row)
+tls_name=rustls::pki_types::ServerName::try_from("localhost")?
+do assert_eq!(tls_name.to_str(),"localhost")
+client=reqwest::Client::builder().no_proxy().use_rustls_tls().timeout(Duration::from_secs(5)).build()?
+if offline
+do println!("PASS {score} {:?} drops={} sqlx=ok http=skipped",score,drops.load(Ordering::SeqCst))
+ret Ok(())
+end
+routes=Router::new().route("/score",get(move ||async move {Json(payload)}))
+wait listener=tokio::net::TcpListener::bind(("127.0.0.1",0))
+addr=listener.local_addr()?
+server=tokio::spawn(async move {axum::serve(listener,routes).await})
+wait response=client.get(format!("http://{addr}/score")).send()
+wait decoded=response.error_for_status()?.json::<Report>()
+do server.abort()
+do assert_eq!(decoded,row)
+do assert_eq!(decoded.total,score.0 as i64)
+do println!("PASS {score} {:?} drops={} sqlx=ok http=ok",score,drops.load(Ordering::SeqCst))
+give Ok(())
+end
+
+@tokio::main(flavor="multi_thread",worker_threads=2)
+async main()->Result<(),Box<dyn std::error::Error>>
+args=Args::parse()
+give exercise(args.count,args.offline).await
+end

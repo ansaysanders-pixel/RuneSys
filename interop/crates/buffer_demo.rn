@@ -1,0 +1,66 @@
+r4 named cap[ffi] ext[rune_bridge.dll:rune_format_u64_buf,rune_semver_matches_buf,rune_utf8_width_buf,rune_adler32_buf]
+:u
+z=lit[0]
+one=lit[1]
+five=lit[5]
+ten=lit[10]
+cap=lit[32]
+c2=lit[2]
+c3=lit[3]
+c4=lit[4]
+c5=lit[5]
+c6=lit[6]
+c7=lit[7]
+val=lit[1234567890]
+buf=mnew(cap)
+msetlen(buf,cap)
+bp=mptr(buf)
+n=xcall(0,val,bp,cap)
+okN=eq(n,ten)
+badN=not(okN)
+if(badN) ret(one) end
+b0=mget(buf,z)
+ch1=lit[49]
+okB0=eq(b0,ch1)
+badB0=not(okB0)
+if(badB0) ret(c2) end
+nine=lit[9]
+b9=mget(buf,nine)
+ch0=lit[48]
+okB9=eq(b9,ch0)
+badB9=not(okB9)
+if(badB9) ret(c3) end
+req=bytes[5e312e322e30]
+reqP=sptr(req)
+reqL=len(req)
+v1=bytes[312e31302e30]
+v1P=sptr(v1)
+v1L=len(v1)
+v2=bytes[322e302e30]
+v2P=sptr(v2)
+v2L=len(v2)
+m1=xcall(1,reqP,reqL,v1P,v1L)
+m2=xcall(1,reqP,reqL,v2P,v2L)
+okM1=eq(m1,one)
+badM1=not(okM1)
+if(badM1) ret(c4) end
+okM2=eq(m2,z)
+badM2=not(okM2)
+if(badM2) ret(c5) end
+u8=bytes[e4bda0e5a5bd61]
+u8P=sptr(u8)
+u8L=len(u8)
+w=xcall(2,u8P,u8L)
+okW=eq(w,five)
+badW=not(okW)
+if(badW) ret(c6) end
+rs=bytes[52756e65537973]
+rsP=sptr(rs)
+rsL=len(rs)
+ck=xcall(3,rsP,rsL)
+expCk=lit[186319578]
+okCk=eq(ck,expCk)
+badCk=not(okCk)
+if(badCk) ret(c7) end
+mfree(buf)
+lit[42]

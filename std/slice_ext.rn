@@ -1,0 +1,9 @@
+r4 cap[ffi]
+mu:b lit[0] lit[1] lit[2] eq23 eq22 lt14 if7 ret6 end sub13 cell2 loop load9 lt(10)8 brf(11) add(10)3 mgetq0(10) mgetq0(12) lt(14)(13) if(15) ret5 end store9(12) end ret6 eq22
+muu:u lit[0] lit[1] cell3 cell1 loop load5 load6 lt78 brf9 sub87 shr(10)4 add7(11) mgetq0(12) eq(13)2 if(14) shl(12)4 or(15)4 ret(16) end lt(13)2 if(17) add(12)4 store5(18) else store6(12) end end load5 shl(21)4
+muu:u lit[0] lit[1] cell3 cell1 loop load5 load6 lt78 brf9 sub87 shr(10)4 add7(11) mgetq0(12) lt(13)2 if(14) add(12)4 store5(15) else store6(12) end end load5
+mu:u lit[0] lit[1] eq12 if4 ret2 end cell2 sub13 cell6 loop load5 load7 lt89 brf(10) mgetq08 mgetq09 msetq08(12) msetq09(11) add83 sub93 store5(15) store7(16) end ret1 lit[0]
+muu:u lit[0] lit[1] eq13 if5 ret3 end rem21 eq63 if7 ret1 end cell3 sub64 cell9 loop load8 load(10) lt(11)(12) brf(13) mgetq0(11) mgetq0(12) msetq0(11)(15) msetq0(12)(14) add(11)4 sub(12)4 store8(18) store(10)(19) end cell6 sub14 cell(23) loop load(22) load(24) lt(25)(26) brf(27) mgetq0(25) mgetq0(26) msetq0(25)(29) msetq0(26)(28) add(25)4 sub(26)4 store(22)(32) store(24)(33) end call301 ret(36) lit[0]
+muu:u lit[0] eq13 if4 ret3 end rem21 eq53 if6 ret1 end sub15 call4017 ret8 lit[0]
+mu:u lit[0] lit[1] lit[2] lt14 if5 ret1 end cell3 cell3 loop load7 lt81 brf9 mgetq08 load6 sub(11)3 mgetq0(12) eq(10)(13) not(14) if(15) msetq0(11)(10) add(11)3 store6(17) end add83 store7(19) end load6
+muum:u lit[0] lit[1] eq24 if6 ret4 end lt12 if7 ret4 end sub12 add85 cell4 cell4 loop load(11) lt(12)2 brf(13) mgetq0(12) load(10) add(15)(14) store(10)(16) add(12)5 store(11)(18) end load(10) msetq34(20) cell5 loop load(22) lt(23)9 brf(24) sub(23)5 add(25)2 mgetq0(25) mgetq0(26) load(10) sub(29)(27) add(30)(28) store(10)(31) msetq3(23)(31) add(23)5 store(22)(34) end ret9 lit[0]

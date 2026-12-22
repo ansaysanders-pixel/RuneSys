@@ -1,0 +1,2 @@
+r4 use[std/lz77.rn]
+:u lit[0] lit[1] lit[2] lit[3] lit[4] lit[5] lit[64] lit[128] lit[65] lit[66] mcall006 eq(10)7 not(11) if(12) ret1 end mnew6 msetlen(13)6 mnew7 msetlen(15)7 mnew6 msetlen(17)6 cell0 loop load(19) lt(20)6 brf(21) rem(20)2 eq(22)0 sel(23)89 msetb(13)(20)(24) add(20)1 store(19)(26) end mcall01(13)(15) lt0(28) not(29) if(30) ret2 end lt(28)6 not(31) if(32) ret3 end msetlen(15)(28) mcall02(15)(17) eq(34)6 not(35) if(36) ret4 end cell0 loop load(37) lt(38)6 brf(39) mgetb(13)(38) mgetb(17)(38) eq(40)(41) not(42) if(43) ret5 end add(38)1 store(37)(44) end lit[0]

@@ -1,0 +1,14 @@
+r4
+:u lit[9223372036854775808]
+:u lit[9223372036854775807]
+uu:u add01
+uu:u sub01
+uu:u mul01
+uu:u lit[0] lit[1] lit[9223372036854775808] lit[9223372036854775807] add01 slt02 slt12 slt62 sel732 sel832 sel932 eq(10)(11) eq(10)(12) not(14) sel(15)32 sel(13)(16)2 eq(17)3 sel745 sel(18)(19)6
+uu:u lit[0] lit[1] lit[9223372036854775808] lit[9223372036854775807] sub01 slt02 slt12 slt62 sel732 sel832 sel932 eq(10)(11) not(13) eq(10)(12) not(15) sel(16)32 sel(14)(17)2 eq(18)3 sel745 sel(19)(20)6
+uum:b lit[0] lit[1] lit[8] add01 slt03 slt13 slt63 sel743 sel843 sel943 eq(10)(11) eq(10)(12) not(14) sel(15)43 sel(13)(16)3 eq(17)4 if(18) msetlen23 else msetlen25 mwq236 end not(18)
+u:u sabs0
+u:u sneg0
+uu:b slt01
+uu:b sgt01
+uuu:u slt01 sel310 sgt42 sel524

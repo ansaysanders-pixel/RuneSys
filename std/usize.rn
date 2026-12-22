@@ -1,0 +1,19 @@
+r4
+:u lit[0]
+:u lit[18446744073709551615]
+uu:u add01
+uu:u sub01
+uu:u mul01
+uu:u lit[18446744073709551615] add01 lt30 sel423
+uu:u lit[0] lt01 sub01 sel324
+uum:b lit[0] lit[8] add01 lt50 if6 msetlen23 else msetlen24 mwq235 end not6
+uum:b lit[0] lit[8] lt01 if5 msetlen23 else msetlen24 sub01 mwq238 end not5
+uum:b lit[0] lit[8] lit[18446744073709551615] eq13 eq33 if6 msetlen24 mwq233 ret7 end div51 lt(10)0 if(11) msetlen23 else msetlen24 mul01 mwq23(14) end not(11)
+uum:b lit[0] lit[8] eq13 if5 msetlen23 else msetlen24 div01 mwq238 end not5
+u:u clz0
+u:u ctz0
+u:u popcnt0
+u:u bswap0
+uu:u rol01
+uu:u ror01
+uuu:u lt01 sel310 lt24 sel524

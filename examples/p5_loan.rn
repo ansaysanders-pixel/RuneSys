@@ -1,0 +1,5 @@
+r4 named region[nll,conc]
+u:u v=lit[42] pwq(0,v)
+:u n=lit[8] work=mnew(n) msetlen(work,n)
+  p=ptr(work) t=spawn(0,p) join(t)
+  z=lit[0] outval=mgetq(work,z) mfree(work) add(outval,z)

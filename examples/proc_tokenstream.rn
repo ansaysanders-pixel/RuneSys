@@ -1,0 +1,12 @@
+r4 named
+proc_attr[Guard(attr,item)]
+if_tok_eq(attr,FORBIDDEN) ts_compile_error("forbidden_attr") end_if
+ts_quote(lit[0])
+endproc_attr
+proc_fn[MakeSum(input)]
+ts_quote($hyg_x=lit[20] $hyg_y=lit[#arg] add($hyg_x,$hyg_y))
+endproc_fn
+:u
+x=lit[100]
+@Guard(ALLOWED)
+MakeSum!(22)

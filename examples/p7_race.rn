@@ -1,0 +1,4 @@
+r4 named cap[ffi]
+asyncfn[slow] d=lit[9] await_sleep(d) x=lit[7] await_ready(x) endasync
+asyncfn[fast] x=lit[42] await_yield await_ready(x) endasync
+:u race_on(slow,fast)

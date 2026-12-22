@@ -1,0 +1,10 @@
+r4 named region[nll]
+m:u z=lit[0] x=lit[42] mset(0,z,x)
+:u
+n=lit[8] z=lit[0]
+a=own(n) msetlen(a,n)
+yes=eq(n,n)
+if(yes)
+  defer(0,a)
+end
+mget(a,z)

@@ -1,0 +1,8 @@
+r4 cap[ffi]
+:b hasavx
+:u hasfma
+:u asm[0f3148c1e2204809d0]
+:u apause
+:u mfence
+:u asfence
+:u alfence

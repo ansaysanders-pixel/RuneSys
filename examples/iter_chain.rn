@@ -1,0 +1,5 @@
+r4 named
+closure[plus(k;x):u] add(k,x) endclosure
+closure[below(limit;x):b] lt(x,limit) endclosure
+:u n=lit[10] k=lit[2] lim=lit[8] num=lit[3]
+iter[range:n|map(plus,k)|filter(below,lim)|skip(k)|take(num)|sum]

@@ -107,7 +107,7 @@ f0 00 22 00
   0f 84 %die_io # je die_io
   49 89 87 98 00 00 00                 # slot_tys
   31 c9
-  ba 00 00 04 00                       # call_fixups
+  ba 00 00 10 00                       # call_fixups 65536 x 16
   41 b8 00 30 00 00
   41 b9 04 00 00 00
   ff 15 %IAT_VirtualAlloc # call [IAT_VirtualAlloc]
@@ -7591,6 +7591,8 @@ f0 00 22 00
 :add_call_fixup
   49 8b bf a8 00 00 00
   49 8b 87 b0 00 00 00
+  48 3d 00 00 01 00                    # call fixup capacity
+  0f 83 %die_io                        # jae before writing next record
   48 c1 e0 04
   48 01 c7
   48 89 0f
@@ -7600,6 +7602,8 @@ f0 00 22 00
 :add_rdata_fixup
   49 8b bf b8 00 00 00
   49 8b 87 c0 00 00 00
+  48 3d 00 40 00 00                    # rdata fixup capacity
+  0f 83 %die_io                        # jae before writing next record
   48 c1 e0 04
   48 01 c7
   48 89 0f
@@ -7609,6 +7613,8 @@ f0 00 22 00
 :add_imp_fixup
   49 8b bf c8 00 00 00
   49 8b 87 d0 00 00 00
+  48 3d 00 40 00 00                    # imp fixup capacity
+  0f 83 %die_io                        # jae before writing next record
   48 c1 e0 04
   48 01 c7
   48 89 0f
@@ -7618,6 +7624,8 @@ f0 00 22 00
 :add_hlp_fixup
   49 8b bf d8 00 00 00
   49 8b 87 e0 00 00 00
+  48 3d 00 40 00 00                    # hlp fixup capacity
+  0f 83 %die_io                        # jae before writing next record
   48 c1 e0 04
   48 01 c7
   48 89 0f

@@ -1,5 +1,11 @@
 # 用 RuneSys 编译器验证循环
 
+第 7 期新增 `runec prove --equiv-affine examples/p7_affine.rn`。接受 1–8 个 u 参数的纯仿射整数表达式，按 64 位回绕语义比较全零和每个单位向量输入。失败时 `unit_arg_1based` 为零指全零输入，其他值指唯一设为 1 的参数。语法边界与完备性论证见 [第 7 期第六节](PHASE7.md#6-按所有输入验证仿射等价)。
+
+第 6 期新增 `runec prove --equiv-bits examples/p6_equiv.rn`，对 1–8 参数、仅含常量和按位 AND、OR、XOR 的两个同签名紧凑编号函数判定全输入等价性。失败时核对 `all_ones_arg_mask`、`left` 和 `right`。成功结果的 `scope=source-only` 仅覆盖源码表达式。[原理、反例和限制](PHASE6.md#6-全输入按位等价性)。
+
+本文的契约验证与第 5 期的 [编译产物检查](PHASE5.md) 分开使用。对整数直线程序，`prove --e2e --require-result` 会在无法独立解释两版机器码时失败。`--verify-compiler` 运行有限内核测试。并发输出中的 `race_free` 只适用于显式事件模型。
+
 验证器使用 r3，随 [编译器](../compiler/runec.RuneSys) 一起自举。`runec.exe` 直接读取带契约的 r4，生成验证条件并消元，无需 Python、Z3、外部契约文件或网络。PowerShell 只用于复测和重建。旧的 r2 区间证明和已有 r4 契约仍走各自的验证路径。
 
 ~~~powershell
@@ -57,6 +63,10 @@ A、B 可以是无符号十进制常量、`pN` 参数、`cN` 单元，也可以�
 一个或两个 u 参数，逐个显式给出 ureq，紧接一个 returneq。后置条件允许常量和参数，至多一次加、减或乘。函数体支持 lit、cell、load、store、add、sub、mul、lt、eq、loop、brf、end。每层有一个直接的 brf，最多 16 层。store 产生的占位结果以及循环体局部槽不能用于出口。最多 65,536 组、合计 2,000,000 指令步，超出预算返回 E_TOTAL_BUDGET。若某组不终止，也只会拒绝证明。check、prove 和 build 均执行同样的验证。两类 total 均要求原始紧凑格式。
 
 结论限于所声明的有限输入域和语义。对一般程序判定任意递归终止性没有通用的可判定算法。这个模式不覆盖递归、裸指针、并发或外部调用。
+
+## 参数借用与可检查的证据
+
+运行 `.\runec.exe prove examples/loans.rn --allow-cap=ffi`。成功时 `parameter_loans` 统计形参上的借用，`source_sha256` 绑定输入。对同一文件运行 `hir` 查看 `loan_last_use`、`on_false` 和 `jump`，参看 [结构输出](OPT5.md)。该显示不是独立的证明检查器，区域义务不保证任意 FFI 或机器码行为。
 
 ## 区域与布局
 

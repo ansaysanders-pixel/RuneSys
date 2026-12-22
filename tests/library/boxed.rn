@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/boxed.rn]
+:u lit[0] lit[42] lit[99] lit[1] lit[2] lit[3] lit[4] lit[5] mcall001 eq80 if9 ret3 end mcall018 eq(10)1 not(11) if(12) ret4 end mcall0282 mcall018 eq(14)2 not(15) if(16) ret5 end mcall038 mcall04(17) mcall05(18) not(19) if(20) ret6 end lit[0]

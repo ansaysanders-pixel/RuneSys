@@ -1,0 +1,12 @@
+r4 named cap[ffi] :u
+z=lit[0] one=lit[1] c64=lit[64] c128=lit[128] cnt=lit[12] srcN=lit[16]
+data=mnew(c128) msetlen(data,c128)
+idx=mnew(c64) msetlen(idx,c64)
+i=cell(z)
+loop iv=load(i) go=lt(iv,cnt) brf(go)
+  v=add(iv,one) msetd(data,iv,v)
+  msetd(idx,iv,iv)
+  iv2=add(iv,one) store(i,iv2)
+end
+res=gather_sum_d(data,idx,cnt,srcN)
+add(res,z)

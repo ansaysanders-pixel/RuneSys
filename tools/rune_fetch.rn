@@ -1,0 +1,116 @@
+r4 named cap[cli,ffi,io] use[std/net.rn]
+mx:u
+c0=lit[0]
+c1=lit[1]
+n=len(1)
+i=cell(c0)
+loop
+  iv=load(i)
+  go=lt(iv,n)
+  brf(go)
+  b=get(1,iv)
+  mpush(0,b)
+  iv1=add(iv,c1)
+  store(i,iv1)
+end
+ret(n)
+:u
+argc0=argc
+c0=lit[0]
+c1=lit[1]
+c2=lit[2]
+c3=lit[3]
+c4=lit[4]
+c16=lit[16]
+c1024=lit[1024]
+c65536=lit[65536]
+c13=lit[13]
+c10=lit[10]
+hasArgs=lt(c1,argc0)
+noArgs=not(hasArgs)
+if(noArgs) ret(c1) end
+portArg=argv(c0)
+pathArg=argv(c1)
+host=bytes[3132372e302e302e3100]
+portBuf=mnew(c16)
+msetlen(portBuf,c0)
+pLen=len(portArg)
+pi=cell(c0)
+loop
+  pv=load(pi)
+  goP=lt(pv,pLen)
+  brf(goP)
+  pb=get(portArg,pv)
+  mpush(portBuf,pb)
+  pv1=add(pv,c1)
+  store(pi,pv1)
+end
+mpush(portBuf,c0)
+reqBuf=mnew(c1024)
+msetlen(reqBuf,c0)
+bGet=bytes[47455420]
+call(0,reqBuf,bGet)
+call(0,reqBuf,pathArg)
+bHdr=bytes[20485454502f312e300d0a486f73743a203132372e302e302e310d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a]
+call(0,reqBuf,bHdr)
+reqL=mlen(reqBuf)
+reqX=mslice(reqBuf,c0,reqL)
+hostP=sptr(host)
+portL=mlen(portBuf)
+portX=mslice(portBuf,c0,portL)
+portP=sptr(portX)
+resp=mnew(c65536)
+msetlen(resp,c65536)
+err=mcall(0,11,hostP,portP,reqX,resp)
+badErr=lt(c0,err)
+if(badErr) mfree(resp) mfree(reqBuf) mfree(portBuf) ret(c2) end
+got=mlen(resp)
+noResp=eq(got,c0)
+if(noResp) mfree(resp) mfree(reqBuf) mfree(portBuf) ret(c2) end
+rX=mslice(resp,c0,got)
+sep=cell(c0)
+found=cell(c0)
+si=cell(c0)
+loop
+  sv=load(si)
+  sv4=add(sv,c4)
+  goS=lt(sv4,got)
+  brf(goS)
+  b0=get(rX,sv)
+  p1=add(sv,c1)
+  p2=add(sv,c2)
+  p3=add(sv,c3)
+  b1=get(rX,p1)
+  b2=get(rX,p2)
+  b3=get(rX,p3)
+  m0=eq(b0,c13)
+  m1=eq(b1,c10)
+  m2=eq(b2,c13)
+  m3=eq(b3,c10)
+  if(m0)
+    if(m1)
+      if(m2)
+        if(m3)
+          store(sep,sv4)
+          store(found,c1)
+        end
+      end
+    end
+  end
+  fv0=load(found)
+  hit0=eq(fv0,c1)
+  if(hit0) store(si,got) else sv1=add(sv,c1) store(si,sv1) end
+end
+fv=load(found)
+okF=eq(fv,c1)
+if(okF)
+  bodyOff=load(sep)
+  bodyLen=sub(got,bodyOff)
+  bodyX=mslice(resp,bodyOff,bodyLen)
+  out(bodyX)
+end
+mfree(resp)
+mfree(reqBuf)
+mfree(portBuf)
+notF=not(okF)
+sel(notF,c3,c0)

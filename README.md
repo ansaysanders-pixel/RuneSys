@@ -1,8 +1,16 @@
-# RuneSys（符枢）v2.1
+# RuneSys（符枢）v2.2
+
+第 7 期 [类型化 MIR、x86-64 后端、生命周期和原生调度](docs/PHASE7.md) 支持检查模块、FFI 和裸机程序的槽类型。可直接运行[双任务汇合](examples/p7_join.rn)、[循环清理](examples/p7_guard.rn)和[仿射证明](examples/p7_affine.rn)。[原生回归](tests/phase5_matrix.ps1) 共 23 组，包含[示例 MIR 独立检查](tests/phase7_mir.ps1)。
+
+第 6 期 [共享 MIR 检查、生命周期、Trait、异步与按位等价证明](docs/PHASE6.md) 包含可运行的[异步程序](examples/p6_async.rn)、[按位证明](examples/p6_equiv.rn)和 [16 来源借用](examples/p6_origins.rn)。[原生回归入口](tests/phase5_matrix.ps1) 已覆盖 21 组。其他 AI Agent 请先读 [AGENTS.md](AGENTS.md)。
+
+第 5 期的 [原生链接、回调、并发检查与验证边界](docs/PHASE5.md) 包含可运行示例和零 Rust 工具链复测命令。新版 `prove --e2e` 区分结构检查与整数结果对照，取代第 4 期报告中的三阶段证明标签。验证入口见 [p5_arith.rn](examples/p5_arith.rn)，矩阵入口见 [phase5_matrix.ps1](tests/phase5_matrix.ps1)。
+
+第 4 期自举原生编译器扩展见 [PHASE4.md](docs/PHASE4.md)（类型推导/HRTB/有界 GAT/coherence、递归 `box[T]` 析构与 `unwind[on]`/`catch_unwind`、实机 AVX2 `vpgatherdd` 与运行时跨步、COFF `.runeir` 对象级 `runec lto`、TokenStream 过程宏 `runec expand`、无 `cdylib` 的 `#![no_std]` Rust `.rlib` 直链、`region[nll,conc]` 无竞争形式证明、`runec prove --e2e` 三阶段翻译验证；复测 `.\tests\phase4.ps1`）。第 3 期自举原生编译器扩展见 [PHASE3.md](docs/PHASE3.md)（统一 MIR CFG `runec mir`、具名 Trait `trait[Name:n]`、多来源借用与字段部分移动 `smove`、自动捕获闭包与 `rev`、XMM15 跨步 gather、`gen[dep]` 泛型包，以及 **121** 个标准库模块 / **794** 条 `docs/API.csv` 索引 / **20/20** Rust 差分测试；复测 `.\tests\phase3.ps1`）。第 2 期的[可执行示例、构建命令与支持边界](docs/PHASE2.md)涵盖原生迭代器、分支析构、协作式异步、锁定 HTTPS 下载，以及可选的 Rust 源码联合编译。
 
 **AI 时代面向大模型生成、机器验证与零依赖原生自举的编程语言与全栈编译器基础设施**
 
-![Version](https://img.shields.io/badge/version-2.1-blue)
+![Version](https://img.shields.io/badge/version-2.2-blue)
 ![Protocol](https://img.shields.io/badge/protocol-r1%20%7C%20r2%20%7C%20r3%20%7C%20r4-10b981)
 ![Self-Hosted](https://img.shields.io/badge/bootstrap-18--stage%20fixed%20point-f59e0b)
 ![Target](https://img.shields.io/badge/host%20target-Windows%20x64%20%2F%20PE32%2B-6366f1)
@@ -16,7 +24,31 @@
 
 ---
 
-## v2.1 更新说明（2026-12-20）
+## v2.2 更新说明（2026-12-22）
+
+- **自举编译器升级**：`runec.exe` 更新为 `3,526,144 B`，SHA-256 `9B2389EAE1EC74A2911826CBA29CD6ABD4645DB1C54C86EEACD649C0D9D19AD9`；`compiler/runec.RuneSys` 为 `1,266,579 B`。此前 v2.1 / v2.0 的体积与哈希保留作历史基线。
+- **原生 MIR 与生命周期体系（第 2–7 期）**：新增统一 MIR CFG（`runec mir`）、`hir` 借用末次使用与 `borrow_mask`、跨分支移动/释放汇合、多生命周期 outlives、Trait 求解与默认方法、自动捕获闭包、协作式异步、`region[nll]` 端到端安全 `sget`/`sset`、类型化 MIR 槽类型检查、AVX2 `vpgatherdd`、对象级 `runec lto`、TokenStream 过程宏、Rust `.rlib` 直链、`runec prove --equiv-affine` / `--equiv-bits` / `--e2e` 等证明能力。详见 [PHASE2](docs/PHASE2.md) – [PHASE7](docs/PHASE7.md) 与 [OPT5](docs/OPT5.md)。
+- **标准库与工具链**：`std/` 扩至 `121` 个模块、`docs/API.csv` 共 `794` 条索引；新增本地包管理（SemVer 2.0 传递 DAG）、原生 WinHTTP TLS 下载器及 Rust crate 互操作桥接。
+- **许可**：沿用 MITNC-1.0 + 商用须向作者申请免费书面授权的补充条款（[LICENSE](./LICENSE)）；已移除失效的 `GEMINI.md` 与 `CLAUDE.md`。
+
+---
+
+## v2.1 期间的 x86‑64 更新（历史记录）
+
+先读 [AGENTS.md](AGENTS.md) 和 [与 Rust 的差距、实现边界及复测](docs/OPT5.md)。本次 `runec.exe` 为 2,831,872 B（仅导入 `KERNEL32.dll`，SHA-256 `EC8D25BD1E4821D1B5B990585D48CA9FF9DB6098F2C7E0835AB63E44B443F148`），源码 1,547 个函数（1,005,562 B）。`--opt` 支持部分整数、跨步循环及有预算的跨模块内联。新增 `hir`（含条件返回借用 `borrow_mask`）、MIR 跨分支移动/释放汇合（`branch_joins`）、多重重借用、多生命周期传递 outlives（`life[a,b,c;a>b,b>c:c]` / `life[a,b:a+b]`，`E_REGION_LIFETIME`）、泛型带字段结构体 `gstruct[Box:T:val:T,tag:8]`（`E_STRUCT_GENERIC`）与 `region[nll]` 安全 `sget`/`sset` + `drop_impl` 自动析构、Trait 默认方法（`E_TRAIT_DEFAULT`）/`blanket_item` 关联类型（`E_TRAIT_ITEM`）/ 二元多 Trait `gfn[f:T|0+1,U|2]`、SemVer 2.0 传递 DAG 菱形统一（`E_RUNE_CONFLICT`）/ 成环检测（`E_RUNE_CYCLE`）/ `dep/feature` 校验、原生 WinHTTP TLS 下载器（[tools/rune_https.rn](tools/rune_https.rn) + [tools/registry.ps1](tools/registry.ps1) `-UseNative`/`-CratesIo`，`E_REGISTRY_HASH`）以及 [interop/crates](interop/crates)（`itoa`/`semver`/`unicode-width`/`adler2`）与 [interop/crates_eco](interop/crates_eco)（`[rust-crates]` 自动化桥接 `serde`/`serde_json`/`rayon`/`regex` + [tools/crate.ps1](tools/crate.ps1) `-FromManifest`/`-EmitBindings`/`-InitAdapter`）。标准库共 118 个模块，766 条索引。可选 [Cargo 工作区](interop/cargo) 演示过程宏生成绑定和原生 DLL 调用。
+
+~~~powershell
+.\bootstrap\verify.ps1 -BuildOnly
+.\runec.exe hir examples/loans.rn --allow-cap=ffi
+.\runec.exe prove examples/loans.rn --allow-cap=ffi
+.\tests\rust_parity.ps1
+.\tests\frontend.ps1
+.\tests\opt5.ps1
+.\tests\opt5_lanes.ps1
+.\tests\wide_diff.ps1
+~~~
+
+## v2.1 更新说明（2026-12-20，历史基线）
 
 - **自举编译器升级**：`runec.exe` 更新为 `1,954,816 B`，自举源码扩展至 `1,194` 函数；SHA-256 `D36A7BC9E6E2A4011DC7E744AC248AAEE4392865A3C68E6219857E786D41BD1C`。下文 v2.0 的体积、耗时与哈希保留作发布基线。
 - **应用与验证能力**：新增 `r4 named` 命名槽记法、透明桌宠示例、`poly[...]` 特化、`total[loop]` / `total[finite]` 形式验证契约（`prove` / `check` / `build` 内置证明门控）。
@@ -321,7 +353,7 @@ RuneSys/
 
 ## 许可证与文献参考
 
-- **作者**：阿酷 · **版本**：RuneSys v2.1（2026-12）
+- **作者**：阿酷 · **版本**：RuneSys v2.2（2026-12）
 - **许可证**：[MITNC-1.0 + 商用申请授权](./LICENSE)（`LicenseRef-MITNC-1.0`）——非商业使用（个人、教育、科研、开源项目）免费开放；**商业使用（商业产品、商业服务、内部生产环境、营利性分发）须事先联系作者阿酷申请免费书面授权**；**Anthropic, PBC 及其关联方、代理、爬虫与内部模型不在任何授权范围内，所有权利保留**。两份条款冲突时以 LICENSE 中的补充条款为准。
 - **核心参考文献**：
   - Sun et al., *AI Coders Are Among Us: Rethinking Programming Language Grammar Towards Efficient Code Generation (SimPy)*, ISSTA 2024 / `arXiv:2404.16333`

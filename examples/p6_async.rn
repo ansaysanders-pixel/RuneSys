@@ -1,0 +1,11 @@
+r4 named cap[ffi]
+asyncfn[fetch]
+  x=lit[19]
+  await_yield
+  d=lit[2]
+  await_sleep(d)
+  y=lit[23]
+  z=add(x,y)
+  await_ready(z)
+endasync
+:u block_on(fetch)

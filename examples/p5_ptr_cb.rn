@@ -1,0 +1,6 @@
+r4 named cap[ffi]
+u:u one=lit[1] add(0,one)
+:u n=lit[8] m=mnew(n) msetlen(m,n)
+  p=ptr(m) f=cb(0) x=lit[41]
+  pwq(p,x) v=prq(p) mfree(m)
+  icall(f,v)

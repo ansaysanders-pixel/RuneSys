@@ -1,0 +1,2 @@
+r4 use[std/error.rn]
+:u lit[24] lit[101] lit[2] lit[7] lit[1] lit[2] lit[3] lit[4] mnew0 mcall008123 mcall018 eq(10)1 not(11) if(12) ret4 end mcall028 eq(13)2 not(14) if(15) ret5 end mcall038 eq(16)3 not(17) if(18) ret6 end mcall048 not(19) if(20) ret7 end lit[0]

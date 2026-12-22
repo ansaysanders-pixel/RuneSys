@@ -1,0 +1,6 @@
+r4 cap[ffi] ext[kernel32.dll:GetCurrentProcessId,GetLastError,GetTickCount64,GetCurrentDirectoryA,GetEnvironmentVariableA]
+:u lit[4294967295] xcall0 and10
+:u lit[4294967295] xcall1 and10
+:u xcall2
+mu:u lit[4294967295] mptr0 xcall313 and42 msetlen05 ret5 lit[0]
+xmu:u lit[4294967295] sptr0 mptr1 xcall4452 and63 msetlen17 ret7 lit[0]

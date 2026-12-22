@@ -1,0 +1,3 @@
+r4 use[tests/opt5/mod_b.rn]
+:u
+lit[7] mcall040

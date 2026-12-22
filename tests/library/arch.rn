@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/arch.rn]
+:u lit[0] lit[1] lit[2] mcall00 mcall01 mcall02 mcall02 lt05 not7 if8 ret1 end lt65 if9 ret2 end mcall03 mcall04 mcall05 mcall06 lit[0]

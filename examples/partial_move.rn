@@ -1,0 +1,27 @@
+r4 named region[nll]
+struct[Inner:val:8]
+drop_impl[Inner:0]
+u:u add(0,0)
+struct[Outer:left:Inner,right:Inner]
+:u
+p=own_struct(Outer)
+v1=lit[12] v2=lit[30]
+sset(Outer,left,p,v1)
+sset(Outer,right,p,v2)
+cond=eq(v1,v1)
+outv=cell(v1)
+if(cond)
+  a=smove(Outer,left,p)
+  b=sget(Outer,right,p)
+  sum=add(a,b)
+  store(outv,sum)
+else
+  c=smove(Outer,right,p)
+  d=sget(Outer,left,p)
+  sum2=add(c,d)
+  store(outv,sum2)
+end
+sset(Outer,left,p,v1)
+r=sget(Outer,left,p)
+ov=load(outv)
+ret(ov) lit[0]

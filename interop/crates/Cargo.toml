@@ -1,0 +1,25 @@
+[package]
+name = "rune-bridge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "rune_bridge"
+crate-type = ["cdylib"]
+
+[features]
+default = ["text", "checksum"]
+text = ["dep:unicode-width"]
+checksum = ["dep:adler2"]
+
+[dependencies]
+itoa = "=1.0.15"
+semver = "=1.0.26"
+unicode-width = { version = ">=0.2.1, <0.2.3", default-features = false, optional = true }
+adler2 = { version = "=2.0.1", optional = true }
+
+[profile.release]
+panic = "abort"
+
+[workspace]

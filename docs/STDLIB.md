@@ -1,6 +1,6 @@
 # RuneSys 标准库速查
 
-当前共 68 个模块。先看 [协作式执行器](SYSTEMS.md) 和 [桌面与线程](DESKTOP.md)，38 个计算和容器模块见 [Rust 与 C++ 对照及使用约定](MIGRATION.md) 和 [368 条函数编号与签名](API.csv)。
+当前共 118 个模块。定宽多字运算见 [wideint](OPT5.md#定宽整数)。先看 [协作式执行器](SYSTEMS.md) 和 [桌面与线程](DESKTOP.md)，计算和容器模块见 [Rust 与 C++ 对照及使用约定](MIGRATION.md) 和 [766 条函数编号与签名](API.csv)。
 
 在项目根目录写 `r4 use[std/numeric.rn] :u lit[48] lit[18] mcall0001`。这里 `mcall` 后依次是 use 编号 0、函数编号 0、槽 0、槽 1。结果为 6。函数号从 0 开始，10 及以上加括号。下列名称用于解释编号，不能把英文名直接写成 RuneSys 调用。每个新模块按一行一个函数排列。
 

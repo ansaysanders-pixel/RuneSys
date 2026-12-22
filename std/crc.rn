@@ -1,0 +1,5 @@
+r4
+x:u lit[0] lit[1] lit[8] lit[3988292384] lit[4294967295] len0 cell5 cell1 cell1 loop load9 lt(10)6 brf(11) get0(10) load7 xor(13)(12) store7(14) store81 loop load8 lt(17)3 brf(18) load7 and(19)2 shr(19)2 eq(20)2 xor(21)4 sel(22)(23)(21) store7(24) add(17)2 store8(26) end add(10)2 store9(28) end load7 xor(30)5 ret(31) lit[0]
+x:u lit[0] lit[1] lit[8] lit[2197175160] lit[4294967295] len0 cell5 cell1 cell1 loop load9 lt(10)6 brf(11) get0(10) load7 xor(13)(12) store7(14) store81 loop load8 lt(17)3 brf(18) load7 and(19)2 shr(19)2 eq(20)2 xor(21)4 sel(22)(23)(21) store7(24) add(17)2 store8(26) end add(10)2 store9(28) end load7 xor(30)5 ret(31) lit[0]
+x:u lit[0] lit[1] lit[16] lit[65521] len0 cell2 cell1 cell1 loop load8 lt95 brf(10) get09 load6 add(12)(11) rem(13)4 store6(14) load7 add(16)(14) rem(17)4 store7(18) add92 store8(20) end load7 load6 shl(22)3 or(24)(23)
+x:u lit[0] lit[1] lit[14695981039346656037] lit[1099511628211] len0 cell3 cell1 loop load7 lt85 brf9 get08 load6 xor(11)(10) mul(12)4 store6(13) add82 store7(15) end load6

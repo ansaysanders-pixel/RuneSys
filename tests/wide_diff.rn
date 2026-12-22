@@ -1,0 +1,21 @@
+r4 named cap[cli,io,ffi,fs.r] use[std/wideint.rn]
+:u z=lit[0] one=lit[1] shift=lit[2] file=argv(z) input=fsr(file)
+size=len(input) both=sub(size,one) n=shr(both,one) amount=get(input,both)
+a=mnew(n) msetlen(a,n) b=mnew(n) msetlen(b,n) c=mnew(n) msetlen(c,n) r=mnew(n) msetlen(r,n)
+i=cell(z) loop j=load(i) more=lt(j,n) brf(more)
+k=add(j,n) x=get(input,j) y=get(input,k) mset(a,j,x) mset(b,j,y) next=add(j,one) store(i,next) end
+rc5=mcall(0,5,a,b,c) o5=mslice(c,z,n) out(o5) 
+rc6=mcall(0,6,a,b,c) o6=mslice(c,z,n) out(o6) 
+rc7=mcall(0,7,a,b,c) o7=mslice(c,z,n) out(o7) 
+rc8=mcall(0,8,a,b,c) o8=mslice(c,z,n) out(o8) 
+rc9=mcall(0,9,a,b,c) o9=mslice(c,z,n) out(o9) 
+rc10=mcall(0,10,a,b,c) o10=mslice(c,z,n) out(o10) 
+rc11=mcall(0,11,a,c) o11=mslice(c,z,n) out(o11) 
+rc12=mcall(0,12,a,c,amount) o12=mslice(c,z,n) out(o12) 
+rc13=mcall(0,13,a,c,amount) o13=mslice(c,z,n) out(o13) 
+rc14=mcall(0,14,a,c,amount) o14=mslice(c,z,n) out(o14) 
+rc15=mcall(0,15,a,b,c,r) o15=mslice(c,z,n) out(o15) rest=mslice(r,z,n) out(rest) 
+rc16=mcall(0,16,a,c) o16=mslice(c,z,n) out(o16) 
+rc17=mcall(0,17,a,c,amount) o17=mslice(c,z,n) out(o17) 
+rc18=mcall(0,18,a,c,amount) o18=mslice(c,z,n) out(o18) 
+mfree(a) mfree(b) mfree(c) mfree(r) lit[0]

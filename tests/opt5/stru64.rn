@@ -1,0 +1,16 @@
+r4 named
+:u
+n=lit[25] s4=lit[4] z=lit[0] one=lit[1] sz=lit[1024]
+a=mnew(sz) msetlen(a,sz)
+i=cell(z)
+loop ivA=load(i) gA=lt(ivA,n) brf(gA)
+  ixA=mul(ivA,s4) vA=add(ivA,one) msetq(a,ixA,vA)
+  niA=add(ivA,one) store(i,niA)
+end
+acc=cell(z)
+store(i,z)
+loop ivB=load(i) gB=lt(ivB,n) brf(gB)
+  ixB=mul(ivB,s4) vB=mgetq(a,ixB) av=load(acc) nv=add(av,vB) store(acc,nv)
+  niB=add(ivB,one) store(i,niB)
+end
+load(acc)

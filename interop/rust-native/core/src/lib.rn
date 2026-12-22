@@ -1,0 +1,45 @@
+r4 rust
+use std::fmt
+use std::sync::atomic::{AtomicUsize,Ordering}
+
+@derive(Clone,Copy,Debug,PartialEq,Eq)
+struct Score(pub u64);
+impl From<u64> for Score
+fn from(n:u64)->Self
+give Self(n)
+end
+end
+impl fmt::Display for Score
+fn fmt(&self,f:&mut fmt::Formatter<'_>)->fmt::Result
+give write!(f,"score={}",self.0)
+end
+end
+
+trait Lending
+type Item<'a> where Self:'a
+do fn lend(&self)->Self::Item<'_>
+end
+struct Shelf<T>(pub Vec<T>);
+impl <T> Lending for Shelf<T>
+type Item<'a>=&'a [T] where T:'a
+fn lend(&self)->Self::Item<'_>
+give self.0.as_slice()
+end
+end
+
+def visit<T,R,F>(s:&Shelf<T>,f:F)->R where F:for<'a> FnOnce(&'a [T])->R
+give f(s.lend())
+end
+def total<I,F>(it:I,map:F)->Score where I:IntoIterator<Item=u64>, F:FnMut(u64)->u64
+give it.into_iter().map(map).sum::<u64>().into()
+end
+@inline(never)
+def add_score(left:Score,right:Score)->Score
+give (left.0+right.0).into()
+end
+struct Guard<'a>(pub &'a AtomicUsize);
+impl Drop for Guard<'_>
+fn drop(&mut self)
+do self.0.fetch_add(1,Ordering::SeqCst)
+end
+end

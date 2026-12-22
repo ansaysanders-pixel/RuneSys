@@ -1,0 +1,29 @@
+[package]
+name = "rune-native-app"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+members = ["core", "macros"]
+resolver = "2"
+
+[dependencies]
+rune-core = {path = "core"}
+rune-macros = {path = "macros"}
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+tokio = {version = "1", features = ["macros", "rt-multi-thread", "sync", "net", "time"]}
+reqwest = {version = "0.12", default-features = false, features = ["rustls-tls", "json"]}
+rustls = {version = "0.23", default-features = false, features = ["std","ring","tls12"]}
+axum = {version = "0.8", default-features = false, features = ["tokio","http1","json"]}
+clap = {version = "4", features = ["derive"]}
+sqlx = {version = "0.8", default-features = false, features = ["runtime-tokio","sqlite","derive"]}
+rayon = "1"
+regex = "1"
+
+[profile.dev]
+debug = 0
+[profile.release]
+lto = "thin"
+codegen-units = 1

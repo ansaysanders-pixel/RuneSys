@@ -1,0 +1,22 @@
+r4 named region[nll,conc]
+u:u
+  v=lit[42]
+  p=prq(0)
+  add(p,v)
+:u
+  c16=lit[16] z=lit[0] c42=lit[42]
+  lk=mnew(c16) msetlen(lk,c16)
+  shared=mnew(c16) msetlen(shared,c16)
+  mutex[lk,shared]
+  lock(lk)
+  msetq(shared,z,c42)
+  unlock(lk)
+  work=mnew(c16) msetlen(work,c16)
+  wp=mptr(work)
+  pwq(wp,z)
+  t1=spawn(0,wp)
+  join(t1)
+  lock(lk)
+  res=mgetq(shared,z)
+  unlock(lk)
+  add(res,z)

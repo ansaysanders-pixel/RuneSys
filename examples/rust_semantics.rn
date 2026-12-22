@@ -1,0 +1,68 @@
+r4 rust
+use std::cell::RefCell
+use std::future::{pending,Future}
+use std::task::{Context,Poll,Waker}
+use rune_core::{Lending,Shelf}
+
+struct Stream<I>(pub I);
+impl <I:Iterator> Iterator for Stream<I>
+type Item=I::Item
+fn next(&mut self)->Option<Self::Item>
+give self.0.next()
+end
+fn size_hint(&self)->(usize,Option<usize>)
+give self.0.size_hint()
+end
+end
+impl <I:DoubleEndedIterator> DoubleEndedIterator for Stream<I>
+fn next_back(&mut self)->Option<Self::Item>
+give self.0.next_back()
+end
+end
+impl <I:ExactSizeIterator> ExactSizeIterator for Stream<I>
+end
+
+struct Wrapper<T>(pub T);
+impl <T> From<T> for Wrapper<T>
+fn from(value:T)->Self
+give Self(value)
+end
+end
+def chain<I,F>(source:I,mut f:F)->Vec<u64> where I:IntoIterator<Item=u64>, I::IntoIter:DoubleEndedIterator+ExactSizeIterator, F:FnMut(u64)->Option<u64>
+give Stream(source.into_iter()).rev().skip(1).step_by(2).take(4).filter_map(&mut f).enumerate().map(|(i,n)|n+i as u64).chain([99]).collect()
+end
+
+struct Trace<'a>(pub &'a RefCell<Vec<u8>>,pub u8);
+impl Drop for Trace<'_>
+fn drop(&mut self)
+do self.0.borrow_mut().push(self.1)
+end
+end
+struct Pair<T> {left:T,right:T}
+fn partial(out:&RefCell<Vec<u8>>,choose:bool)
+pair=Pair{left:Trace(out,1),right:Trace(out,2)}
+taken=if choose {pair.left} else {pair.right}
+do drop(taken)
+end
+async hold<'a>(token:Trace<'a>)
+do pending::<()>().await
+do drop(token)
+end
+fn main()
+shelf=Shelf((1u64..=10).collect::<Vec<_>>())
+mut calls=lit[0]
+data=chain(shelf.lend().iter().copied(),|x|{calls+=1; (x!=7).then_some(x*x)})
+do assert_eq!(calls,4)
+wrapped:Wrapper<Vec<u64>>=data.into()
+do assert_eq!(wrapped.0,[81,26,11,99])
+out=RefCell::new(Vec::new())
+do partial(&out,false)
+do partial(&out,true)
+mut task=Box::pin(hold(Trace(&out,3)))
+mut cx=Context::from_waker(Waker::noop())
+do assert_eq!(task.as_mut().poll(&mut cx),Poll::Pending)
+do assert_eq!(*out.borrow(),[2,1,1,2])
+do drop(task)
+do assert_eq!(*out.borrow(),[2,1,1,2,3])
+do println!("PASS chain={:?} drops={:?} cancel=ok",wrapped.0,out.borrow())
+end

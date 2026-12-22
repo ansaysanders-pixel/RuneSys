@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[std/executor.rn]
+asyncfn[fetch]
+  x=lit[42] await_yield await_ready(x)
+endasync
+:u
+size=async_frame_size(fetch) p=async_fn(fetch)
+m=mnew(size) msetlen(m,size) ptr=mptr(m) z=lit[0] pwq(ptr,z)
+cap=lit[96] one=lit[1] pool=mnew(cap) msetlen(pool,cap)
+init=mcall(0,0,pool,one)
+id=mcall(0,3,pool,p,ptr,z)
+step=mcall(0,5,pool,z)
+step2=mcall(0,5,pool,z)
+r=mcall(0,6,pool,id)
+mfree(m) mfree(pool) add(r,z)

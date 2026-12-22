@@ -1,0 +1,2 @@
+r4 use[std/crc.rn]
+:u lit[1] lit[2] lit[3] lit[4] bytes[313233343536373839] mcall004 lit[3421780262] eq56 not7 if8 ret0 end mcall014 lit[3808858755] eq9(10) not(11) if(12) ret1 end mcall024 lit[152961502] eq(13)(14) not(15) if(16) ret2 end mcall034 lit[0] lt(18)(17) not(19) if(20) ret3 end lit[0]

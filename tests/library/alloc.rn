@@ -1,0 +1,2 @@
+r4 cap[ffi] use[std/alloc.rn]
+:u lit[0] lit[5] lit[8] lit[64] lit[128] lit[42] lit[1] lit[2] lit[3] lit[4] lit[5] mcall0012 eq(11)2 not(12) if(13) ret6 end mcall013 eq(14)0 if(15) ret7 end pwq(14)5 mcall02(14)4 eq(17)0 if(18) ret8 end prq(17) eq(19)5 not(20) if(21) ret9 end mcall03(17) not(22) if(23) ret(10) end lit[0]

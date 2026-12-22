@@ -1,0 +1,9 @@
+r4 cap[ffi]
+u:u prq0
+uu:u pwq01 ret1 lit[0]
+uuu:u lit[0] lit[1] cell3 loop load5 lt62 brf7 add16 add06 prb8 pwb9(10) add64 store5(12) end ret2 lit[0]
+uu:u prq0 prq1 pwq03 pwq12 ret2 lit[0]
+uu:u prq0 pwq01 ret2 lit[0]
+uuu:u lit[0] lit[1] cell3 loop load5 lt62 brf7 add06 pwb81 add64 store5(10) end ret2 lit[0]
+uu:b eq01
+uu:u lit[0] lit[1] sub13 and04 eq52 sub15 sel627

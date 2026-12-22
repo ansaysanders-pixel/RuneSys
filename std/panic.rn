@@ -1,0 +1,7 @@
+r4 cap[ffi] ext[kernel32.dll:ExitProcess]
+m:u lit[0] lit[24] msetlen02 mfill012 ret1 lit[0]
+m:b lit[0] lit[1] mrq01 eq32
+mu:u lit[8] mwq021 ret1 lit[0]
+mu:u lit[0] lit[1] lit[16] mwq023 mwq041 ret1 lit[0]
+m:u lit[0] lit[16] mrq02 mwq011 ret3 lit[0]
+u:u xcall00 ret0 lit[0]

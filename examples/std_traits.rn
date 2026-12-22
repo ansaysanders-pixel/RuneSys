@@ -1,0 +1,16 @@
+r4 named traits[std] cap[ffi]
+trait[1:1] trait[14:2] trait[15:2]
+u:u one=lit[1] add(0,one)
+uu:u digit=lit[48] c=add(1,digit) pwq(0,c) lit[1]
+uu:u digit=lit[48] c=add(1,digit) shift=lit[8] high=shl(c,shift)
+open=lit[91] close=lit[6094848] left=or(open,high) text=or(left,close) pwq(0,text) lit[3]
+impl[1:0:0] impl[14:1:1] impl[15:1:2]
+:u
+n=lit[3] a=from(1,0,n) v=into(0,1,a)
+size=lit[8] b=mnew(size) msetlen(b,size) ptr=mptr(b)
+len1=display(1,ptr,v) x=prq(ptr)
+len2=debug(1,ptr,v) y=prq(ptr)
+mfree(b)
+expected=lit[53] exact=eq(x,expected) bad=not(exact) if(bad) ret(len1) end
+want=lit[6108507] ok=eq(y,want) invalid=not(ok) if(invalid) ret(len2) end
+lit[42]

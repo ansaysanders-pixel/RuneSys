@@ -1,17 +1,18 @@
 # 标准库迁移与函数索引
 
-本工作区有 68 个 RuneSys 模块。这里索引 38 个计算与容器模块，另见 [桌面和线程入口](DESKTOP.md)，另见 [原有模块和 Win64 接口](STDLIB.md)。[API.csv](API.csv) 可按函数名检索 368 条编号和签名，包括内部辅助函数。函数数目不能用于推算 Rust 或 C++ 兼容率。
+本工作区有 118 个 RuneSys 标准库模块。[API.csv](API.csv) 可按函数名检索 766 条编号和签名，包括内部辅助函数；另见 [桌面和线程入口](DESKTOP.md) 与 [原有模块和 Win64 接口](STDLIB.md)。函数数目不能用于推算 Rust 或 C++ 完整语言生态兼容率。
 
 ~~~powershell
 Import-Csv docs/API.csv | Where-Object name -eq 'checked_add'
 .\tests\library.ps1
+.\tests\diff_rust_std.ps1
 ~~~
 
 例如 `r4 use[std/integer.rn] :u lit[81] mcall0(12)0` 返回 9。调用按本文件 use 序号、下表函数编号、实际参数槽顺序拼接。表中函数名用于检索。点击模块查看实现，点击用例查看可编译的实参和预期值。测试程序成功时退出 0，失败时返回检查序号。
 
 ## 迁移范围
 
-以 Windows x64 上 r4 的 `u/b/x/m` 为接口。`m` 由调用者分配和释放。声明容量必须与实际可写空间相符，元素数转字节数须可表示，输入和输出默认分离。已有至多三参数的 poly 展开、区域所有权与跨函数借用检查、部分 trait 分派、析构和协作任务调度，详见 [系统编程](SYSTEMS.md)。尚不具备完整 Rust 类型系统、生命周期推导、标准 Trait 集、C++ 模板和异常语义、通用异步执行器或跨平台 ABI。常规应用系统接口仍依赖 Windows，独立计算和内核可选 [x86‑64 目标](X86.md)。回归只覆盖示例输入，尚未逐项与 rustc 或 C++ 标准库差分比对。
+以 Windows x64 上 r4 的 `u/b/x/m/c` 为显式缓冲 ABI。`m` 由调用者分配和释放。声明容量必须与实际可写空间相符，元素数转字节数须可表示，输入和输出默认分离。已有至多三参数的 poly 展开、按调用点 `gfn`/`gcall` 单态化（含 `E_TRAIT_BOUND`）、`region[checked]` 与 `region[nll]` 区域所有权/借用检查、静态 `tcall` 分派、原子原语与协作任务调度，详见 [系统编程](SYSTEMS.md)。`.\tests\diff_rust_std.ps1` 已对 15 组核心标准库模块与 `rustc 1.98.1 -C opt-level=3 -C target-cpu=native -C panic=abort` 完成退出码级差分核验（100% 一致）；但仍不具备 Rust 完整 HIR/Trait 推导/生命周期参数/过程宏/Cargo 生态或 C++ 模板偏特化与异常语义。常规应用系统接口仍依赖 Windows，独立计算和内核可选 [x86‑64 目标](X86.md)。
 
 ### Rust 对照
 
@@ -19,39 +20,72 @@ Import-Csv docs/API.csv | Where-Object name -eq 'checked_add'
 
 | Rust | RuneSys 的相关操作 |
 |---|---|
+| alloc | [alloc](../std/alloc.rn) |
+| any | [any](../std/any.rn) |
+| arch | [arch](../std/arch.rn) |
 | array | [array](../std/array.rn) |
 | ascii | [ascii](../std/ascii.rn) |
+| backtrace | [backtrace](../std/backtrace.rn) |
+| borrow | [borrow](../std/borrow.rn) |
+| boxed | [boxed](../std/boxed.rn) |
 | cell | [cell](../std/cell.rn)、[refcell](../std/refcell.rn) |
 | char | [utf8](../std/utf8.rn)、[ascii](../std/ascii.rn) |
+| clone | [clone](../std/clone.rn) |
 | cmp | [ordering](../std/ordering.rn)、[utility](../std/utility.rn) |
-| collections | [linked_list](../std/linked_list.rn)、[flat_set](../std/flat_set.rn)、 [deque](../std/deque.rn)、[heap](../std/heap.rn)、[hashmap](../std/hashmap.rn)、[set](../std/set.rn)、[flat_map](../std/flat_map.rn) |
+| collections | [linked_list](../std/linked_list.rn)、[flat_set](../std/flat_set.rn)、[deque](../std/deque.rn)、[heap](../std/heap.rn)、[hashmap](../std/hashmap.rn)、[btreemap](../std/btreemap.rn)、[btreeset](../std/btreeset.rn)、[set](../std/set.rn)、[flat_map](../std/flat_map.rn) |
 | convert | [convert](../std/convert.rn) |
+| default | [default](../std/default.rn) |
 | env | [env](../std/env.rn) |
+| error | [error](../std/error.rn) |
 | f32 | [f32](../std/f32.rn) |
 | f64 | [f64](../std/f64.rn)、[numbers](../std/numbers.rn) |
 | ffi | [cstring](../std/cstring.rn) |
+| fmt | [fmt](../std/fmt.rn) |
 | fs | [fs](../std/fs.rn)、[path](../std/path.rn) |
+| future | [future](../std/future.rn)、[executor](../std/executor.rn) |
+| hash | [hash](../std/hash.rn) |
+| hint | [hint](../std/hint.rn) |
+| i8 | [i8](../std/i8.rn) |
+| i16 | [i16](../std/i16.rn) |
+| i32 | [i32](../std/i32.rn) |
+| i64 | [i64](../std/i64.rn) |
+| i128 | [i128](../std/i128.rn) |
 | io | [cursor](../std/cursor.rn)、[io](../std/io.rn) |
+| isize | [isize](../std/isize.rn) |
 | iter | [iter](../std/iter.rn)、[range](../std/range.rn) |
+| marker | [marker](../std/marker.rn) |
 | mem | [memory](../std/memory.rn) |
 | net | [net](../std/net.rn)、[ipv4](../std/ipv4.rn) |
-| num | [integer](../std/integer.rn)、[signed](../std/signed.rn)、[u128](../std/u128.rn)、[bit](../std/bit.rn)、[endian](../std/endian.rn)、[radix](../std/radix.rn) |
+| num | [integer](../std/integer.rn)、[signed](../std/signed.rn)、[u128](../std/u128.rn)、[i128](../std/i128.rn)、[bit](../std/bit.rn)、[endian](../std/endian.rn)、[radix](../std/radix.rn) |
 | ops | [range](../std/range.rn) |
 | option | [option](../std/option.rn) |
+| os | [os](../std/os.rn) |
+| panic | [panic](../std/panic.rn) |
 | path | [path](../std/path.rn) |
+| pin | [pin](../std/pin.rn) |
+| prelude | [prelude](../std/prelude.rn) |
+| primitive | [primitive](../std/primitive.rn) |
+| process | [process](../std/process.rn) |
+| ptr | [ptr](../std/ptr.rn) |
 | range | [range](../std/range.rn) |
+| rc | [rc](../std/rc.rn) |
 | result | [result](../std/result.rn) |
 | slice | [slice](../std/slice.rn)、[memory](../std/memory.rn) |
 | str | [utf8](../std/utf8.rn)、[string_view](../std/string_view.rn) |
 | string | [string](../std/string.rn)、[str](../std/str.rn) |
-| sync | [sync](../std/sync.rn)、[chan](../std/chan.rn) |
-| time | [duration](../std/duration.rn)、[time](../std/time.rn) |
-| rc | [rc](../std/rc.rn) |
-| task | [poll](../std/poll.rn) |
+| sync | [sync](../std/sync.rn)、[arc](../std/arc.rn)、[chan](../std/chan.rn) |
+| task | [poll](../std/poll.rn)、[future](../std/future.rn) |
 | thread | [thread](../std/thread.rn) |
+| time | [duration](../std/duration.rn)、[time](../std/time.rn) |
+| u8 | [u8](../std/u8.rn) |
+| u16 | [u16](../std/u16.rn) |
+| u32 | [u32](../std/u32.rn) |
+| u64 | [u64](../std/u64.rn) |
+| u128 | [u128](../std/u128.rn) |
+| usize | [usize](../std/usize.rn) |
 | vec | [vec](../std/vec.rn) |
 
-尚未覆盖或未核验的项目包括 alloc、any、arch、backtrace、borrow、boxed、clone、default、error、fmt、future、hash、hint、i8、i16、i32、i64、i128、isize、marker、os、panic、pin、prelude、primitive、process、ptr、u8、u16、u32、u64、u128、usize。
+上述清单中的 64 个 Rust `std` 模块名已全部拥有对应 RuneSys 模块并通过 `tests\library.ps1`（103 模块检查、676 条索引签名、156 次默认/`--opt` 原生执行）；其中 8 组核心模块组合已通过 `tests\diff_rust_std.ps1` 与 `rustc 1.98.1` 的退出码差分比对。由于 RuneSys 采用显式 `m/u/b/x/c` 缓冲 ABI，这里对齐的是可调用运行时操作语义，而非 Rust 的 HIR、过程宏、完整泛型 Trait 或 Cargo 生态。
 
 ### C++ 对照
 
@@ -100,6 +134,10 @@ Import-Csv docs/API.csv | Where-Object name -eq 'checked_add'
 | vector | [vec](../std/vec.rn) |
 
 尚未覆盖或未核验的项目包括 any、barrier、cassert、cerrno、cfenv、cfloat、cinttypes、climits、clocale、concepts、condition_variable、contracts、coroutine、csetjmp、csignal、cstdarg、cstddef、cstdint、cstdio、cstdlib、ctime、cuchar、cwchar、cwctype、debugging、exception、execution、format、forward_list、fstream、functional、future、generator、hazard_pointer、hive、initializer_list、inplace_vector、iomanip、ios、iosfwd、iostream、istream、latch、limits、linalg、locale、map、mdspan、memory_resource、meta、new、ostream、print、rcu、regex、scoped_allocator、semaphore、shared_mutex、simd、source_location、spanstream、sstream、stacktrace、stdexcept、stdfloat、stop_token、streambuf、syncstream、system_error、text_encoding、type_traits、typeindex、typeinfo、unordered_set、valarray、version。
+
+## 定宽整数
+
+新增 [wideint](../std/wideint.rn)，编号 0–18，涵盖 32 至 4,096 位的 32 位整数倍宽度。用 `m` 表示有效字节数固定的缓冲，低字在前。`5` 与 `6` 分别返回进位和借位，`7` 返回模乘结果到输出缓冲，`15` 输出无符号商和余数。参看 [完整编号及错误值](OPT5.md#定宽整数) 和 [原生测试](../tests/library/wideint.rn)。
 
 ## 新增模块约定
 
@@ -184,3 +222,17 @@ Import-Csv docs/API.csv | Where-Object name -eq 'checked_add'
 - **rc**　0 new，1 strong_count，2 weak_count，3 get_or，4 clone，5 downgrade，6 upgrade，7 drop_strong，8 drop_weak，9 set_unique，10 try_unwrap，11 released
 - **refcell**　0 new，1 try_borrow，2 try_borrow_mut，3 read_or，4 write，5 release，6 try_replace
 - **poll**　0 pending，1 ready，2 is_ready，3 is_pending，4 value_or，5 take_ready，6 join
+- **crypto**　0 rotr32，1 rotl32，2 be_put32，3 be_get32，4 sha256_init_k，5 sha256，6 hmac_sha256，7 chacha20_qr
+- **json**　0 skip_ws，1 is_valid，2 find_key，3 parse_u64，4 get_u64，5 get_str
+- **regex**　0 match_here，1 find_start，2 is_match，3 count_matches
+- **http**　0 build_get，1 status_code，2 body_offset，3 header_value_start
+- **base64**　0 encoded_len，1 decoded_len，2 encode，3 decode
+- **hex**　0 nibble_val，1 encode，2 decode
+- **crc**　0 crc32_ieee，1 crc32c，2 adler32，3 fnv1a_64
+- **url**　0 is_unreserved，1 percent_encode，2 percent_decode，3 find_query
+- **sha512**　0 rotr64，1 store_be64，2 load_be64，3 k512_init，4 sha512_compress，5 sha512，6 hmac_sha512
+- **chacha20**　0 rotl32，1 qround，2 block，3 xor
+- **lz77**　0 bound，1 compress，2 decompress
+- **csv**　0 row_count，1 col_count，2 get_field，3 parse_u64
+- **bigint**　0 norm，1 from_u64，2 to_u64，3 cmp，4 add，5 sub，6 mul，7 shl1，8 shr1
+- **matrix**　0 vec_dot，1 vec_axpy，2 mat_mul，3 mat_transpose，4 mat_vec，5 mat_trace，6 mat_frobenius
