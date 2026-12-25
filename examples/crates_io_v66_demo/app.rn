@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@opt_res_filter_inspect_crate::opt_filter_inspect_demo)
+  b=call(@opt_res_filter_inspect_crate::res_inspect_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

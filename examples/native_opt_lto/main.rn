@@ -1,0 +1,8 @@
+r4 named cap[ffi] use[examples/native_opt_lto/big_lib.rn]
+:u
+a=lit[6]
+b=lit[9]
+c=lit[7]
+x=mcall(0,1,a,b)
+y=mcall(0,3,c)
+add(x,y)

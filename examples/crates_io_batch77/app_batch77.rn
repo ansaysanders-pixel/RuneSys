@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k10=lit[10]
+  k16=lit[16] k24=lit[24] k32=lit[32] k64=lit[64] k76=lit[76] k400=lit[400] k1024=lit[1024]
+  a0=call(@document_features::df_feature_len_ok,k16)
+  a1=call(@document_features::df_doc_depth_ok,k4)
+  b0=call(@dom_query::dq_sel_len_ok,k32)
+  b1=call(@dom_query::dq_node_id_ok,k64)
+  c0=call(@dtoa_short::dtoas_prec_ok,k10)
+  c1=call(@dtoa_short::dtoas_buf_ok,k24)
+  d0=call(@dtor::dtor_prio_ok,k8)
+  d1=call(@dtor::dtor_slot_ok,k16)
+  e0=call(@dtor_proc_macro::dtorm_attr_ok,k2)
+  e1=call(@dtor_proc_macro::dtorm_fn_ok,one)
+  f0=call(@dwrote::dwr_weight_ok,k400)
+  f1=call(@dwrote::dwr_stretch_ok,k5)
+  g0=call(@eieio::eieio_err_ok,k16)
+  g1=call(@eieio::eieio_kind_ok,k3)
+  h0=call(@email_encoding::emenc_line_ok,k76)
+  h1=call(@email_encoding::emenc_mode_ok,one)
+  i0=call(@embed_plist::epl_len_ok,k1024)
+  i1=call(@embed_plist::epl_sect_ok,k2)
+  j0=call(@embed_resource::eres_id_ok,k16)
+  j1=call(@embed_resource::eres_lang_ok,k1024)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

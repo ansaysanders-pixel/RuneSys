@@ -1,0 +1,40 @@
+r4 named cap[ffi] use[std/trait_solver.rn] crate[app] rec[8] rec[8]
+foreign_trait[ExtTrait:1] trait[LocalTrait:1]
+foreign_type[ExtTy]
+hrtb[for<r>LocalTrait]
+u:u add(0,0)
+impl[ExtTrait:0:4] impl[LocalTrait:1:4]
+:u
+  z=lit[0] one=lit[1] sz=lit[4096]
+  tbl=mnew(sz) tp=mptr(tbl)
+  pwq(tp,z)
+  ok_loc=mcall(0,2,one,z)
+  bad_orp=mcall(0,2,one,one)
+  t100=lit[100] r200=lit[200] fn10=lit[10]
+  ins1=mcall(0,0,tp,t100,r200,fn10)
+  ins_dup=mcall(0,0,tp,t100,r200,fn10)
+  t101=lit[101] r201=lit[201] fn11=lit[11]
+  ins2=mcall(0,0,tp,t101,r201,fn11)
+  got1=mcall(0,1,tp,t100,r200)
+  got2=mcall(0,1,tp,t101,r201)
+  l_long=lit[5] l_short=lit[2]
+  hrtb_ok=mcall(0,3,l_long,l_short)
+  hrtb_esc=mcall(0,3,l_short,l_long)
+  a=tcall(ExtTrait,0,0,got1)
+  b=tcall(LocalTrait,0,1,got2)
+  sum=add(a,b)
+  chk=add(ok_loc,ins1)
+  chk2=add(chk,ins2)
+  chk3=add(chk2,hrtb_ok)
+  k4=lit[4]
+  ok4=eq(chk3,k4)
+  no_bad_orp=eq(bad_orp,z)
+  no_dup=eq(ins_dup,z)
+  no_esc=eq(hrtb_esc,z)
+  r0=sel(ok4,sum,one)
+  r1=sel(no_bad_orp,r0,one)
+  r2=sel(no_dup,r1,one)
+  r3=sel(no_esc,r2,one)
+  mfree(tbl)
+  ret(r3)
+  lit[0]

@@ -1,0 +1,8 @@
+[package]
+name = "fastrand_hex_native_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "fastrand_hex_native_crate"
+path = "src/lib.rs"

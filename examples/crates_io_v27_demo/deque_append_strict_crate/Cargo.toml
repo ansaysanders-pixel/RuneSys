@@ -1,0 +1,4 @@
+[package]
+name = "deque_append_strict_crate"
+version = "0.1.0"
+edition = "2021"

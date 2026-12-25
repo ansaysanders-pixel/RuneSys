@@ -1,0 +1,51 @@
+r4 named
+uu:u
+  l0=lit[0] l1=lit[1]
+  masked=and(0,1)
+  ok=eq(masked,1)
+  sel(ok,l1,l0)
+uu:u
+  l0=lit[0] l1=lit[1]
+  masked=and(0,1)
+  eq0=eq(masked,l0)
+  ok=not(eq0)
+  sel(ok,l1,l0)
+uu:u
+  or(0,1)
+uu:u
+  all1=lit[18446744073709551615]
+  inv=xor(1,all1)
+  and(0,inv)
+uu:u
+  xor(0,1)
+uu:u
+  or(0,1)
+uu:u
+  and(0,1)
+uu:u
+  all1=lit[18446744073709551615]
+  inv=xor(1,all1)
+  and(0,inv)
+uu:u
+  xor(0,1)
+uu:u
+  all1=lit[18446744073709551615]
+  inv=xor(0,all1)
+  and(inv,1)
+uu:u
+  and(0,1)
+:u
+  f1=lit[1] f2=lit[2] f4=lit[4] allm=lit[7]
+  a=call(2,f1,f4)
+  c1=call(0,a,f4)
+  b=call(4,a,f2)
+  c2=call(0,b,allm)
+  d=call(3,b,f1)
+  e=call(9,d,allm)
+  ok1=eq(c1,f1) ok2=eq(c2,f1) ok3=eq(e,f1)
+  k1=lit[1] k0=lit[0]
+  t1=sel(ok1,k1,k0) t2=sel(ok2,k1,k0) t3=sel(ok3,k1,k0)
+  s1=add(t1,t2) s2=add(s1,t3)
+  k3=lit[3] k42=lit[42]
+  all_ok=eq(s2,k3)
+  sel(all_ok,k42,s2)

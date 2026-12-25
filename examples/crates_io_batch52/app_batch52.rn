@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:hyper_rustls,crate:hyper_tls,crate:iana_time_zone,crate:iced_x86,crate:hex_literal,crate:hermit_abi,crate:icu_collections,crate:icu_locale_core,crate:icu_normalizer,crate:idna_adapter]
+:u
+  l42=lit[42] exp=lit[19] bad=lit[152]
+  k0=lit[0] k10=lit[10] k16=lit[16] k24=lit[24] k65=lit[65] k443=lit[443] k480=lit[480] k772=lit[772] k1234=lit[1234]
+  r1=crate_call(hyper_rustls::hrustls_is_https_port,k443)
+  r2=crate_call(hyper_tls::htls_is_tls13,k772)
+  r3=crate_call(iana_time_zone::ianatz_offset_valid,k480)
+  r4=crate_call(iced_x86::iced_modrm_reg,k24)
+  r5=crate_call(hex_literal::hexlit_byte_len,k16)
+  r6=crate_call(hermit_abi::hermit_is_ok,k0)
+  r7=crate_call(icu_collections::icuc_in_bmp,k1234)
+  r8=crate_call(icu_locale_core::iculoc_is_ascii_alpha,k65)
+  r9=crate_call(icu_normalizer::icunorm_is_ascii_fast,k65)
+  r10=crate_call(idna_adapter::idna_label_len_ok,k10)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

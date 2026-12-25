@@ -1,0 +1,43 @@
+r4 named cap[ffi] use[std/rust_ast_mir.rn] use[std/rust_alloc_std.rn]
+uu:u
+  o8=lit[8]
+  p_f=add(0,o8) f=prq(p_f)
+  res=add(f,1)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k5=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k10=lit[10] k16=lit[16] k24=lit[24] k42=lit[42] sz=lit[256]
+  vt=mnew(sz) vtp=mptr(vt)
+  mfn=fnptr(0) pwq(vtp,mfn)
+  st=mnew(sz) stp=mptr(st)
+  ssz=mcall(0,0,stp,vtp,k10,k5)
+  impl_v=mcall(0,3,stp,z,k6)
+  en=mnew(sz) enp=mptr(en)
+  pwq(enp,k2) en_p=add(enp,k8) pwq(en_p,k7)
+  mv=mcall(0,1,enp,k2)
+  wv=mcall(0,2,z,k6,k2)
+  sb1=mnew(sz) sbp1=mptr(sb1) sh1=mnew(sz) shp1=mptr(sh1)
+  pwq(shp1,sbp1) s1l=add(shp1,k8) pwq(s1l,z) s1c=add(shp1,k16) pwq(s1c,sz)
+  sb2=mnew(sz) sbp2=mptr(sb2) sh2=mnew(sz) shp2=mptr(sh2)
+  pwq(shp2,sbp2) s2l=add(shp2,k8) pwq(s2l,z) s2c=add(shp2,k16) pwq(s2c,sz)
+  c_R=lit[82] c_S=lit[83]
+  mcall(1,0,shp1,c_R) mcall(1,0,shp1,c_S)
+  mcall(1,0,shp2,c_R) mcall(1,0,shp2,c_S)
+  seq=mcall(1,1,shp1,shp2)
+  bt_d=mnew(sz) btdp=mptr(bt_d) bt_h=mnew(sz) bthp=mptr(bt_h)
+  pwq(bthp,z) btb=add(bthp,k8) pwq(btb,btdp)
+  k30=lit[30] k20=lit[20]
+  mcall(1,2,bthp,k30,k5) mcall(1,2,bthp,k10,k7) mcall(1,2,bthp,k20,k6)
+  bt_v=mcall(1,3,bthp,k20)
+  it_v=mcall(1,4,z,k7,k2)
+  ok_s=eq(ssz,k24) ok_seq=eq(seq,one) ok_bt=eq(bt_v,k6) ok_it=eq(it_v,k24)
+  sum1=add(impl_v,mv) sum2=add(sum1,wv)
+  ok_sum=eq(sum2,k42)
+  r0=sel(ok_sum,k42,one)
+  r1=sel(ok_s,r0,one)
+  r2=sel(ok_seq,r1,one)
+  r3=sel(ok_bt,r2,one)
+  r4=sel(ok_it,r3,one)
+  mfree(vt) mfree(st) mfree(en) mfree(sb1) mfree(sh1) mfree(sb2) mfree(sh2) mfree(bt_d) mfree(bt_h)
+  ret(r4)
+  lit[0]

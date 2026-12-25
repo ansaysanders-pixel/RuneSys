@@ -1,0 +1,168 @@
+r4 named cap[ffi] use[std/stage3_core_runtime.rn]
+u:u
+  z=lit[0] eight=lit[8] k16=lit[16]
+  port=prq(0)
+  p8=add(0,eight) nb=prq(p8)
+  p16=add(0,k16) ky=prq(p16)
+  mcall(0,11,port,nb,ky,z)
+:u
+  z=lit[0] one=lit[1] two=lit[2] three=lit[3] k4=lit[4] k5=lit[5] k7=lit[7] k8=lit[8]
+  k10=lit[10] k16=lit[16] k20=lit[20] k25=lit[25] k30=lit[30] k32=lit[32] k42=lit[42] k60=lit[60] k64=lit[64]
+  k100=lit[100] k101=lit[101] k102=lit[102] k200=lit[200] k203=lit[203] k256=lit[256]
+  k512=lit[512] k1024=lit[1024] k5000=lit[5000] k9999=lit[9999]
+  k1001=lit[1001] k1002=lit[1002] k1003=lit[1003] k11=lit[11] k21=lit[21] k99=lit[99]
+  k13=lit[13] k23=lit[23] k33=lit[33]
+  k_d1=lit[4609434218613702656] k_d2=lit[4612811918334230528] k_d4=lit[4616189618054758400]
+  k_x1=lit[12297829382473034410] k_x2=lit[6148914691236517205] k_xall=lit[18446744073709551615]
+  k_inv=lit[18446744073709551615]
+  ok_all=cell(one)
+  hmb=mnew(k1024) hmp=mptr(hmb)
+  out_c=cell(z) out_p=cptr(out_c)
+  mcall(0,0,hmp,k16)
+  mcall(0,1,hmp,k1001,k10)
+  mcall(0,1,hmp,k1002,k20)
+  mcall(0,1,hmp,k1003,k30)
+  mcall(0,1,hmp,k1002,k99)
+  hm_l1=mcall(0,4,hmp)
+  e_l1=eq(hm_l1,three) nl1=not(e_l1) if(nl1) store(ok_all,z) end
+  hg1=mcall(0,2,hmp,k1002,out_p)
+  hv1=load(out_c)
+  ehg1=eq(hg1,one) nehg1=not(ehg1) if(nehg1) store(ok_all,z) end
+  ehv1=eq(hv1,k99) nehv1=not(ehv1) if(nehv1) store(ok_all,z) end
+  hr1=mcall(0,3,hmp,k1002)
+  ehr1=eq(hr1,one) nehr1=not(ehr1) if(nehr1) store(ok_all,z) end
+  hm_l2=mcall(0,4,hmp)
+  e_l2=eq(hm_l2,two) nl2=not(e_l2) if(nl2) store(ok_all,z) end
+  hg2=mcall(0,2,hmp,k1002,out_p)
+  ehg2=eq(hg2,z) nehg2=not(ehg2) if(nehg2) store(ok_all,z) end
+  mcall(0,1,hmp,k1002,k42)
+  hm_l3=mcall(0,4,hmp)
+  e_l3=eq(hm_l3,three) nl3=not(e_l3) if(nl3) store(ok_all,z) end
+  hg3=mcall(0,2,hmp,k1002,out_p)
+  hv3=load(out_c)
+  ehg3=eq(hg3,one) nehg3=not(ehg3) if(nehg3) store(ok_all,z) end
+  ehv3=eq(hv3,k42) nehv3=not(ehv3) if(nehv3) store(ok_all,z) end
+  btb=mnew(k512) btp=mptr(btb)
+  mcall(0,5,btp,k16)
+  mcall(0,6,btp,k30,k33)
+  mcall(0,6,btp,k10,k11)
+  mcall(0,6,btp,k20,k21)
+  mcall(0,6,btp,k5,k13)
+  bg1=mcall(0,7,btp,k10,out_p) bv1=load(out_c)
+  ebg1=eq(bg1,one) nebg1=not(ebg1) if(nebg1) store(ok_all,z) end
+  ebv1=eq(bv1,k11) nebv1=not(ebv1) if(nebv1) store(ok_all,z) end
+  bg2=mcall(0,7,btp,k30,out_p) bv2=load(out_c)
+  ebg2=eq(bg2,one) nebg2=not(ebg2) if(nebg2) store(ok_all,z) end
+  ebv2=eq(bv2,k33) nebv2=not(ebv2) if(nebv2) store(ok_all,z) end
+  bg3=mcall(0,7,btp,k5,out_p) bv3=load(out_c)
+  ebg3=eq(bg3,one) nebg3=not(ebg3) if(nebg3) store(ok_all,z) end
+  ebv3=eq(bv3,k13) nebv3=not(ebv3) if(nebv3) store(ok_all,z) end
+  bg4=mcall(0,7,btp,k23,out_p)
+  ebg4=eq(bg4,z) nebg4=not(ebg4) if(nebg4) store(ok_all,z) end
+  u_ok=bytes[41c3a9e282acf09f9880] u_okp=sptr(u_ok) u_okl=len(u_ok)
+  u_bad1=bytes[80] u_b1p=sptr(u_bad1) u_b1l=len(u_bad1)
+  u_bad2=bytes[eda080] u_b2p=sptr(u_bad2) u_b2l=len(u_bad2)
+  uok_c=cell(z) uok_p=cptr(uok_c)
+  uc1=mcall(0,8,u_okp,u_okl,uok_p) uo1=load(uok_c)
+  euc1=eq(uc1,k4) neuc1=not(euc1) if(neuc1) store(ok_all,z) end
+  euo1=eq(uo1,one) neuo1=not(euo1) if(neuo1) store(ok_all,z) end
+  mcall(0,8,u_b1p,u_b1l,uok_p) uo2=load(uok_c)
+  euo2=eq(uo2,z) neuo2=not(euo2) if(neuo2) store(ok_all,z) end
+  mcall(0,8,u_b2p,u_b2l,uok_p) uo3=load(uok_c)
+  euo3=eq(uo3,z) neuo3=not(euo3) if(neuo3) store(ok_all,z) end
+  pf1=mnew(k64) pfp1=mptr(pf1)
+  pr0=mcall(0,9,pfp1,k20)
+  pr1=mcall(0,9,pfp1,k20)
+  pr2=mcall(0,9,pfp1,k20)
+  epr0=eq(pr0,z) nepr0=not(epr0) if(nepr0) store(ok_all,z) end
+  epr1=eq(pr1,z) nepr1=not(epr1) if(nepr1) store(ok_all,z) end
+  epr2=eq(pr2,k60) nepr2=not(epr2) if(nepr2) store(ok_all,z) end
+  pf2=mnew(k64) pfp2=mptr(pf2)
+  ci=cell(z)
+  loop
+    ix=load(ci) mi=lt(ix,k64) brf(mi)
+    sp=add(pfp1,ix) vb=prb(sp) dp=add(pfp2,ix) pwb(dp,vb)
+    nix=add(ix,one) store(ci,nix)
+  end
+  pr_mv=mcall(0,9,pfp2,k20)
+  emv=eq(pr_mv,k9999) nemv=not(emv) if(nemv) store(ok_all,z) end
+  port=mcall(0,10)
+  pbad=eq(port,k_inv) if(pbad) store(ok_all,z) end
+  ctx1=mnew(k32) cp1=mptr(ctx1)
+  ctx2=mnew(k32) cp2=mptr(ctx2)
+  pwq(cp1,port) c1_8=add(cp1,k8) pwq(c1_8,k101) c1_16=add(cp1,k16) pwq(c1_16,k7)
+  pwq(cp2,port) c2_8=add(cp2,k8) pwq(c2_8,k102) c2_16=add(cp2,k16) pwq(c2_16,k7)
+  th1=tspawnos(0,cp1)
+  th2=tspawnos(0,cp2)
+  jr1=tjoin(th1)
+  jr2=tjoin(th2)
+  ej1=eq(jr1,one) nej1=not(ej1) if(nej1) store(ok_all,z) end
+  ej2=eq(jr2,one) nej2=not(ej2) if(nej2) store(ok_all,z) end
+  ob_c=cell(z) ob_p=cptr(ob_c)
+  ok_c=cell(z) ok_p=cptr(ok_c)
+  dq1=mcall(0,12,port,ob_p,ok_p,k5000) bv_a=load(ob_c) kv_a=load(ok_c)
+  dq2=mcall(0,12,port,ob_p,ok_p,k5000) bv_b=load(ob_c) kv_b=load(ok_c)
+  mcall(0,13,port)
+  edq1=eq(dq1,one) nedq1=not(edq1) if(nedq1) store(ok_all,z) end
+  edq2=eq(dq2,one) nedq2=not(edq2) if(nedq2) store(ok_all,z) end
+  ekva=eq(kv_a,k7) nekva=not(ekva) if(nekva) store(ok_all,z) end
+  ekvb=eq(kv_b,k7) nekvb=not(ekvb) if(nekvb) store(ok_all,z) end
+  bsum=add(bv_a,bv_b)
+  ebs=eq(bsum,k203) nebs=not(ebs) if(nebs) store(ok_all,z) end
+  av_a=mnew(k64) ap_a=mptr(av_a)
+  av_b=mnew(k64) ap_b=mptr(av_b)
+  av_d=mnew(k64) ap_d=mptr(av_d)
+  ic=cell(z)
+  loop
+    ii=load(ic) mii=lt(ii,k8) brf(mii)
+    ioff=mul(ii,k4)
+    ia=add(ap_a,ioff) ib=add(ap_b,ioff)
+    va=add(ii,one) vb_i=add(ii,k10)
+    pwd(ia,va) pwd(ib,vb_i)
+    nii=add(ii,one) store(ic,nii)
+  end
+  r_av=mcall(0,15,ap_d,ap_a,ap_b)
+  d0=prd(ap_d)
+  d_off7=mul(k7,k4) pd7=add(ap_d,d_off7) d7=prd(pd7)
+  ed0=eq(d0,k11) ned0=not(ed0) if(ned0) store(ok_all,z) end
+  ed7=eq(d7,k25) ned7=not(ed7) if(ned7) store(ok_all,z) end
+  hav=mcall(0,14)
+  ehav=eq(hav,one)
+  if(ehav)
+    jc=cell(z)
+    loop
+      jj=load(jc) mjj=lt(jj,k4) brf(mjj)
+      joff=mul(jj,k8) ja=add(ap_a,joff) jb=add(ap_b,joff)
+      pwq(ja,k_d1) pwq(jb,k_d2)
+      njj=add(jj,one) store(jc,njj)
+    end
+    mcall(0,16,ap_d,ap_a,ap_b)
+    jchk=cell(z)
+    loop
+      jk=load(jchk) mjk=lt(jk,k4) brf(mjk)
+      jkoff=mul(jk,k8) jpd=add(ap_d,jkoff) jdv=prq(jpd)
+      ejd=eq(jdv,k_d4) nejd=not(ejd) if(nejd) store(ok_all,z) end
+      njk=add(jk,one) store(jchk,njk)
+    end
+  end
+  xc=cell(z)
+  loop
+    xx=load(xc) mxx=lt(xx,k4) brf(mxx)
+    xoff=mul(xx,k8) xa=add(ap_a,xoff) xb=add(ap_b,xoff)
+    pwq(xa,k_x1) pwq(xb,k_x2)
+    nxx=add(xx,one) store(xc,nxx)
+  end
+  mcall(0,17,ap_d,ap_a,ap_b)
+  xchk=cell(z)
+  loop
+    xk=load(xchk) mxk=lt(xk,k4) brf(mxk)
+    xkoff=mul(xk,k8) xpd=add(ap_d,xkoff) xdv=prq(xpd)
+    exd=eq(xdv,k_xall) nexd=not(exd) if(nexd) store(ok_all,z) end
+    nxk=add(xk,one) store(xchk,nxk)
+  end
+  rv_ok=load(ok_all) ok_b=eq(rv_ok,one)
+  rv=sel(ok_b,k42,one)
+  mfree(hmb) mfree(btb) mfree(pf1) mfree(pf2) mfree(ctx1) mfree(ctx2)
+  mfree(av_a) mfree(av_b) mfree(av_d)
+  ret(rv)
+  lit[0]

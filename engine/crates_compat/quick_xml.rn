@@ -1,0 +1,38 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k60=lit[60]
+  ci=cell(z) cc=cell(z)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    isl=eq(b,k60)
+    if(isl) c=load(cc) nc=add(c,one) store(cc,nc) end
+    ni=add(i,one) store(ci,ni)
+  end
+  res=load(cc)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k60=lit[60] k63=lit[63]
+  lt2=lt(1,k2)
+  if(lt2) ret(z) end
+  b0=prb(0)
+  p1=add(0,one) b1=prb(p1)
+  c0=eq(b0,k60) c1=eq(b1,k63)
+  u0=sel(c0,one,z) u1=sel(c1,one,z)
+  res=and(u0,u1)
+  ret(res)
+  lit[0]
+:u
+  x=bytes[3c3f786d6c3f3e3c613e3c2f613e] xp=sptr(x) xl=len(x)
+  cnt=call(0,xp,xl)
+  dl=call(1,xp,xl)
+  k3=lit[3] k0=lit[0] k1=lit[1] k42=lit[42]
+  ok1=eq(cnt,k3) ok2=eq(dl,k1)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

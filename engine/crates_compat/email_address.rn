@@ -1,0 +1,60 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k64=lit[64] k46=lit[46]
+  ci=cell(z) cat=cell(z) cpos=cell(z) cdot=cell(z)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    isat=eq(b,k64)
+    if(isat)
+      cnt=load(cat) ncnt=add(cnt,one) store(cat,ncnt)
+      store(cpos,i)
+    end
+    isdot=eq(b,k46)
+    if(isdot)
+      cnt2=load(cat) hasat=eq(cnt2,one)
+      if(hasat) store(cdot,one) end
+    end
+    ni=add(i,one) store(ci,ni)
+  end
+  atcnt=load(cat) atp=load(cpos) hasd=load(cdot)
+  ok1=eq(atcnt,one)
+  ok2=lt(z,atp)
+  nm1=sub(1,one) ok3=lt(atp,nm1)
+  ok4=eq(hasd,one)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z) u3=sel(ok3,one,z) u4=sel(ok4,one,z)
+  a12=and(u1,u2) a34=and(u3,u4) all=and(a12,a34)
+  ret(all)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k64=lit[64] k9999=lit[9999]
+  ci=cell(z) cpos=cell(k9999) cfound=cell(z)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    isat=eq(b,k64)
+    if(isat)
+      f=load(cfound) isz=eq(f,z)
+      if(isz) store(cpos,i) store(cfound,one) end
+    end
+    ni=add(i,one) store(ci,ni)
+  end
+  res=load(cpos)
+  ret(res)
+  lit[0]
+:u
+  em=bytes[6140622e63]
+  p=sptr(em) n=len(em)
+  v=call(0,p,n)
+  ap=call(1,p,n)
+  k0=lit[0] k1=lit[1] k42=lit[42]
+  ok1=eq(v,k1) ok2=eq(ap,k1)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

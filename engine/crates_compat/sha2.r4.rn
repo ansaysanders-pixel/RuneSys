@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[4294967295] lit[32] and02 rem13 shr45 sub35 shl47 or68 and92 ret(10) lit[0] uuu:u lit[4294967295] and01 xor03 and52 xor46 and73 ret8 lit[0] :u lit[305419896] lit[8] lit[2014458966] call001 lit[240] lit[170] lit[85] lit[165] call1456 lit[42] lit[1] lit[0] eq32 eq87 sel(12)(10)(11) sel(13)(10)(11) and(14)(15) eq(16)(10) sel(17)9(10) ret(18) lit[0]

@@ -1,0 +1,104 @@
+r4 named cap[ffi] use[std/subsys4_procmacro_buildrs.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9]
+k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k17=lit[17] k18=lit[18] k19=lit[19]
+k20=lit[20] k32=lit[32] k42=lit[42] k63=lit[63] k64=lit[64] k128=lit[128] k256=lit[256] k4096=lit[4096]
+err=cell(z)
+
+src_s=bytes[235b6465726976652853657269616c697a652c446573657269616c697a652c44656275672c436c6f6e652c5061727469616c45712c48617368295d2073747275637420506f696e74207b20783a206936342c20793a20693634207d]
+src_p=sptr(src_s) src_l=len(src_s)
+tb=mnew(k4096) tp=mptr(tb)
+es=cell(z) esp=cptr(es)
+ntok=mcall(0,0,src_p,src_l,tp,k128,esp)
+ok_tk=lt(k15,ntok) n_tk=not(ok_tk) if(n_tk) store(err,one) end
+esv=load(es) b_es=eq(esv,z) n_es=not(b_es) if(n_es) store(err,two) end
+
+bad_s=bytes[73747275637420426164207b20783a20693634]
+bp=sptr(bad_s) bl=len(bad_s)
+tb2=mnew(k4096) tp2=mptr(tb2)
+nt_bad=mcall(0,0,bp,bl,tp2,k128,esp)
+mfree(tb2)
+es_bad=load(es)
+b_bt=eq(nt_bad,z) n_bt=not(b_bt) if(n_bt) store(err,three) end
+b_be=lt(z,es_bad) n_be=not(b_be) if(n_be) store(err,four) end
+
+db=mnew(k128) dp=mptr(db)
+pd_ok=mcall(0,1,src_p,tp,ntok,dp)
+b_pd=eq(pd_ok,one) n_pd=not(b_pd) if(n_pd) store(err,five) end
+k40=lit[40] k48=lit[48]
+p48=add(dp,k48) dm=prq(p48)
+b_dm=eq(dm,k63) n_dm=not(b_dm) if(n_dm) store(err,k6) end
+
+jb=mnew(k256) jp=mptr(jb)
+jlen=mcall(0,3,src_p,dp,k10,k32,jp)
+exp_j=bytes[7b2278223a31302c2279223a33327d]
+ejp=sptr(exp_j) ejl=len(exp_j)
+b_jl=eq(jlen,ejl) n_jl=not(b_jl) if(n_jl) store(err,k7) end
+i=cell(z)
+loop
+  ix=load(i) mi=lt(ix,ejl) brf(mi)
+  pa=add(jp,ix) ba=prb(pa) pb=add(ejp,ix) bb=prb(pb)
+  meq=eq(ba,bb) nme=not(meq) if(nme) store(err,k8) end
+  ni=add(ix,one) store(i,ni)
+end
+
+v1c=cell(z) v2c=cell(z) v1p=cptr(v1c) v2p=cptr(v2c)
+ds_ok=mcall(0,4,jp,jlen,v1p,v2p)
+dv1=load(v1c) dv2=load(v2c)
+b_ds=eq(ds_ok,one) n_ds=not(b_ds) if(n_ds) store(err,k9) end
+b_v1=eq(dv1,k10) n_v1=not(b_v1) if(n_v1) store(err,k10) end
+b_v2=eq(dv2,k32) n_v2=not(b_v2) if(n_v2) store(err,k11) end
+
+bj_s=bytes[7b2278223a6162637d]
+bjp=sptr(bj_s) bjl=len(bj_s)
+ds_bad=mcall(0,4,bjp,bjl,v1p,v2p)
+b_db=eq(ds_bad,z) n_db=not(b_db) if(n_db) store(err,k12) end
+
+df_b=mnew(k256) dfp=mptr(df_b)
+dlen=mcall(0,5,src_p,dp,k10,k32,dfp)
+exp_d=bytes[506f696e74207b20783a2031302c20793a203332207d]
+edp=sptr(exp_d) edl=len(exp_d)
+b_dl=eq(dlen,edl) n_dl=not(b_dl) if(n_dl) store(err,k13) end
+j=cell(z)
+loop
+  jx=load(j) mj=lt(jx,edl) brf(mj)
+  qa=add(dfp,jx) ca=prb(qa) qb=add(edp,jx) cb=prb(qb)
+  qeq=eq(ca,cb) nqe=not(qeq) if(nqe) store(err,k14) end
+  nj=add(jx,one) store(j,nj)
+end
+
+h1c=cell(z) h2c=cell(z) h1p=cptr(h1c) h2p=cptr(h2c)
+eq_y=mcall(0,6,k10,k32,k10,k32,h1p)
+eq_n=mcall(0,6,k10,k32,k10,k9,h2p)
+hv1=load(h1c) hv2=load(h2c)
+b_ey=eq(eq_y,one) n_ey=not(b_ey) if(n_ey) store(err,k15) end
+b_en=eq(eq_n,z) n_en=not(b_en) if(n_en) store(err,k16) end
+b_hv=eq(hv1,hv2) n_hv=not(b_hv) if(n_hv) store(err,k17) end
+
+a1c=cell(z) a2c=cell(z) a1p=cptr(a1c) a2p=cptr(a2c)
+am_ok=mcall(0,7,one,three,a1p)
+am_no=mcall(0,7,two,three,a2p)
+b_ao=eq(am_ok,one) n_ao=not(b_ao) if(n_ao) store(err,k18) end
+b_an=eq(am_no,z) n_an=not(b_an) if(n_an) store(err,k19) end
+
+br_s=bytes[636172676f3a72757374632d6366673d666561745f73696d640a636172676f3a3a72757374632d656e763d5441473d34320a636172676f3a72757374632d6c696e6b2d6c69623d6b65726e656c33320a636172676f3a726572756e2d69662d6368616e6765643d6275696c642e72730a]
+brp=sptr(br_s) brl=len(br_s)
+sb=mnew(k128) sp=mptr(sb)
+tot_d=mcall(0,8,brp,brl,sp)
+b_td=eq(tot_d,four) n_td=not(b_td) if(n_td) store(err,k20) end
+sc_p=add(sp,k32) se_p=add(sp,k40)
+chv=prq(sc_p) ehv=prq(se_p)
+k21=lit[21] k22=lit[22] k23=lit[23]
+b_ch=lt(z,chv) n_ch=not(b_ch) if(n_ch) store(err,k21) end
+b_eh=lt(z,ehv) n_eh=not(b_eh) if(n_eh) store(err,k22) end
+
+fp_s=bytes[6275696c645c73345f6f75745f6469725f67656e2e727300]
+fpp=sptr(fp_s)
+rb=mnew(k256) rp=mptr(rb)
+nr=mcall(0,9,fpp,jp,jlen,rp)
+b_nr=eq(nr,jlen) n_nr=not(b_nr) if(n_nr) store(err,k23) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(tb) mfree(db) mfree(jb) mfree(df_b) mfree(sb) mfree(rb)
+ret(rv)
+lit[0]

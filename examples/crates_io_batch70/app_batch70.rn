@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7]
+  k8=lit[8] k10=lit[10] k12=lit[12] k16=lit[16] k20=lit[20] k40=lit[40] k256=lit[256] k1000=lit[1000]
+  a0=call(@asn1_rs_impl::ari_tag_class_ok,k2)
+  a1=call(@asn1_rs_impl::ari_len_short,k40)
+  b0=call(@as_raw_xcb_connection::arxc_conn_valid,one)
+  b1=call(@as_raw_xcb_connection::arxc_fd_ok,k5)
+  c0=call(@atk::atk_role_ok,k16)
+  c1=call(@atk::atk_child_ok,k3,k10)
+  d0=call(@atk_sys::atks_obj_ok,one)
+  d1=call(@atk_sys::atks_state_mask,k7,k6)
+  e0=call(@atspi::atspi_bus_ok,one)
+  e1=call(@atspi::atspi_event_ok,k8)
+  f0=call(@atspi_common::atspic_iface_ok,k4)
+  f1=call(@atspi_common::atspic_role_match,k12,k12)
+  g0=call(@atspi_proxies::atspip_proxy_ok,one)
+  g1=call(@atspi_proxies::atspip_timeout_ok,k1000)
+  h0=call(@aws_lc_sys::awslc_key_bits_ok,k256)
+  h1=call(@aws_lc_sys::awslc_iv_len_ok,k12)
+  i0=call(@bat::bat_theme_ok,k20)
+  i1=call(@bat::bat_tab_width_ok,k4)
+  j0=call(@block2::blk2_isa_ok,one)
+  j1=call(@block2::blk2_flags_has,k6,k2)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

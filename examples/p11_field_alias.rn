@@ -1,0 +1,27 @@
+r4 named cap[ffi] use[std/alias_analysis.rn]
+:u
+  z=lit[0] one=lit[1] sz=lit[1024]
+  o8=lit[8] o16=lit[16] aid1=lit[1] aid2=lit[2] aid3=lit[3]
+  tbl=mnew(sz) tp=mptr(tbl)
+  pwq(tp,z)
+  b1=mcall(0,0,tp,aid1,z,o8,one)
+  b2=mcall(0,0,tp,aid1,o8,o8,one)
+  b3_conflict=mcall(0,0,tp,aid1,z,o16,one)
+  b4=mcall(0,0,tp,aid2,z,o8,z)
+  b5=mcall(0,0,tp,aid2,z,o8,z)
+  b6_rw_conflict=mcall(0,0,tp,aid2,z,o8,one)
+  free_live_denied=mcall(0,1,tp,aid1)
+  free_unborrowed_ok=mcall(0,1,tp,aid3)
+  s1=add(b1,b2) s2=add(s1,b4) s3=add(s2,b5) s4=add(s3,free_unborrowed_ok)
+  k5=lit[5] k42=lit[42]
+  ok5=eq(s4,k5)
+  nc3=eq(b3_conflict,z)
+  nc6=eq(b6_rw_conflict,z)
+  ncd=eq(free_live_denied,z)
+  r0=sel(ok5,k42,one)
+  r1=sel(nc3,r0,one)
+  r2=sel(nc6,r1,one)
+  r3=sel(ncd,r2,one)
+  mfree(tbl)
+  ret(r3)
+  lit[0]

@@ -1,0 +1,73 @@
+r4 named cap[ffi]
+uu:u
+  l0=lit[0] l1=lit[1] l32=lit[32] l48=lit[48] l62=lit[62]
+  alph=bytes[303132333435363738394142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a]
+  ap=sptr(alph)
+  is0=eq(0,l0)
+  wi=cell(l0)
+  if(is0)
+    pwb(1,l48)
+    store(wi,l1)
+  else
+    tmp=mnew(l32) msetlen(tmp,l32) tp=mptr(tmp)
+    vc=cell(0) tc=cell(l0)
+    loop
+      v=load(vc) go=lt(l0,v) brf(go)
+      d=rem(v,l62)
+      cp=add(ap,d) ch=prb(cp)
+      ti=load(tc) tpa=add(tp,ti) pwb(tpa,ch)
+      nti=add(ti,l1) store(tc,nti)
+      nv=div(v,l62) store(vc,nv)
+    end
+    cnt=load(tc)
+    ic=cell(l0)
+    loop
+      i=load(ic) igo=lt(i,cnt) brf(igo)
+      r0=sub(cnt,l1) ri=sub(r0,i)
+      sa=add(tp,ri) bv=prb(sa)
+      da=add(1,i) pwb(da,bv)
+      ni=add(i,l1) store(ic,ni)
+    end
+    store(wi,cnt)
+    mfree(tmp)
+  end
+  load(wi)
+uu:u
+  l0=lit[0] l1=lit[1] l10=lit[10] l36=lit[36] l48=lit[48] l57=lit[57] l62=lit[62] l65=lit[65] l90=lit[90] l97=lit[97]
+  acc=cell(l0) ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    pa=add(0,i) ch=prb(pa)
+    dig=cell(l0)
+    le570=lt(l57,ch) le57=not(le570)
+    if(le57)
+      d0=sub(ch,l48) store(dig,d0)
+    else
+      le900=lt(l90,ch) le90=not(le900)
+      if(le90)
+        d1=sub(ch,l65) d1a=add(d1,l10) store(dig,d1a)
+      else
+        d2=sub(ch,l97) d2a=add(d2,l36) store(dig,d2a)
+      end
+    end
+    dv=load(dig)
+    av=load(acc) avm=mul(av,l62) avn=add(avm,dv) store(acc,avn)
+    ni=add(i,l1) store(ic,ni)
+  end
+  load(acc)
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l5=lit[5] k32=lit[32] k42=lit[42]
+  v1=lit[3844] v2=lit[123456789]
+  buf=mnew(k32) msetlen(buf,k32) bp=mptr(buf)
+  n1=call(0,v1,bp)
+  d1=call(1,bp,n1)
+  n2=call(0,v2,bp)
+  b0=prb(bp)
+  d2=call(1,bp,n2)
+  k56=lit[56]
+  o1=eq(n1,l3) o2=eq(d1,v1) o3=eq(n2,l5) o4=eq(b0,k56) o5=eq(d2,v2)
+  t1=sel(o1,l1,l0) t2=sel(o2,l1,l0) t3=sel(o3,l1,l0) t4=sel(o4,l1,l0) t5=sel(o5,l1,l0)
+  u0=add(t1,t2) u1=add(t3,t4) u2=add(u0,u1) tot=add(u2,t5)
+  mfree(buf)
+  ok=eq(tot,l5)
+  sel(ok,k42,tot)

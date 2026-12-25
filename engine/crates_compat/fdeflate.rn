@@ -1,0 +1,52 @@
+r4 named cap[ffi]
+u:u
+  k5=lit[5] k65535=lit[65535] one=lit[1] z=lit[0]
+  is0=eq(0,z)
+  if(is0) ret(k5) end
+  num=add(0,k65535)
+  n1=sub(num,one)
+  blks=div(n1,k65535)
+  hdr=mul(blks,k5)
+  out=add(0,hdr)
+  ret(out)
+  lit[0]
+uuu:u
+  k65521=lit[65521] k16=lit[16] k65535=lit[65535] one=lit[1] z=lit[0]
+  s1_0=and(0,k65535)
+  s2_0=shr(0,k16)
+  ca=cell(s1_0) cb=cell(s2_0) ci=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,2)
+    brf(ok)
+    bp=add(1,iv)
+    bv=prb(bp)
+    av=load(ca)
+    a1=add(av,bv)
+    a2=rem(a1,k65521)
+    store(ca,a2)
+    bvv=load(cb)
+    b1=add(bvv,a2)
+    b2=rem(b1,k65521)
+    store(cb,b2)
+    ni=add(iv,one)
+    store(ci,ni)
+  end
+  fa=load(ca) fb=load(cb)
+  hi=shl(fb,k16)
+  out=or(hi,fa)
+  ret(out)
+  lit[0]
+:u
+  k100=lit[100] k105=lit[105] one=lit[1] z=lit[0]
+  sl=call(0,k100)
+  s=bytes[616263] sp=sptr(s) slen=len(s)
+  h=call(1,one,sp,slen)
+  exp=lit[38600999]
+  ok1=eq(sl,k105) ok2=eq(h,exp)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z)
+  a=and(u1,u2) all=eq(a,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

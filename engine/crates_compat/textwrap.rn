@@ -1,0 +1,92 @@
+r4 named cap[ffi]
+uuuu:u
+  z=lit[0] k1=lit[1] k10=lit[10] k32=lit[32]
+  ci=cell(z) co=cell(z) cl=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    ip=add(0,iv) ch=prb(ip)
+    is_sp=eq(ch,k32)
+    if(is_sp)
+      ni=add(iv,k1) store(ci,ni)
+    else
+      ws=add(iv,z)
+      cwl=cell(z) csc=cell(k1)
+      loop
+        sv=load(csc) sok=eq(sv,k1) brf(sok)
+        cur=load(ci) inr=lt(cur,1)
+        if(inr)
+          cp=add(0,cur) cb=prb(cp)
+          spw=eq(cb,k32)
+          if(spw)
+            store(csc,z)
+          else
+            wl=load(cwl) nwl=add(wl,k1) store(cwl,nwl)
+            ncur=add(cur,k1) store(ci,ncur)
+          end
+        else
+          store(csc,z)
+        end
+      end
+      wlen=load(cwl)
+      lv=load(cl) has_l=lt(z,lv)
+      if(has_l)
+        t1=add(lv,k1) need=add(t1,wlen)
+        exc=lt(3,need)
+        ov1=load(co) dp1=add(2,ov1)
+        if(exc)
+          pwb(dp1,k10)
+          nov1=add(ov1,k1) store(co,nov1)
+          store(cl,z)
+        else
+          pwb(dp1,k32)
+          nov2=add(ov1,k1) store(co,nov2)
+          nlv1=add(lv,k1) store(cl,nlv1)
+        end
+      end
+      cj=cell(z)
+      loop
+        jv=load(cj) jok=lt(jv,wlen) brf(jok)
+        si=add(ws,jv) sp=add(0,si) wb=prb(sp)
+        ov2=load(co) dp2=add(2,ov2) pwb(dp2,wb)
+        nov3=add(ov2,k1) store(co,nov3)
+        lv2=load(cl) nlv2=add(lv2,k1) store(cl,nlv2)
+        nj=add(jv,k1) store(cj,nj)
+      end
+    end
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k10=lit[10]
+  emp=eq(1,z)
+  if(emp) ret(z) end
+  cln=cell(k1) ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    ip=add(0,iv) b=prb(ip)
+    is_nl=eq(b,k10)
+    if(is_nl)
+      lv=load(cln) nlv=add(lv,k1) store(cln,nlv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cln)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k3=lit[3] k10=lit[10] k11=lit[11] k16=lit[16] k24=lit[24] k42=lit[42] k64=lit[64]
+  txt=bytes[68656c6c6f20776f726c642066726f6d2072756e65737973]
+  tp=sptr(txt)
+  obuf=mnew(k64) op=mptr(obuf)
+  olen=call(0,tp,k24,op,k11)
+  lc=call(1,op,olen)
+  p11=add(op,k11) b11=prb(p11)
+  p16=add(op,k16) b16=prb(p16)
+  ok1=eq(olen,k24) ok2=eq(lc,k3) ok3=eq(b11,k10) ok4=eq(b16,k10)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(a1,a2) all_ok=eq(a3,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(obuf)
+  ret(out)
+  lit[0]

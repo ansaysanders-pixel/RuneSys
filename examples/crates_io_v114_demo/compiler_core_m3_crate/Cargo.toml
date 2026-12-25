@@ -1,0 +1,8 @@
+[package]
+name = "compiler_core_m3_crate"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "compiler_core_m3_crate"
+path = "src/lib.rs"

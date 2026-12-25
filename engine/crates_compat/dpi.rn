@@ -1,0 +1,9 @@
+r4 named cap[ffi]
+uu:u
+  r=mul(0,1)
+  ret(r)
+  lit[0]
+uu:u
+  r=div(0,1)
+  ret(r)
+  lit[0]

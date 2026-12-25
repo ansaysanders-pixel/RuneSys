@@ -1,0 +1,17 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] dot=lit[46] star=lit[42] plus=lit[43]
+  e1=eq(0,dot) u1=sel(e1,one,z)
+  e2=eq(0,star) u2=sel(e2,one,z)
+  e3=eq(0,plus) u3=sel(e3,one,z)
+  o1=or(u1,u2)
+  r=or(o1,u3)
+  ret(r)
+  lit[0]
+uu:u
+  z=lit[0]
+  ok=lt(0,1)
+  d=sub(1,0)
+  r=sel(ok,d,z)
+  ret(r)
+  lit[0]

@@ -1,0 +1,84 @@
+r4 named cap[ffi]
+u:u
+  k65=lit[65] k91=lit[91] one=lit[1] z=lit[0]
+  lt65=lt(0,k65) ge65=not(lt65)
+  lt91=lt(0,k91)
+  u1=sel(ge65,one,z) u2=sel(lt91,one,z)
+  m=and(u1,u2)
+  ret(m)
+  lit[0]
+u:u
+  k97=lit[97] k123=lit[123] one=lit[1] z=lit[0]
+  lt97=lt(0,k97) ge97=not(lt97)
+  lt123=lt(0,k123)
+  u1=sel(ge97,one,z) u2=sel(lt123,one,z)
+  m=and(u1,u2)
+  ret(m)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k95=lit[95] k45=lit[45]
+  ci=cell(z) cl=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv)
+    b=prb(bp)
+    iu=call(0,b)
+    has_prev=lt(z,iv)
+    is_up=eq(iu,one)
+    u1=sel(has_prev,one,z) u2=sel(is_up,one,z)
+    need_us_u=and(u1,u2) need_us=eq(need_us_u,one)
+    if(need_us)
+      cur=load(cl)
+      nc=add(cur,one)
+      store(cl,nc)
+    end
+    cur2=load(cl)
+    nc2=add(cur2,one)
+    store(cl,nc2)
+    ni=add(iv,one)
+    store(ci,ni)
+  end
+  out=load(cl)
+  ret(out)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k95=lit[95] k45=lit[45]
+  ci=cell(z) cl=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv)
+    b=prb(bp)
+    e1=eq(b,k95) e2=eq(b,k45)
+    u1=sel(e1,one,z) u2=sel(e2,one,z)
+    sep_u=or(u1,u2) is_sep=eq(sep_u,one)
+    keep=not(is_sep)
+    if(keep)
+      cur=load(cl)
+      nc=add(cur,one)
+      store(cl,nc)
+    end
+    ni=add(iv,one)
+    store(ci,ni)
+  end
+  out=load(cl)
+  ret(out)
+  lit[0]
+:u
+  s1=bytes[68656c6c6f576f726c64]
+  s2=bytes[68656c6c6f5f776f726c64]
+  p1=sptr(s1) l1=len(s1)
+  p2=sptr(s2) l2=len(s2)
+  sn=call(2,p1,l1)
+  cm=call(3,p2,l2)
+  k11=lit[11] k10=lit[10] one=lit[1] z=lit[0]
+  ok1=eq(sn,k11) ok2=eq(cm,k10)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z)
+  a=and(u1,u2) all=eq(a,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

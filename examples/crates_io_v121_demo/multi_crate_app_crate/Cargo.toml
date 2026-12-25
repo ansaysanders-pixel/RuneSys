@@ -1,0 +1,12 @@
+[package]
+name = "multi_crate_app_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "multi_crate_app_crate"
+path = "src/lib.rs"
+
+[dependencies]
+dep_algo_crate = { path = "../dep_algo_crate" }
+dep_primitives_crate = { path = "../dep_primitives_crate" }

@@ -1,0 +1,3 @@
+r4 named cap[ffi]
+u:u ret(0)
+:u n=lit[16] z=lit[0] v=lit[42] a=mnew(n) b=mnew(n) box=mnew(n) pa=mptr(a) pb=mptr(b) pwq(pa,v) mwq(box,z,pa) q1=mrq(box,z) q2=call(0,q1) mfree(b) out=prq(q2) mfree(box) mfree(a) ret(out)

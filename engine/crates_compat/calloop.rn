@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+uu:u
+  k16=lit[16] km=lit[65535]
+  hi=shl(1,k16)
+  lo=and(0,km)
+  r=or(hi,lo)
+  ret(r)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1]
+  m=and(0,1)
+  isz=eq(m,z) nz=not(isz)
+  r=sel(nz,one,z)
+  ret(r)
+  lit[0]

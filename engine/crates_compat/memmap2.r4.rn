@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[0] rem01 eq32 sub13 add05 sel406 ret7 lit[0] uu:u lit[0] lit[1] rem01 eq42 sel532 ret6 lit[0] :u lit[4096] lit[5000] lit[8192] lit[0] lit[1] lit[42] call010 call120 eq62 eq74 sel843 sel943 and(10)(11) eq(12)4 sel(13)54 ret(14) lit[0]

@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:opt_ref_unchecked_crate]
+:u
+  l42=lit[42] x10=lit[10] b6=lit[6] e1=lit[40] e2=lit[14] s1=lit[101] s2=lit[102]
+  r1=crate_call(opt_ref_unchecked_crate::opt_ref_flatten_demo,x10)
+  ok1=eq(r1,e1)
+  r2=crate_call(opt_ref_unchecked_crate::unchecked_arith_demo,x10,b6)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

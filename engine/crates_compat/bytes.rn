@@ -1,0 +1,42 @@
+r4 named cap[ffi]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24]
+  b0=prb(0)
+  p1=add(0,k1) b1=prb(p1)
+  p2=add(0,k2) b2=prb(p2)
+  p3=add(0,k3) b3=prb(p3)
+  s0=shl(b0,k24) s1=shl(b1,k16) s2=shl(b2,k8)
+  oa=or(s0,s1) ob=or(s2,b3) res=or(oa,ob)
+  ret(res)
+  lit[0]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24]
+  b0=prb(0)
+  p1=add(0,k1) b1=prb(p1)
+  p2=add(0,k2) b2=prb(p2)
+  p3=add(0,k3) b3=prb(p3)
+  s1=shl(b1,k8) s2=shl(b2,k16) s3=shl(b3,k24)
+  oa=or(b0,s1) ob=or(s2,s3) res=or(oa,ob)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24] km=lit[255]
+  t0=shr(1,k24) b0=and(t0,km) pwb(0,b0)
+  t1=shr(1,k16) b1=and(t1,km) p1=add(0,k1) pwb(p1,b1)
+  t2=shr(1,k8) b2=and(t2,km) p2=add(0,k2) pwb(p2,b2)
+  b3=and(1,km) p3=add(0,k3) pwb(p3,b3)
+  ret(z)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k16=lit[16] k42=lit[42]
+  vbe=lit[305419896]
+  vle=lit[2018915346]
+  buf=mnew(k16) bp=mptr(buf)
+  u0=call(2,bp,vbe)
+  rbe=call(0,bp) ok1=eq(rbe,vbe)
+  rle=call(1,bp) ok2=eq(rle,vle)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  mfree(buf)
+  ret(out)
+  lit[0]

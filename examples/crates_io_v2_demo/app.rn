@@ -1,0 +1,8 @@
+r4 named cap[ffi] use[crate:full_rust_crate]
+:u
+  sample=bytes[000102030405]
+  sp=sptr(sample)
+  sl=len(sample)
+  res=crate_call(full_rust_crate::verify_v2,sp,sl)
+  ret(res)
+  lit[0]

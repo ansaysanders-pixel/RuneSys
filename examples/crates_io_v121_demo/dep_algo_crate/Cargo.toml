@@ -1,0 +1,11 @@
+[package]
+name = "dep_algo_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "dep_algo_crate"
+path = "src/lib.rs"
+
+[dependencies]
+dep_primitives_crate = { path = "../dep_primitives_crate" }

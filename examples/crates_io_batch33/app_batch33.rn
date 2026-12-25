@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:hyper-util] use[crate:tower-http] use[crate:axum-core] use[crate:axum] use[crate:reqwest] use[crate:rustls-pki-types] use[crate:rustls-webpki] use[crate:webpki-roots] use[crate:rustls] use[crate:tokio-rustls]
+:u
+  l0=lit[0] l1=lit[1] l5=lit[5] l42=lit[42] l48=lit[48] l100=lit[100] l105=lit[105] l122=lit[122] l150=lit[150] l200=lit[200] l256=lit[256] l404=lit[404] l443=lit[443] l512=lit[512] l16384=lit[16384] l90000=lit[90000]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  hu=crate_call(hyper-util::hyper_util_idle_timeout_ms,l0)
+  ok1=eq(hu,l90000)
+
+  th=crate_call(tower-http::tower_http_is_compressible,l512)
+  ok2=eq(th,l1)
+
+  ac=crate_call(axum-core::axum_core_is_client_err,l404)
+  ok3=eq(ac,l1)
+
+  ax=crate_call(axum::axum_route_priority,l5)
+  ok4=eq(ax,l105)
+
+  rq=crate_call(reqwest::reqwest_default_port,l1)
+  ok5=eq(rq,l443)
+
+  pk=crate_call(rustls-pki-types::pki_is_der_seq_tag,l48)
+  ok6=eq(pk,l1)
+
+  wp=crate_call(rustls-webpki::webpki_is_time_valid,l150,l100,l200)
+  ok7=eq(wp,l1)
+
+  wr=crate_call(webpki-roots::roots_min_cert_bytes,l0)
+  ok8=eq(wr,l256)
+
+  rl=crate_call(rustls::rustls_max_record_payload,l0)
+  ok9=eq(rl,l16384)
+
+  tr=crate_call(tokio-rustls::tokio_rustls_record_overhead,l100)
+  ok10=eq(tr,l122)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

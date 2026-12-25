@@ -1,0 +1,69 @@
+r4 named cap[ffi] use[crate:seahash] use[crate:fxhash] use[crate:bincode] use[crate:lru] use[crate:heck] use[crate:shlex] use[crate:sha3] use[crate:poly1305]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l8=lit[8] l10=lit[10] l11=lit[11] l16=lit[16] l20=lit[20] l24=lit[24] l30=lit[30] l32=lit[32] l42=lit[42] l64=lit[64] l128=lit[128]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  sh_in=bytes[68656c6c6f20776f726c64] shp=sptr(sh_in) shl=len(sh_in)
+  sh_h=crate_call(seahash::hash,shp,shl)
+  exp_sh=lit[1705785031139253279]
+  ok1=eq(sh_h,exp_sh)
+
+  fx_in=bytes[68656c6c6f] fxp=sptr(fx_in) fxl=len(fx_in)
+  fx_h=crate_call(fxhash::hash64,fxp,fxl)
+  exp_fx=lit[18099358241699475913]
+  ok2=eq(fx_h,exp_fx)
+
+  bc_buf=mnew(l64) bcp=mptr(bc_buf)
+  bc_v=lit[1311768467463790320]
+  bc_n=crate_call(bincode::encode_u64,bc_v,bcp)
+  bc_d=crate_call(bincode::decode_u64,bcp)
+  ok3a=eq(bc_n,l8) ok3b=eq(bc_d,bc_v)
+
+  lru_buf=mnew(l128) lrup=mptr(lru_buf)
+  lru_out=mnew(l8) lruo=mptr(lru_out)
+  lt0=crate_call(lru::lru_init,lrup,l2)
+  lt1=crate_call(lru::lru_put,lrup,l1,l10)
+  lt2=crate_call(lru::lru_put,lrup,l2,l20)
+  lf1=crate_call(lru::lru_get,lrup,l1,lruo)
+  lt3=crate_call(lru::lru_put,lrup,l3,l30)
+  lf2=crate_call(lru::lru_get,lrup,l2,lruo)
+  lf3=crate_call(lru::lru_get,lrup,l3,lruo)
+  lv3=prq(lruo)
+  ok4a=eq(lf2,l0) ok4b=eq(lv3,l30)
+
+  hk_in=bytes[48656c6c6f576f726c64] hkp=sptr(hk_in) hkl=len(hk_in)
+  hk_n=crate_call(heck::to_snake_case,hkp,hkl,bcp)
+  ok5=eq(hk_n,l11)
+
+  sl_in=bytes[6563686f202768656c6c6f20776f726c64272022615c20622220666f6f] slp=sptr(sl_in) sll=len(sl_in)
+  sl_cnt=crate_call(shlex::split_count,slp,sll)
+  ok6=eq(sl_cnt,l4)
+
+  s3_in=bytes[616263] s3p=sptr(s3_in) s3l=len(s3_in)
+  s3_out=mnew(l32) s3o=mptr(s3_out)
+  s3_n=crate_call(sha3::sha3_256,s3p,s3l,s3o)
+  sb0=prb(s3o) s3o1=add(s3o,l1) sb1=prb(s3o1) s3o2=add(s3o,l2) sb2=prb(s3o2) s3o3=add(s3o,l3) sb3=prb(s3o3)
+  sw0=shl(sb0,l24) sw1=shl(sb1,l16) sw2=shl(sb2,l8) swa=or(sw0,sw1) swb=or(sw2,sb3) s3w=or(swa,swb)
+  exp_s3=lit[983063975]
+  ok7=eq(s3w,exp_s3)
+
+  pk=bytes[85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b] pkp=sptr(pk)
+  pm=bytes[43727970746f6772617068696320466f72756d2052657365617263682047726f7570] pmp=sptr(pm) pml=len(pm)
+  po=mnew(l16) pop=mptr(po)
+  pn=crate_call(poly1305::poly1305_mac,pkp,pmp,pml,pop)
+  pb0=prb(pop) pop1=add(pop,l1) pb1=prb(pop1) pop2=add(pop,l2) pb2=prb(pop2) pop3=add(pop,l3) pb3=prb(pop3)
+  pw0=shl(pb0,l24) pw1=shl(pb1,l16) pw2=shl(pb2,l8) pwa=or(pw0,pw1) pwb=or(pw2,pb3) p3w=or(pwa,pwb)
+  exp_p3=lit[2818973121]
+  ok8=eq(p3w,exp_p3)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3a,r1,s3) r3=sel(ok3b,r2,s3)
+  r4=sel(ok4a,r3,s4) r5=sel(ok4b,r4,s4)
+  r6=sel(ok5,r5,s5)
+  r7=sel(ok6,r6,s6)
+  r8=sel(ok7,r7,s7)
+  rf=sel(ok8,r8,s8)
+
+  mfree(po) mfree(s3_out) mfree(lru_out) mfree(lru_buf) mfree(bc_buf)
+  ret(rf) lit[0]

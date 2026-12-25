@@ -1,0 +1,7 @@
+mod app
+use prim_trait_zip_crate
+
+fn 0(){
+  u0=call(prim_trait_zip_crate.prim_trait_zip_demo)
+  ret(u0)
+}

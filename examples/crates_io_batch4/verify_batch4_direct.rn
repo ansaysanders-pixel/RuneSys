@@ -1,0 +1,67 @@
+r4 named cap[ffi] use[engine/crates_compat/siphasher.r4.rn] use[engine/crates_compat/xxhash_rust.r4.rn] use[engine/crates_compat/bs58.r4.rn] use[engine/crates_compat/toml.r4.rn] use[engine/crates_compat/sha1.r4.rn] use[engine/crates_compat/md5.r4.rn]
+:u
+  l0=lit[0] l1=lit[1] l4=lit[4] l11=lit[11] l12=lit[12] l16=lit[16] l17=lit[17] l20=lit[20] l33=lit[33] l42=lit[42] l50=lit[50] l64=lit[64] l72=lit[72] l85=lit[85] l114=lit[114]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106]
+
+  sip_m=bytes[000102030405060708090a0b0c0d0e]
+  sip_p=sptr(sip_m) sip_l=len(sip_m)
+  k0=lit[506097522914230528] k1=lit[1084818905618843912]
+  sip_h=mcall(0,2,k0,k1,sip_p,sip_l)
+  exp_sip=lit[11613035633349379557]
+  ok1=eq(sip_h,exp_sip)
+
+  abc=bytes[616263]
+  abc_p=sptr(abc) abc_l=len(abc)
+  xh0=mcall(1,3,abc_p,l0,l0)
+  xh1=mcall(1,3,abc_p,abc_l,l0)
+  exp_x0=lit[17241709254077376921]
+  exp_x1=lit[4952883123889572249]
+  ok2a=eq(xh0,exp_x0) ok2b=eq(xh1,exp_x1)
+
+  hw=bytes[48656c6c6f20576f726c6421]
+  hw_p=sptr(hw) hw_l=len(hw)
+  b58_enc=mnew(l64) b58_dec=mnew(l64)
+  ep=mptr(b58_enc) dp=mptr(b58_dec)
+  el=mcall(2,0,hw_p,hw_l,ep)
+  dl=mcall(2,1,ep,el,dp)
+  e0=prb(ep) ep16=add(ep,l16) e16=prb(ep16)
+  d0=prb(dp) dp11=add(dp,l11) d11=prb(dp11)
+  ok3a=eq(el,l17) ok3b=eq(dl,l12) ok3c=eq(e0,l50) ok3d=eq(e16,l85) ok3e=eq(d0,l72) ok3f=eq(d11,l33)
+
+  tdoc=bytes[5b7061636b6167655d0a6e616d65203d202272756e65220a706f7274203d20383038300a]
+  tsec=bytes[7061636b616765]
+  tkport=bytes[706f7274]
+  tkname=bytes[6e616d65]
+  td_p=sptr(tdoc) td_l=len(tdoc)
+  ts_p=sptr(tsec) ts_l=len(tsec)
+  kp_p=sptr(tkport) kp_l=len(tkport)
+  kn_p=sptr(tkname) kn_l=len(tkname)
+  has_s=mcall(3,0,td_p,td_l,ts_p,ts_l)
+  port_v=mcall(3,1,td_p,td_l,kp_p,kp_l,l0)
+  tout=mnew(l64) tp=mptr(tout)
+  nlen=mcall(3,2,td_p,td_l,kn_p,kn_l,tp)
+  nc0=prb(tp)
+  exp_port=lit[8080]
+  ok4a=eq(has_s,l1) ok4b=eq(port_v,exp_port) ok4c=eq(nlen,l4) ok4d=eq(nc0,l114)
+
+  sha1_out=mnew(l64) sp1=mptr(sha1_out)
+  s1len=mcall(4,2,abc_p,abc_l,sp1)
+  s1w0=mcall(4,1,sp1,l0)
+  exp_sha1=lit[2845392438]
+  ok5a=eq(s1len,l20) ok5b=eq(s1w0,exp_sha1)
+
+  md5_out=mnew(l64) mp1=mptr(md5_out)
+  m5len=mcall(5,2,abc_p,abc_l,mp1)
+  m5w0=mcall(5,1,mp1,l0)
+  exp_md5=lit[2416005272]
+  ok6a=eq(m5len,l16) ok6b=eq(m5w0,exp_md5)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2a,r0,s2) r2=sel(ok2b,r1,s2)
+  r3=sel(ok3a,r2,s3) r4=sel(ok3b,r3,s3) r5=sel(ok3c,r4,s3) r6=sel(ok3d,r5,s3) r7=sel(ok3e,r6,s3) r8=sel(ok3f,r7,s3)
+  r9=sel(ok4a,r8,s4) r10=sel(ok4b,r9,s4) r11=sel(ok4c,r10,s4) r12=sel(ok4d,r11,s4)
+  r13=sel(ok5a,r12,s5) r14=sel(ok5b,r13,s5)
+  r15=sel(ok6a,r14,s6) r16=sel(ok6b,r15,s6)
+  mfree(b58_enc) mfree(b58_dec) mfree(tout) mfree(sha1_out) mfree(md5_out)
+  ret(r16)
+  lit[0]

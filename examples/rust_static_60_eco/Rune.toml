@@ -1,0 +1,21 @@
+[package]
+name = "rune_60_eco"
+entry = "main.rn"
+capabilities = "ffi"
+opt = false
+
+[rust-crates]
+log = "0.4"
+lazy_static = "1"
+proc-macro2 = "1"
+quote = "1"
+unicode-width = "0.2"
+itoa = "1"
+semver = "1"
+memchr = "2"
+ryu = "1"
+aho-corasick = "1"
+
+[rust-bridge]
+presets = ["log", "lazy_static", "proc_macro2", "quote", "unicode_width", "itoa", "semver", "memchr", "ryu", "aho_corasick"]
+bindings = "build/rust_60_eco_bindings.rn"

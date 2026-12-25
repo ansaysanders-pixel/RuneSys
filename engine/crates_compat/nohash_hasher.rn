@@ -1,0 +1,19 @@
+r4 named cap[ffi]
+u:u
+  ret(0)
+  lit[0]
+u:u
+  km32=lit[4294967295]
+  r=and(0,km32)
+  ret(r)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k42=lit[42]
+  v=lit[123456789012345]
+  v32=lit[305419896]
+  r1=call(0,v) ok1=eq(r1,v)
+  r2=call(1,v32) ok2=eq(r2,v32)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

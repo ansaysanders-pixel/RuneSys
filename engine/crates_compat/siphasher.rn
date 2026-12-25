@@ -1,0 +1,60 @@
+r4 named cap[ffi]
+uu:u
+  k63=lit[63] k64=lit[64]
+  s=and(1,k63) inv=sub(k64,s) invm=and(inv,k63)
+  lo=shl(0,s) hi=shr(0,invm)
+  or(lo,hi)
+m:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3]
+  k13=lit[13] k16=lit[16] k17=lit[17] k21=lit[21] k32=lit[32]
+  v0=mgetq(0,l0) v1=mgetq(0,l1) v2=mgetq(0,l2) v3=mgetq(0,l3)
+  a0=add(v0,v1) a1=call(0,v1,k13) a1x=xor(a1,a0) a0r=call(0,a0,k32)
+  a2=add(v2,v3) a3=call(0,v3,k16) a3x=xor(a3,a2)
+  b0=add(a0r,a3x) b3=call(0,a3x,k21) b3x=xor(b3,b0)
+  b2=add(a2,a1x) b1=call(0,a1x,k17) b1x=xor(b1,b2) b2r=call(0,b2,k32)
+  msetq(0,l0,b0) msetq(0,l1,b1x) msetq(0,l2,b2r) msetq(0,l3,b3x)
+  ret(l0)
+  lit[0]
+uuuu:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l8=lit[8] l32=lit[32] l56=lit[56] k255=lit[255]
+  c0=lit[8317987319222330741] c1=lit[7237128888997146477]
+  c2=lit[7816392313619706465] c3=lit[8387220255154660723]
+  st=mnew(l32) msetlen(st,l32)
+  iv0=xor(0,c0) iv1=xor(1,c1) iv2=xor(0,c2) iv3=xor(1,c3)
+  msetq(st,l0,iv0) msetq(st,l1,iv1) msetq(st,l2,iv2) msetq(st,l3,iv3)
+
+  rem8=rem(3,l8) full=sub(3,rem8)
+  ic=cell(l0)
+  loop
+    ii=load(ic) go=lt(ii,full) brf(go)
+    mp=add(2,ii)
+    m=prq(mp)
+    tv3=mgetq(st,l3) nv3=xor(tv3,m) msetq(st,l3,nv3)
+    _r1=call(1,st) _r2=call(1,st)
+    tv0=mgetq(st,l0) nv0=xor(tv0,m) msetq(st,l0,nv0)
+    ni=add(ii,l8) store(ic,ni)
+  end
+
+  lb=and(3,k255) b0=shl(lb,l56)
+  bc=cell(b0) tc=cell(l0)
+  loop
+    ti=load(tc) tgo=lt(ti,rem8) brf(tgo)
+    tp=add(2,full) tp2=add(tp,ti)
+    tb=prb(tp2) sh=mul(ti,l8) tsv=shl(tb,sh)
+    bv=load(bc) nbv=or(bv,tsv) store(bc,nbv)
+    nti=add(ti,l1) store(tc,nti)
+  end
+  fb=load(bc)
+  fv3=mgetq(st,l3) nfv3=xor(fv3,fb) msetq(st,l3,nfv3)
+  _r3=call(1,st) _r4=call(1,st)
+  fv0=mgetq(st,l0) nfv0=xor(fv0,fb) msetq(st,l0,nfv0)
+
+  fv2=mgetq(st,l2) nfv2=xor(fv2,k255) msetq(st,l2,nfv2)
+  _r5=call(1,st) _r6=call(1,st) _r7=call(1,st) _r8=call(1,st)
+
+  o0=mgetq(st,l0) o1=mgetq(st,l1) o2=mgetq(st,l2) o3=mgetq(st,l3)
+  x01=xor(o0,o1) x23=xor(o2,o3) res=xor(x01,x23)
+  mfree(st)
+  ret(res)
+  lit[0]
+:u lit[0]

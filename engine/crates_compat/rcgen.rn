@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k256=lit[256]
+  lt256=lt(0,k256) ge=not(lt256)
+  r=sel(ge,one,z)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1]
+  ok=eq(0,one)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]

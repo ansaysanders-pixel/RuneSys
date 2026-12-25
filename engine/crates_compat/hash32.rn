@@ -1,0 +1,81 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] km32=lit[4294967295]
+  h0=lit[2166136261] prime=lit[16777619]
+  ch=cell(h0) ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    p=add(0,iv) b=prb(p)
+    hv=load(ch) hx=xor(hv,b) hm=mul(hx,prime) hn=and(hm,km32)
+    store(ch,hn)
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(ch)
+  ret(res)
+  lit[0]
+uu:u
+  k32=lit[32] km32=lit[4294967295]
+  l=shl(0,1) sh=sub(k32,1) r=shr(0,sh)
+  o=or(l,r) res=and(o,km32)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k13=lit[13] k15=lit[15] k16=lit[16] k24=lit[24]
+  km32=lit[4294967295]
+  c1=lit[3432918353] c2=lit[461845907] cadd=lit[3864292196]
+  f1=lit[2246822507] f2=lit[3266489909]
+  ch=cell(2) ci=cell(z)
+  loop
+    iv=load(ci) i4=add(iv,k4)
+    gt=lt(1,i4) ok=not(gt) brf(ok)
+    p0=add(0,iv) b0=prb(p0)
+    i1=add(iv,k1) p1=add(0,i1) b1=prb(p1)
+    i2=add(iv,k2) p2=add(0,i2) b2=prb(p2)
+    i3=add(iv,k3) p3=add(0,i3) b3=prb(p3)
+    s1=shl(b1,k8) s2=shl(b2,k16) s3=shl(b3,k24)
+    oa=or(b0,s1) ob=or(s2,s3) k=or(oa,ob)
+    m1=mul(k,c1) km1=and(m1,km32)
+    kr=call(1,km1,k15)
+    m2=mul(kr,c2) km2=and(m2,km32)
+    hv=load(ch) hx=xor(hv,km2)
+    hr=call(1,hx,k13)
+    m3=mul(hr,k5) a3=add(m3,cadd) hn=and(a3,km32)
+    store(ch,hn)
+    store(ci,i4)
+  end
+  base=load(ci)
+  ct=cell(z) cj=cell(z)
+  loop
+    jv=load(cj) idx=add(base,jv) inb=lt(idx,1) brf(inb)
+    tp=add(0,idx) tb=prb(tp)
+    sh=mul(jv,k8) ts=shl(tb,sh)
+    tv=load(ct) ntv=or(tv,ts) store(ct,ntv)
+    nj=add(jv,k1) store(cj,nj)
+  end
+  rem=sub(1,base) has_rem=lt(z,rem)
+  if(has_rem)
+    tv2=load(ct)
+    tm1=mul(tv2,c1) tkm1=and(tm1,km32)
+    tkr=call(1,tkm1,k15)
+    tm2=mul(tkr,c2) tkm2=and(tm2,km32)
+    hv2=load(ch) hx2=xor(hv2,tkm2) store(ch,hx2)
+  end
+  hv3=load(ch) hxn=xor(hv3,1)
+  h16=shr(hxn,k16) hx1=xor(hxn,h16)
+  fm1=mul(hx1,f1) fa1=and(fm1,km32)
+  h13=shr(fa1,k13) hx2b=xor(fa1,h13)
+  fm2=mul(hx2b,f2) fa2=and(fm2,km32)
+  h16b=shr(fa2,k16) hfin=xor(fa2,h16b)
+  ret(hfin)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k5=lit[5] k42=lit[42]
+  s=bytes[68656c6c6f] sp=sptr(s)
+  e_fnv=lit[1335831723]
+  e_mm3=lit[613153351]
+  hf=call(0,sp,k5) ok1=eq(hf,e_fnv)
+  hm=call(2,sp,k5,z) ok2=eq(hm,e_mm3)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

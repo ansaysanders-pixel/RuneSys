@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:blake2] use[crate:ahash] use[crate:ryu] use[crate:glob] use[crate:unicode-width] use[crate:base62]
+:u
+  l0=lit[0] l1=lit[1] l4=lit[4] l5=lit[5] l8=lit[8] l32=lit[32] l42=lit[42]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106]
+
+  abc=bytes[616263] abcp=sptr(abc) abcl=len(abc)
+  b2out=mnew(l32) b2p=mptr(b2out)
+  b2h=crate_call(blake2::blake2s_256,abcp,abcl,b2p)
+  exp_b2=lit[1351376524]
+  ok1=eq(b2h,exp_b2)
+
+  k1=lit[12345] k2=lit[67890]
+  ah1=crate_call(ahash::hash64,k1,k2,abcp,abcl)
+  ah2=crate_call(ahash::hash64,k1,k2,abcp,abcl)
+  ok2=eq(ah1,ah2)
+
+  rout=mnew(l32) rp=mptr(rout)
+  b_pi=lit[4614253070214989087]
+  rn=crate_call(ryu::format_f64_bits,b_pi,rp)
+  rc0=prb(rp) k51=lit[51]
+  ok3a=eq(rn,l4) ok3b=eq(rc0,k51)
+
+  gp=bytes[66696c655b302d395d2e747874] gt=bytes[66696c65372e747874]
+  gpp=sptr(gp) gpl=len(gp) gtp=sptr(gt) gtl=len(gt)
+  gm=crate_call(glob::matches,gpp,gpl,gtp,gtl)
+  ok4=eq(gm,l1)
+
+  uw=bytes[52757374e4b8ade69687] uwp=sptr(uw) uwl=len(uw)
+  uwr=crate_call(unicode-width::str_width,uwp,uwl)
+  ok5=eq(uwr,l8)
+
+  b62out=mnew(l32) b62p=mptr(b62out)
+  v62=lit[123456789]
+  n62=crate_call(base62::encode_u64,v62,b62p)
+  d62=crate_call(base62::decode_u64,b62p,n62)
+  ok6a=eq(n62,l5) ok6b=eq(d62,v62)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3a,r1,s3) r3=sel(ok3b,r2,s3)
+  r4=sel(ok4,r3,s4)
+  r5=sel(ok5,r4,s5)
+  r6=sel(ok6a,r5,s6) rf=sel(ok6b,r6,s6)
+
+  mfree(b2out) mfree(rout) mfree(b62out)
+  ret(rf) lit[0]

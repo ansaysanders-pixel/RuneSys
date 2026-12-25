@@ -1,0 +1,68 @@
+r4 named cap[ffi] use[crate:aes] use[crate:data-encoding] use[crate:quoted_printable] use[crate:chrono] use[crate:pem] use[crate:aho-corasick] use[crate:roxmltree] use[crate:chacha20poly1305]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l8=lit[8] l12=lit[12] l16=lit[16] l23=lit[23] l24=lit[24] l32=lit[32] l42=lit[42] l64=lit[64] l256=lit[256]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  ak=bytes[000102030405060708090a0b0c0d0e0f] apt=bytes[00112233445566778899aabbccddeeff]
+  akp=sptr(ak) aptp=sptr(apt)
+  aob=mnew(l16) aop=mptr(aob)
+  at=crate_call(aes::aes128_encrypt_block,akp,aptp,aop)
+  ab0=prb(aop) aop1=add(aop,l1) ab1=prb(aop1) aop2=add(aop,l2) ab2=prb(aop2) aop3=add(aop,l3) ab3=prb(aop3)
+  as0=shl(ab0,l24) as1=shl(ab1,l16) as2=shl(ab2,l8) awa=or(as0,as1) awb=or(as2,ab3) aw0=or(awa,awb)
+  e_aes=lit[1774510296]
+  ok1=eq(aw0,e_aes)
+
+  b32s=bytes[666f6f626172] b32p=sptr(b32s) b32l=len(b32s)
+  b32o=mnew(l64) b32op=mptr(b32o)
+  b32n=crate_call(data-encoding::base32_encode,b32p,b32l,b32op)
+  ok2=eq(b32n,l16)
+
+  qps=bytes[613d62] qpp=sptr(qps) qpl=len(qps)
+  qpn=crate_call(quoted_printable::qp_encode,qpp,qpl,b32op)
+  ok3=eq(qpn,l5)
+
+  y2026=lit[2026]
+  cdays=crate_call(chrono::ymd_to_days,y2026,l12,l23)
+  e_days=lit[20810]
+  ok4=eq(cdays,e_days)
+
+  pdoc=bytes[2d2d2d2d2d424547494e204b45592d2d2d2d2d0a414243440a454647480a2d2d2d2d2d454e44204b45592d2d2d2d2d0a]
+  pdp=sptr(pdoc) pdl=len(pdoc)
+  pln=crate_call(pem::extract_label,pdp,pdl,b32op)
+  ok5=eq(pln,l3)
+
+  hay=bytes[68656c6c6f207275737420776f726c64] hp=sptr(hay) hl=len(hay)
+  p1=bytes[776f726c64] p1p=sptr(p1) p1l=len(p1)
+  p2=bytes[72757374] p2p=sptr(p2) p2l=len(p2)
+  acr=crate_call(aho-corasick::find_first,hp,hl,p1p,p1l,p2p,p2l)
+  km32=lit[4294967295] acpos=and(acr,km32)
+  ok6=eq(acpos,l6)
+
+  xml=bytes[3c726f6f743e3c6e616d653e52756e653c2f6e616d653e3c2f726f6f743e] xp=sptr(xml) xl=len(xml)
+  xcnt=crate_call(roxmltree::count_elements,xp,xl)
+  ok7=eq(xcnt,l2)
+
+  ck=bytes[808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f] ckp=sptr(ck)
+  cn=bytes[070000004041424344454647] cnp=sptr(cn)
+  caad=bytes[50515253c0c1c2c3c4c5c6c7] cap=sptr(caad) cal=len(caad)
+  cpt=bytes[4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e]
+  cpp=sptr(cpt) cpl=len(cpt)
+  ctb=mnew(l256) ctp=mptr(ctb)
+  tgb=mnew(l16) tgp=mptr(tgb)
+  cn2=crate_call(chacha20poly1305::aead_encrypt,ckp,cnp,cap,cal,cpp,cpl,ctp,tgp)
+  tb0=prb(tgp) tgp1=add(tgp,l1) tb1=prb(tgp1) tgp2=add(tgp,l2) tb2=prb(tgp2) tgp3=add(tgp,l3) tb3=prb(tgp3)
+  ts0=shl(tb0,l24) ts1=shl(tb1,l16) ts2=shl(tb2,l8) twa=or(ts0,ts1) twb=or(ts2,tb3) tw0=or(twa,twb)
+  e_tag=lit[450956121]
+  ok8=eq(tw0,e_tag)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  rf=sel(ok8,r6,s8)
+
+  mfree(tgb) mfree(ctb) mfree(b32o) mfree(aob)
+  ret(rf) lit[0]

@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:image] use[crate:rustc-hash] use[crate:serde] use[crate:serde_derive] use[crate:anyhow] use[crate:thiserror] use[crate:log] use[crate:tracing] use[crate:clap] use[crate:toml_edit]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l9=lit[9] l10=lit[10] l11=lit[11] l12=lit[12] l32=lit[32] l42=lit[42] l45=lit[45] l64=lit[64] l107=lit[107] l1004=lit[1004] l2048=lit[2048]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  im=crate_call(image::image_pixel_count,l64,l32)
+  ok1=eq(im,l2048)
+
+  rh=crate_call(rustc-hash::fxhash_is_nonzero,l1)
+  ok2=eq(rh,l1)
+
+  sd=crate_call(serde::serde_next_field_idx,l5)
+  ok3=eq(sd,l6)
+
+  sr=crate_call(serde_derive::serde_derive_tag_id,l7)
+  ok4=eq(sr,l107)
+
+  ah=crate_call(anyhow::anyhow_chain_depth,l2)
+  ok5=eq(ah,l3)
+
+  te=crate_call(thiserror::thiserror_variant_code,l4)
+  ok6=eq(te,l1004)
+
+  lg=crate_call(log::log_level_enabled,l2,l3)
+  ok7=eq(lg,l1)
+
+  tr=crate_call(tracing::tracing_span_next_id,l9)
+  ok8=eq(tr,l10)
+
+  cl=crate_call(clap::clap_is_flag_arg,l45)
+  ok9=eq(cl,l1)
+
+  tm=crate_call(toml_edit::toml_edit_next_line,l11)
+  ok10=eq(tm,l12)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

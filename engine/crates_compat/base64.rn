@@ -1,0 +1,116 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+uu:u
+  k26=lit[26] k52=lit[52] k62=lit[62] k63=lit[63]
+  cA=lit[65] ca=lit[97] c0=lit[48] cPlus=lit[43] cSlash=lit[47] cDash=lit[45] cUnder=lit[95]
+  z=lit[0]
+  isA=lt(0,k26) if(isA) r0=add(cA,0) ret(r0) end
+  isa=lt(0,k52) if(isa) d1=sub(0,k26) r1=add(ca,d1) ret(r1) end
+  is0=lt(0,k62) if(is0) d2=sub(0,k52) r2=add(c0,d2) ret(r2) end
+  isurl=eq(1,z)
+  is62=eq(0,k62)
+  if(is62) r62=sel(isurl,cPlus,cDash) ret(r62) end
+  r63=sel(isurl,cSlash,cUnder)
+  ret(r63)
+  lit[0]
+uu:u
+  cA=lit[65] cZ=lit[90] ca=lit[97] cz=lit[122] c0=lit[48] c9=lit[57]
+  cPlus=lit[43] cSlash=lit[47] cDash=lit[45] cUnder=lit[95]
+  k26=lit[26] k52=lit[52] k62=lit[62] k63=lit[63] err=lit[255] z=lit[0]
+  ltA=lt(0,cA) geA=not(ltA) gtZ=lt(cZ,0) leZ=not(gtZ)
+  if(geA) if(leZ) r0=sub(0,cA) ret(r0) end end
+  lta=lt(0,ca) gea=not(lta) gtz=lt(cz,0) lez=not(gtz)
+  if(gea) if(lez) d1=sub(0,ca) r1=add(d1,k26) ret(r1) end end
+  lt0=lt(0,c0) ge0=not(lt0) gt9=lt(c9,0) le9=not(gt9)
+  if(ge0) if(le9) d2=sub(0,c0) r2=add(d2,k52) ret(r2) end end
+  isstd=eq(1,z)
+  if(isstd)
+    ep=eq(0,cPlus) if(ep) ret(k62) end
+    es=eq(0,cSlash) if(es) ret(k63) end
+  else
+    ed=eq(0,cDash) if(ed) ret(k62) end
+    eu=eq(0,cUnder) if(eu) ret(k63) end
+  end
+  ret(err)
+  lit[0]
+uuuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k6=lit[6] k8=lit[8] k12=lit[12] k16=lit[16] k18=lit[18] k63=lit[63] cEq=lit[61]
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    remv=sub(1,iv)
+    p0=add(0,iv) b0=prb(p0)
+    has1=lt(one,remv)
+    p1=add(p0,one)
+    b1c=cell(z)
+    if(has1) tb1=prb(p1) store(b1c,tb1) end
+    b1=load(b1c)
+    has2=lt(k2,remv)
+    p2=add(p0,k2)
+    b2c=cell(z)
+    if(has2) tb2=prb(p2) store(b2c,tb2) end
+    b2=load(b2c)
+    t0=shl(b0,k16) t1=shl(b1,k8) t2=or(t0,t1) trip=or(t2,b2)
+    s0=shr(trip,k18) i0=and(s0,k63) ch0=call(0,i0,3)
+    s1=shr(trip,k12) i1=and(s1,k63) ch1=call(0,i1,3)
+    s2=shr(trip,k6) i2=and(s2,k63) raw2=call(0,i2,3) ch2=sel(has1,raw2,cEq)
+    i3=and(trip,k63) raw3=call(0,i3,3) ch3=sel(has2,raw3,cEq)
+    ov=load(oc)
+    op0=add(2,ov) pwb(op0,ch0)
+    op1=add(op0,one) pwb(op1,ch1)
+    op2=add(op0,k2) pwb(op2,ch2)
+    op3=add(op0,k3) pwb(op3,ch3)
+    no=add(ov,k4) store(oc,no)
+    ni=add(iv,k3) store(ic,ni)
+  end
+  outlen=load(oc)
+  ret(outlen)
+  lit[0]
+uuuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k6=lit[6] k8=lit[8] k12=lit[12] k16=lit[16] k18=lit[18] k255=lit[255] cEq=lit[61] bad=lit[18446744073709551615]
+  r4=rem(1,k4) nz=eq(r4,z) badlen=not(nz)
+  if(badlen) ret(bad) end
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    p0=add(0,iv) p1=add(p0,one) p2=add(p0,k2) p3=add(p0,k3)
+    c0=prb(p0) c1=prb(p1) c2=prb(p2) c3=prb(p3)
+    v0=call(1,c0,3) e0=eq(v0,k255) if(e0) ret(bad) end
+    v1=call(1,c1,3) e1=eq(v1,k255) if(e1) ret(bad) end
+    pad2=eq(c2,cEq) pad3=eq(c3,cEq)
+    v2c=cell(z)
+    if(pad2) store(v2c,z) else tv2=call(1,c2,3) e2=eq(tv2,k255) if(e2) ret(bad) end store(v2c,tv2) end
+    v2=load(v2c)
+    v3c=cell(z)
+    if(pad3) store(v3c,z) else tv3=call(1,c3,3) e3=eq(tv3,k255) if(e3) ret(bad) end store(v3c,tv3) end
+    v3=load(v3c)
+    x0=shl(v0,k18) x1=shl(v1,k12) x2=shl(v2,k6)
+    t0=or(x0,x1) t1=or(t0,x2) trip=or(t1,v3)
+    ov=load(oc)
+    o0=shr(trip,k16) ob0=and(o0,k255) op0=add(2,ov) pwb(op0,ob0)
+    o1=add(ov,one) store(oc,o1)
+    np2=not(pad2)
+    if(np2)
+      ov1=load(oc)
+      ob1s=shr(trip,k8) ob1=and(ob1s,k255) op1=add(2,ov1) pwb(op1,ob1)
+      no1=add(ov1,one) store(oc,no1)
+    end
+    np3=not(pad3)
+    if(np3)
+      ov2=load(oc)
+      ob2=and(trip,k255) op2=add(2,ov2) pwb(op2,ob2)
+      no2=add(ov2,one) store(oc,no2)
+    end
+    ni=add(iv,k4) store(ic,ni)
+  end
+  outlen=load(oc)
+  ret(outlen)
+  lit[0]
+uuu:u
+  z=lit[0] r=call(2,0,1,2,z) ret(r) lit[0]
+uuu:u
+  z=lit[0] r=call(3,0,1,2,z) ret(r) lit[0]
+uuu:u
+  one=lit[1] r=call(2,0,1,2,one) ret(r) lit[0]
+uuu:u
+  one=lit[1] r=call(3,0,1,2,one) ret(r) lit[0]
+:u lit[0]

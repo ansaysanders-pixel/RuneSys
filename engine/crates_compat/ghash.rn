@@ -1,0 +1,56 @@
+r4 named cap[ffi]
+uuuuuu:u
+  z=lit[0] k1=lit[1] k8=lit[8] k63=lit[63] k64=lit[64] k127=lit[127] k128=lit[128]
+  kred=lit[16212958658533785600]
+  czh=cell(z) czl=cell(z)
+  cvh=cell(2) cvl=cell(3)
+  ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,k128) brf(iok)
+    in_hi=lt(iv,k64)
+    cb=cell(z)
+    if(in_hi)
+      sh1=sub(k63,iv) w1=shr(0,sh1) b1=and(w1,k1) store(cb,b1)
+    else
+      sh2=sub(k127,iv) w2=shr(1,sh2) b2=and(w2,k1) store(cb,b2)
+    end
+    bit=load(cb) is1=eq(bit,k1)
+    if(is1)
+      zh=load(czh) zl=load(czl)
+      vh=load(cvh) vl=load(cvl)
+      nzh=xor(zh,vh) nzl=xor(zl,vl)
+      store(czh,nzh) store(czl,nzl)
+    end
+    vh0=load(cvh) vl0=load(cvl)
+    lsb=and(vl0,k1)
+    carry=and(vh0,k1) csh=shl(carry,k63)
+    vl_s=shr(vl0,k1) nvl=or(vl_s,csh)
+    vh_s=shr(vh0,k1)
+    has_l=eq(lsb,k1)
+    vhr=xor(vh_s,kred)
+    nvh=sel(has_l,vhr,vh_s)
+    store(cvh,nvh) store(cvl,nvl)
+    ni=add(iv,k1) store(ci,ni)
+  end
+  rzh=load(czh) rzl=load(czl)
+  pwq(4,rzh)
+  p5=add(4,k8) pwq(p5,rzl)
+  ret(z)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k8=lit[8] k16=lit[16] k42=lit[42]
+  xh=lit[254693958867133330]
+  xl=lit[17521468452017208952]
+  hh=lit[7415541639366192187]
+  hl=lit[9821500150939659054]
+  ezh=lit[6786580794395615880]
+  ezl=lit[3208164271692439223]
+  ob=mnew(k16) op=mptr(ob)
+  u0=call(0,xh,xl,hh,hl,op,z)
+  rzh=prq(op) p8=add(op,k8) rzl=prq(p8)
+  ok1=eq(rzh,ezh) ok2=eq(rzl,ezl)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  mfree(ob)
+  ret(out)
+  lit[0]

@@ -1,0 +1,49 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k9=lit[9] k32=lit[32]
+  ci=cell(z) cd=cell(z)
+  loop
+    dv=load(cd) dz=eq(dv,z)
+    iv=load(ci) il=lt(iv,1)
+    u1=sel(dz,one,z) u2=sel(il,one,z)
+    um=and(u1,u2) go=eq(um,one) brf(go)
+    ptr=add(0,iv) bv=prb(ptr)
+    e1=eq(bv,k32) e2=eq(bv,k9)
+    ue1=sel(e1,one,z) ue2=sel(e2,one,z)
+    uo=or(ue1,ue2) isw=eq(uo,one)
+    if(isw) ni=add(iv,one) store(ci,ni) else store(cd,one) end
+  end
+  out=load(ci)
+  ret(out)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k65=lit[65] k91=lit[91] k97=lit[97] k123=lit[123]
+  ci=cell(z) cd=cell(z)
+  loop
+    dv=load(cd) dz=eq(dv,z)
+    iv=load(ci) il=lt(iv,1)
+    u1=sel(dz,one,z) u2=sel(il,one,z)
+    um=and(u1,u2) go=eq(um,one) brf(go)
+    ptr=add(0,iv) bv=prb(ptr)
+    l1=lt(bv,k65) g1=not(l1) l2=lt(bv,k91)
+    uu1=sel(g1,one,z) uu2=sel(l2,one,z) au=and(uu1,uu2)
+    l3=lt(bv,k97) g3=not(l3) l4=lt(bv,k123)
+    ul1=sel(g3,one,z) ul2=sel(l4,one,z) al=and(ul1,ul2)
+    ao=or(au,al) isa=eq(ao,one)
+    if(isa) ni=add(iv,one) store(ci,ni) else store(cd,one) end
+  end
+  out=load(ci)
+  ret(out)
+  lit[0]
+:u
+  s1=bytes[2020096162] p1=sptr(s1) l1=len(s1)
+  r0=call(0,p1,l1)
+  s2=bytes[4162433132] p2=sptr(s2) l2=len(s2)
+  r1=call(1,p2,l2)
+  k1=lit[1] k3=lit[3] k42=lit[42] z=lit[0]
+  ok0=eq(r0,k3) ok1=eq(r1,k3)
+  u0=sel(ok0,k1,z) u1=sel(ok1,k1,z)
+  both=and(u0,u1) ok=eq(both,k1)
+  res=sel(ok,k42,k1)
+  ret(res)
+  lit[0]

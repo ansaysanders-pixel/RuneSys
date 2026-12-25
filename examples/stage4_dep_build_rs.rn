@@ -1,0 +1,43 @@
+r4 named cap[ffi,io] ext[kernel32.dll:GetEnvironmentVariableA,CreateFileA,WriteFile,CloseHandle]
+:u
+z=lit[0] one=lit[1] k92=lit[92] k256=lit[256] k512=lit[512]
+ca=lit[1073741824] c_always=lit[2] attr=lit[128] inv=lit[18446744073709551615]
+k_od=bytes[4f55545f44495200] k_odp=sptr(k_od)
+od_b=mnew(k256) od_p=mptr(od_b)
+od_l=xcall(0,k_odp,od_p,k256)
+no_od=eq(od_l,z) if(no_od) mfree(od_b) ret(one) end
+k_ff=bytes[434152474f5f464541545552455f4641535400] k_ffp=sptr(k_ff)
+ff_b=mnew(k256) ff_p=mptr(ff_b)
+ff_l=xcall(0,k_ffp,ff_p,k256)
+is_fast=lt(z,ff_l)
+pb=mnew(k512) pp=mptr(pb)
+i=cell(z)
+loop
+  ix=load(i) mi=lt(ix,od_l) brf(mi)
+  sp=add(od_p,ix) b=prb(sp) dp=add(pp,ix) pwb(dp,b)
+  ni=add(ix,one) store(i,ni)
+end
+s_gc=bytes[5c67656e5f636f6e73742e727300] sgcp=sptr(s_gc) sgcl=len(s_gc)
+j=cell(z)
+loop
+  jx=load(j) mj=lt(jx,sgcl) brf(mj)
+  sp2=add(sgcp,jx) b2=prb(sp2) o2=add(od_l,jx) dp2=add(pp,o2) pwb(dp2,b2)
+  nj=add(jx,one) store(j,nj)
+end
+hf=xcall(1,pp,ca,z,z,c_always,attr,z)
+bad_f=eq(hf,inv) if(bad_f) mfree(od_b) mfree(ff_b) mfree(pb) ret(one) end
+c_fast=bytes[70756220636f6e73742047454e5f534545443a20753634203d2031373b0a] cfp=sptr(c_fast) cfl=len(c_fast)
+c_slow=bytes[70756220636f6e73742047454e5f534545443a20753634203d20333b0a] csp=sptr(c_slow) csl=len(c_slow)
+wp=sel(is_fast,cfp,csp) wl=sel(is_fast,cfl,csl)
+wn_c=cell(z) wn_p=cptr(wn_c)
+xcall(2,hf,wp,wl,wn_p,z)
+xcall(3,hf)
+if(is_fast)
+  d_cfg=bytes[636172676f3a3a72757374632d6366673d6861735f666173745f686173680a] out(d_cfg)
+end
+d_env=bytes[636172676f3a3a72757374632d656e763d4255494c445f424f4e55533d350a] out(d_env)
+d_lib=bytes[636172676f3a3a72757374632d6c696e6b2d6c69623d6b65726e656c33320a] out(d_lib)
+d_rrn=bytes[636172676f3a3a726572756e2d69662d6368616e6765643d6275696c642e72730a] out(d_rrn)
+mfree(od_b) mfree(ff_b) mfree(pb)
+ret(z)
+lit[0]

@@ -1,0 +1,6 @@
+[package]
+name = "app_crate"
+edition = "2021"
+
+[dependencies]
+dep_core_crate = { path = "../dep_core_crate" }

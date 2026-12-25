@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7]
+  k8=lit[8] k10=lit[10] k12=lit[12] k15=lit[15] k64=lit[64] k100=lit[100] k128=lit[128]
+  a0=call(@combine::comb_stream_ok,k3,k10)
+  a1=call(@combine::comb_is_eof,k10,k10)
+  b0=call(@compression_codecs::ccodec_level_ok,k6)
+  b1=call(@compression_codecs::ccodec_buf_ok,k128)
+  c0=call(@compression_core::ccore_window_ok,k15)
+  c1=call(@compression_core::ccore_avail_ok,k4,k10)
+  d0=call(@console_error_panic_hook::ceph_hook_installed,one)
+  d1=call(@console_error_panic_hook::ceph_msg_len_ok,k100)
+  e0=call(@const_random_macro::crm_seed_mix,k5,k3)
+  e1=call(@const_random_macro::crm_width_ok,k64)
+  f0=call(@cordyceps::cord_node_linked,one)
+  f1=call(@cordyceps::cord_list_empty,z)
+  g0=call(@core_detect::cdet_has_feat,k7,k2)
+  g1=call(@core_detect::cdet_leaf_ok,k8)
+  h0=call(@core_foundation::cf_ref_valid,one)
+  h1=call(@core_foundation::cf_retain_inc,k2)
+  i0=call(@core_foundation_sys::cfs_typeid_ok,k4)
+  i1=call(@core_foundation_sys::cfs_range_end,k3,k5)
+  j0=call(@core_graphics::cg_ctx_valid,one)
+  j1=call(@core_graphics::cg_rect_area,k3,k4)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

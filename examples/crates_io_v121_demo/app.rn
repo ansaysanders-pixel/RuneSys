@@ -1,0 +1,7 @@
+mod app
+use multi_crate_app_crate
+
+fn 0(){
+  u0=call(multi_crate_app_crate.multi_crate_generic_demo)
+  ret(u0)
+}

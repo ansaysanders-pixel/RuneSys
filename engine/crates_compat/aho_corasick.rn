@@ -1,0 +1,60 @@
+r4 named cap[ffi]
+uuuuuu:u
+  z=lit[0] k1=lit[1] k32=lit[32] kerr=lit[18446744073709551615]
+  ci=cell(z) cres=cell(kerr)
+  loop
+    iv=load(ci) rv=load(cres)
+    i_ok=lt(iv,1) r_un=eq(rv,kerr)
+    ui=sel(i_ok,k1,z) ur=sel(r_un,k1,z) ugo=and(ui,ur) go=eq(ugo,k1)
+    brf(go)
+    e1=add(iv,3) lt1=lt(1,e1) fit1=not(lt1)
+    if(fit1)
+      cm1=cell(k1) cj1=cell(z)
+      loop
+        jv1=load(cj1) jok1=lt(jv1,3) brf(jok1)
+        ho1=add(iv,jv1) hp1=add(0,ho1) hb1=prb(hp1)
+        pp1=add(2,jv1) pb1=prb(pp1)
+        eq1=eq(hb1,pb1) neq1=not(eq1)
+        if(neq1) store(cm1,z) end
+        nj1=add(jv1,k1) store(cj1,nj1)
+      end
+      m1=load(cm1) is_m1=eq(m1,k1)
+      if(is_m1) store(cres,iv) end
+    end
+    rv2=load(cres) r_un2=eq(rv2,kerr)
+    if(r_un2)
+      e2=add(iv,5) lt2=lt(1,e2) fit2=not(lt2)
+      if(fit2)
+        cm2=cell(k1) cj2=cell(z)
+        loop
+          jv2=load(cj2) jok2=lt(jv2,5) brf(jok2)
+          ho2=add(iv,jv2) hp2=add(0,ho2) hb2=prb(hp2)
+          pp2=add(4,jv2) pb2=prb(pp2)
+          eq2=eq(hb2,pb2) neq2=not(eq2)
+          if(neq2) store(cm2,z) end
+          nj2=add(jv2,k1) store(cj2,nj2)
+        end
+        m2=load(cm2) is_m2=eq(m2,k1)
+        if(is_m2)
+          hi2=shl(k1,k32) pk2=or(hi2,iv)
+          store(cres,pk2)
+        end
+      end
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cres)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k6=lit[6] k32=lit[32] k42=lit[42] km32=lit[4294967295]
+  hay=bytes[68656c6c6f207275737420776f726c64] hp=sptr(hay) hl=len(hay)
+  p1=bytes[776f726c64] p1p=sptr(p1) p1l=len(p1)
+  p2=bytes[72757374] p2p=sptr(p2) p2l=len(p2)
+  r=call(0,hp,hl,p1p,p1l,p2p,p2l)
+  pid=shr(r,k32) pos=and(r,km32)
+  ok1=eq(pid,k1) ok2=eq(pos,k6)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all_ok=eq(both,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,402 @@
+r4 named cap[cli,fs.r,fs.w,ffi]
+mx:u
+z=lit[0]
+o=lit[1]
+ln=len(1)
+i=cell(z)
+loop
+  iv=load(i)
+  ok=lt(iv,ln)
+  brf(ok)
+  b=get(1,iv)
+  mpush(0,b)
+  inext=add(iv,o)
+  store(i,inext)
+end
+ret(z)
+lit[0]
+
+:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+nine=lit[9]
+ten=lit[10]
+nl=lit[10]
+c_cl=lit[58]
+c_u=lit[117]
+c_b=lit[98]
+c_m=lit[109]
+c_c=lit[99]
+c_a=lit[97]
+c_l=lit[108]
+c_lp=lit[40]
+c_0=lit[48]
+c_cm=lit[44]
+cap16k=lit[16384]
+cap128=lit[128]
+cap16=lit[16]
+
+lib_p=argv(z)
+main_p=argv(o)
+out_p=argv(two)
+lib_s=fsr(lib_p)
+main_s=fsr(main_p)
+llen=len(lib_s)
+mlen_s=len(main_s)
+
+starts=mnew(cap128)
+msetlen(starts,cap128)
+ends=mnew(cap128)
+msetlen(ends,cap128)
+live=mnew(cap128)
+msetlen(live,cap128)
+remap=mnew(cap128)
+msetlen(remap,cap128)
+zi=cell(z)
+loop
+  ziv=load(zi)
+  zok=lt(ziv,cap16)
+  brf(zok)
+  zoff=mul(ziv,eight)
+  mwq(live,zoff,z)
+  mwq(remap,zoff,z)
+  zin=add(ziv,o)
+  store(zi,zin)
+end
+
+p=cell(z)
+hdr_done=cell(z)
+loop
+  pv=load(p)
+  hd=load(hdr_done)
+  hd0=eq(hd,z)
+  ltp=lt(pv,llen)
+  hdu=sel(hd0,o,z)
+  ltu=sel(ltp,o,z)
+  cu=and(hdu,ltu)
+  c=eq(cu,o)
+  brf(c)
+  ch=get(lib_s,pv)
+  isnl=eq(ch,nl)
+  if(isnl)
+    store(hdr_done,o)
+  end
+  pn=add(pv,o)
+  store(p,pn)
+end
+
+fn_cnt=cell(z)
+at_line=cell(o)
+loop
+  lpv=load(p)
+  okp=lt(lpv,llen)
+  brf(okp)
+  al=load(at_line)
+  al1=eq(al,o)
+  if(al1)
+    q=cell(lpv)
+    is_sig=cell(z)
+    ldone=cell(z)
+    loop
+      qv=load(q)
+      ld=load(ldone)
+      ld0=eq(ld,z)
+      ltq=lt(qv,llen)
+      ldu=sel(ld0,o,z)
+      lqu=sel(ltq,o,z)
+      qcu=and(ldu,lqu)
+      qc=eq(qcu,o)
+      brf(qc)
+      cq=get(lib_s,qv)
+      q1=add(qv,o)
+      isqnl=eq(cq,nl)
+      if(isqnl)
+        store(ldone,o)
+      else
+        iscl=eq(cq,c_cl)
+        if(iscl)
+          hasq1=lt(q1,llen)
+          if(hasq1)
+            nc=get(lib_s,q1)
+            n_u=eq(nc,c_u)
+            n_b=eq(nc,c_b)
+            nu=sel(n_u,o,z)
+            nb=sel(n_b,o,z)
+            oru=or(nu,nb)
+            isub=eq(oru,o)
+            if(isub)
+              store(is_sig,o)
+            end
+          end
+        end
+      end
+      store(q,q1)
+    end
+    sv=load(is_sig)
+    sv1=eq(sv,o)
+    if(sv1)
+      fc=load(fn_cnt)
+      has_prev=lt(z,fc)
+      if(has_prev)
+        pm1=sub(fc,o)
+        poff=mul(pm1,eight)
+        mwq(ends,poff,lpv)
+      end
+      foff=mul(fc,eight)
+      mwq(starts,foff,lpv)
+      fcn=add(fc,o)
+      store(fn_cnt,fcn)
+    end
+  end
+  lch=get(lib_s,lpv)
+  lisnl=eq(lch,nl)
+  if(lisnl)
+    store(at_line,o)
+  else
+    store(at_line,z)
+  end
+  lpn=add(lpv,o)
+  store(p,lpn)
+end
+fc_tot=load(fn_cnt)
+has_any=lt(z,fc_tot)
+if(has_any)
+  lm1=sub(fc_tot,o)
+  loff=mul(lm1,eight)
+  mwq(ends,loff,llen)
+end
+
+mp=cell(z)
+mhd=cell(z)
+loop
+  mpv=load(mp)
+  md=load(mhd)
+  md0=eq(md,z)
+  ltm=lt(mpv,mlen_s)
+  mdu=sel(md0,o,z)
+  lmu=sel(ltm,o,z)
+  mcu=and(mdu,lmu)
+  mc=eq(mcu,o)
+  brf(mc)
+  cm=get(main_s,mpv)
+  misnl=eq(cm,nl)
+  if(misnl)
+    store(mhd,o)
+  end
+  mpn=add(mpv,o)
+  store(mp,mpn)
+end
+main_body_start=load(mp)
+
+sc=cell(main_body_start)
+loop
+  scv=load(sc)
+  s10=add(scv,ten)
+  ok10=lt(s10,mlen_s)
+  brf(ok10)
+  s1=add(scv,o)
+  s2=add(scv,two)
+  s3=add(scv,three)
+  s4=add(scv,four)
+  s5=add(scv,five)
+  s6=add(scv,six)
+  s7=add(scv,seven)
+  s8=add(scv,eight)
+  s9=add(scv,nine)
+  b0=get(main_s,scv)
+  b1=get(main_s,s1)
+  b2=get(main_s,s2)
+  b3=get(main_s,s3)
+  b4=get(main_s,s4)
+  b5=get(main_s,s5)
+  b6=get(main_s,s6)
+  b7=get(main_s,s7)
+  b8=get(main_s,s8)
+  b9=get(main_s,s9)
+  eb0=eq(b0,c_m)
+  eb1=eq(b1,c_c)
+  eb2=eq(b2,c_a)
+  eb3=eq(b3,c_l)
+  eb4=eq(b4,c_l)
+  eb5=eq(b5,c_lp)
+  eb6=eq(b6,c_0)
+  eb7=eq(b7,c_cm)
+  eb9=eq(b9,c_cm)
+  t0=sel(eb0,o,z)
+  t1=sel(eb1,o,z)
+  t2=sel(eb2,o,z)
+  t3=sel(eb3,o,z)
+  t4=sel(eb4,o,z)
+  t5=sel(eb5,o,z)
+  t6=sel(eb6,o,z)
+  t7=sel(eb7,o,z)
+  t9=sel(eb9,o,z)
+  g0=and(t0,t1)
+  g1=and(t2,t3)
+  g2=and(t4,t5)
+  g3=and(t6,t7)
+  ua=and(g0,g1)
+  ub=and(g2,g3)
+  uab=and(ua,ub)
+  uall_u=and(uab,t9)
+  uall=eq(uall_u,o)
+  if(uall)
+    fid=sub(b8,c_0)
+    fok=lt(fid,fc_tot)
+    if(fok)
+      lfoff=mul(fid,eight)
+      mwq(live,lfoff,o)
+    end
+  end
+  scn=add(scv,o)
+  store(sc,scn)
+end
+
+new_id=cell(z)
+ri=cell(z)
+loop
+  riv=load(ri)
+  ok=lt(riv,fc_tot)
+  brf(ok)
+  roff=mul(riv,eight)
+  lv=mrq(live,roff)
+  isl=eq(lv,o)
+  if(isl)
+    ni=load(new_id)
+    mwq(remap,roff,ni)
+    nin=add(ni,o)
+    store(new_id,nin)
+  end
+  rin=add(riv,o)
+  store(ri,rin)
+end
+
+out=mnew(cap16k)
+msetlen(out,z)
+ohdr=bytes[7234206e616d6564206361705b6666695d0a]
+wh=call(0,out,ohdr)
+
+ei=cell(z)
+loop
+  eiv=load(ei)
+  eok=lt(eiv,fc_tot)
+  brf(eok)
+  eoff=mul(eiv,eight)
+  elv=mrq(live,eoff)
+  eisl=eq(elv,o)
+  if(eisl)
+    st=mrq(starts,eoff)
+    en=mrq(ends,eoff)
+    cp=cell(st)
+    loop
+      cpv=load(cp)
+      cok=lt(cpv,en)
+      brf(cok)
+      cb=get(lib_s,cpv)
+      mpush(out,cb)
+      cpn=add(cpv,o)
+      store(cp,cpn)
+    end
+    mpush(out,nl)
+  end
+  ein=add(eiv,o)
+  store(ei,ein)
+end
+
+ep=cell(main_body_start)
+loop
+  ev=load(ep)
+  epok=lt(ev,mlen_s)
+  brf(epok)
+  e10=add(ev,ten)
+  has10=lt(e10,mlen_s)
+  did_rw=cell(z)
+  if(has10)
+    e1=add(ev,o)
+    e2=add(ev,two)
+    e3=add(ev,three)
+    e4=add(ev,four)
+    e5=add(ev,five)
+    e6=add(ev,six)
+    e7=add(ev,seven)
+    e8=add(ev,eight)
+    e9=add(ev,nine)
+    rb0=get(main_s,ev)
+    rb1=get(main_s,e1)
+    rb2=get(main_s,e2)
+    rb3=get(main_s,e3)
+    rb4=get(main_s,e4)
+    rb5=get(main_s,e5)
+    rb6=get(main_s,e6)
+    rb7=get(main_s,e7)
+    rb8=get(main_s,e8)
+    rb9=get(main_s,e9)
+    reb0=eq(rb0,c_m)
+    reb1=eq(rb1,c_c)
+    reb2=eq(rb2,c_a)
+    reb3=eq(rb3,c_l)
+    reb4=eq(rb4,c_l)
+    reb5=eq(rb5,c_lp)
+    reb6=eq(rb6,c_0)
+    reb7=eq(rb7,c_cm)
+    reb9=eq(rb9,c_cm)
+    rt0=sel(reb0,o,z)
+    rt1=sel(reb1,o,z)
+    rt2=sel(reb2,o,z)
+    rt3=sel(reb3,o,z)
+    rt4=sel(reb4,o,z)
+    rt5=sel(reb5,o,z)
+    rt6=sel(reb6,o,z)
+    rt7=sel(reb7,o,z)
+    rt9=sel(reb9,o,z)
+    rg0=and(rt0,rt1)
+    rg1=and(rt2,rt3)
+    rg2=and(rt4,rt5)
+    rg3=and(rt6,rt7)
+    rua=and(rg0,rg1)
+    rub=and(rg2,rg3)
+    ruab=and(rua,rub)
+    ruall_u=and(ruab,rt9)
+    ruall=eq(ruall_u,o)
+    if(ruall)
+      rfid=sub(rb8,c_0)
+      rfoff=mul(rfid,eight)
+      rnid=mrq(remap,rfoff)
+      rnch=add(c_0,rnid)
+      mpush(out,c_c)
+      mpush(out,c_a)
+      mpush(out,c_l)
+      mpush(out,c_l)
+      mpush(out,c_lp)
+      mpush(out,rnch)
+      mpush(out,c_cm)
+      store(ep,e10)
+      store(did_rw,o)
+    end
+  end
+  dw=load(did_rw)
+  dw0=eq(dw,z)
+  if(dw0)
+    mb=get(main_s,ev)
+    mpush(out,mb)
+    evn=add(ev,o)
+    store(ep,evn)
+  end
+end
+
+mfree(starts)
+mfree(ends)
+mfree(live)
+mfree(remap)
+olen=mlen(out)
+osl=mslice(out,z,olen)
+okw=fsw(out_p,osl)
+mfree(out)
+sub(o,okw)

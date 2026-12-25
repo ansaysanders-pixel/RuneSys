@@ -1,0 +1,8 @@
+[package]
+name = "adler2_native_crate"
+version = "2.0.1"
+edition = "2021"
+
+[lib]
+name = "adler2_native_crate"
+path = "src/lib.rs"

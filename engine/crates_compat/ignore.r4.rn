@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[0] lit[1] lit[35] lt21 if5 prb0 eq64 sel732 ret8 end ret2 lit[0] uu:u lit[0] lit[1] lit[33] lt21 if5 prb0 eq64 sel732 ret8 end ret2 lit[0] :u bytes[2320636f6d6d656e74] sptr0 len0 bytes[216b6565702e747874] sptr3 len3 call012 call145 lit[0] lit[1] lit[42] eq69 eq79 sel(11)98 sel(12)98 and(13)(14) eq(15)9 sel(16)(10)9 ret(17) lit[0]

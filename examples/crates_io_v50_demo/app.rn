@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:bit_isolate_crate]
+:u
+  l42=lit[42] x44=lit[44] a3=lit[3] e1=lit[78] e2=lit[24] s1=lit[101] s2=lit[102]
+  r1=crate_call(bit_isolate_crate::bit_isolate_demo,x44)
+  ok1=eq(r1,e1)
+  r2=crate_call(bit_isolate_crate::wrapping_shift_demo,a3)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

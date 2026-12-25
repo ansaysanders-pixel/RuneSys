@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@cell_controlflow_crate::cell_interior_mut_demo)
+  b=call(@cell_controlflow_crate::controlflow_map_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

@@ -1,0 +1,65 @@
+r4 named cap[ffi]
+uu:u
+  k1=lit[1]
+  mask=shl(k1,1)
+  r=or(0,mask)
+  ret(r)
+  lit[0]
+
+uu:u
+  k1=lit[1]
+  s=shr(0,1)
+  r=and(s,k1)
+  ret(r)
+  lit[0]
+
+uu:u
+  k1=lit[1]
+  all1=lit[18446744073709551615]
+  mask=shl(k1,1)
+  inv=xor(mask,all1)
+  r=and(0,inv)
+  ret(r)
+  lit[0]
+
+u:u
+  z=lit[0] k1=lit[1]
+  cx=cell(0)
+  cc=cell(z)
+  loop
+    xv=load(cx)
+    nz=eq(xv,z)
+    ok=not(nz)
+    brf(ok)
+    xm1=sub(xv,k1)
+    nx=and(xv,xm1)
+    store(cx,nx)
+    cv=load(cc)
+    nc=add(cv,k1)
+    store(cc,nc)
+  end
+  res=load(cc)
+  ret(res)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k3=lit[3] k7=lit[7] k63=lit[63] k42=lit[42]
+  bv0=call(0,k0,k0)
+  bv1=call(0,bv0,k3)
+  bv2=call(0,bv1,k7)
+  bv3=call(0,bv2,k63)
+  bv4=call(2,bv3,k3)
+  g7=call(1,bv4,k7)
+  g3=call(1,bv4,k3)
+  g63=call(1,bv4,k63)
+  cnt=call(3,bv4)
+  c0=eq(g7,k1)
+  c1=eq(g3,k0)
+  c2=eq(g63,k1)
+  c3=eq(cnt,k3)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0) u3=sel(c3,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2) a2=and(a1,u3)
+  ok=eq(a2,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

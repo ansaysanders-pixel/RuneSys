@@ -46,11 +46,11 @@ loop
 end
 arrP=mptr(arr)
 parSum=xcall(4,arrP,c100)
-mfree(arr)
 expSum=lit[338350]
 okPar=eq(parSum,expSum)
 badPar=not(okPar)
 if(badPar) store(rc,c5) end
+mfree(arr)
 pat=bytes[5b302d395d2b]
 patP=sptr(pat)
 patL=len(pat)
@@ -76,9 +76,9 @@ kBonL=len(kBon)
 hCur=sget(HandleBox<u64>,handle,jbP)
 vBase=xcall(1,hCur,kBaseP,kBaseL)
 vBon=xcall(1,hCur,kBonP,kBonL)
-call(0,jb)
-mfree(jb)
 sum1=add(vBase,vBon)
 ok1=eq(sum1,c42)
+call(0,jb)
+mfree(jb)
 rcVal=load(rc)
 sel(ok1,rcVal,c2)

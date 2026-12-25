@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:libm,crate:lock_api,crate:libsqlite3_sys,crate:linux_raw_sys,crate:lsp_types,crate:lyon_geom,crate:lyon_path,crate:litrs,crate:mach2,crate:libredox]
+:u
+  l42=lit[42] exp=lit[54] bad=lit[155]
+  k0=lit[0] k1=lit[1] k3=lit[3] k4=lit[4] k5=lit[5] k10=lit[10] k11=lit[11] k17=lit[17] k53=lit[53] k100=lit[100]
+  r1=crate_call(libm::libm_hypot_sq,k3,k4)
+  r2=crate_call(lock_api::lockapi_try_acquire,k0)
+  r3=crate_call(libsqlite3_sys::sqlite_is_row,k100)
+  r4=crate_call(linux_raw_sys::linraw_is_errno,k11)
+  r5=crate_call(lsp_types::lsp_range_len,k10,k17)
+  r6=crate_call(lyon_geom::lyong_dot,k3,k5)
+  r7=crate_call(lyon_path::lyonp_is_closed,k1)
+  r8=crate_call(litrs::litrs_is_digit,k53)
+  r9=crate_call(mach2::mach_kern_success,k0)
+  r10=crate_call(libredox::redox_fd_ok,k3)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

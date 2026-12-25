@@ -1,0 +1,16 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k4=lit[4]
+  gt0=lt(z,0) hi=lt(k4,0) le4=not(hi)
+  u1=sel(gt0,one,z) u2=sel(le4,one,z)
+  out=and(u1,u2)
+  ret(out)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k2=lit[2]
+  lo=lt(0,k2) ok=not(lo)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+:u
+  lit[0]

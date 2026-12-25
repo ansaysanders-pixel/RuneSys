@@ -1,0 +1,119 @@
+r4 named cap[ffi] use[std/stage3_eco_crates.rn] ext[kernel32.dll:Sleep]
+u:u
+  eight=lit[8] k16=lit[16] k24=lit[24]
+  port=prq(0)
+  p8=add(0,eight) bp=prq(p8)
+  p16=add(0,k16) bl=prq(p16)
+  p24=add(0,k24) rp=prq(p24)
+  mcall(0,8,port,bp,bl,rp)
+u:u
+  mcall(0,5,0)
+:u
+  z=lit[0] one=lit[1] two=lit[2] k8=lit[8] k16=lit[16] k24=lit[24] k32=lit[32] k42=lit[42]
+  k64=lit[64] k200=lit[200] k500=lit[500] k512=lit[512] k1000=lit[1000] k2000=lit[2000]
+  k3000=lit[3000] k4000=lit[4000] k4096=lit[4096] k32000=lit[32000] k18442=lit[18442]
+  k_rsum=lit[16000000]
+  ok_all=cell(one)
+  jb_ok=bytes[7b226f6b223a747275652c226e223a34322c226974656d73223a5b31302c31322c32305d7d] jop=sptr(jb_ok) jol=len(jb_ok)
+  jb_bad=bytes[7b626164] jbp=sptr(jb_bad) jbl=len(jb_bad)
+  jb_exp=bytes[7b226f6b223a747275652c226e223a34327d] jep=sptr(jb_exp) jel=len(jb_exp)
+  ok_c=cell(z) ok_p=cptr(ok_c)
+  nv_c=cell(z) nv_p=cptr(nv_c)
+  as_c=cell(z) as_p=cptr(as_c)
+  jr=mcall(0,0,jop,jol,ok_p,nv_p,as_p)
+  jok=load(ok_c) jnv=load(nv_c) jas=load(as_c)
+  ejr=eq(jr,one) nejr=not(ejr) if(nejr) store(ok_all,z) end
+  ejok=eq(jok,one) nejok=not(ejok) if(nejok) store(ok_all,z) end
+  ejnv=eq(jnv,k42) nejnv=not(ejnv) if(nejnv) store(ok_all,z) end
+  ejas=eq(jas,k42) nejas=not(ejas) if(nejas) store(ok_all,z) end
+  jrb=mcall(0,0,jbp,jbl,ok_p,nv_p,as_p)
+  ejrb=eq(jrb,z) nejrb=not(ejrb) if(nejrb) store(ok_all,z) end
+  ebuf=mnew(k64) ep=mptr(ebuf)
+  em_len=mcall(0,1,one,k42,ep)
+  eel=eq(em_len,jel) neel=not(eel) if(neel) store(ok_all,z) end
+  ec=cell(z)
+  loop
+    ex=load(ec) em_m=lt(ex,jel) brf(em_m)
+    pa=add(ep,ex) ba=prb(pa) pb=add(jep,ex) bb=prb(pb)
+    eab=eq(ba,bb) neab=not(eab) if(neab) store(ok_all,z) end
+    nex=add(ex,one) store(ec,nex)
+  end
+  p1=bytes[5e485454502f315c2e5b30315d20323030] p1p=sptr(p1) p1l=len(p1)
+  t1=bytes[485454502f312e3120323030204f4b] t1p=sptr(t1) t1l=len(t1)
+  p2=bytes[225b612d7a5d2b223a5b302d395d2b] p2p=sptr(p2) p2l=len(p2)
+  t2=bytes[7b22616263223a34327d] t2p=sptr(t2) t2l=len(t2)
+  p3=bytes[5e666f6f2e2a62617224] p3p=sptr(p3) p3l=len(p3)
+  t3=bytes[666f6f787878626172] t3p=sptr(t3) t3l=len(t3)
+  p4=bytes[612b623f63] p4p=sptr(p4) p4l=len(p4)
+  t4=bytes[61616163] t4p=sptr(t4) t4l=len(t4)
+  p5=bytes[5e485454502f32] p5p=sptr(p5) p5l=len(p5)
+  p6=bytes[5e5b302d395d2b24] p6p=sptr(p6) p6l=len(p6)
+  t6=bytes[31323378] t6p=sptr(t6) t6l=len(t6)
+  rm1=mcall(0,4,p1p,p1l,t1p,t1l) erm1=eq(rm1,one) nerm1=not(erm1) if(nerm1) store(ok_all,z) end
+  rm2=mcall(0,4,p2p,p2l,t2p,t2l) erm2=eq(rm2,one) nerm2=not(erm2) if(nerm2) store(ok_all,z) end
+  rm3=mcall(0,4,p3p,p3l,t3p,t3l) erm3=eq(rm3,one) nerm3=not(erm3) if(nerm3) store(ok_all,z) end
+  rm4=mcall(0,4,p4p,p4l,t4p,t4l) erm4=eq(rm4,one) nerm4=not(erm4) if(nerm4) store(ok_all,z) end
+  rm5=mcall(0,4,p5p,p5l,t1p,t1l) erm5=eq(rm5,z) nerm5=not(erm5) if(nerm5) store(ok_all,z) end
+  rm6=mcall(0,4,p6p,p6l,t6p,t6l) erm6=eq(rm6,z) nerm6=not(erm6) if(nerm6) store(ok_all,z) end
+  arr=mnew(k32000) arrp=mptr(arr)
+  ai=cell(z)
+  loop
+    ax=load(ai) am=lt(ax,k4000) brf(am)
+    aoff=mul(ax,k8) ap=add(arrp,aoff) pwq(ap,ax)
+    nax=add(ax,one) store(ai,nax)
+  end
+  ps=mnew(k32) psp=mptr(ps)
+  s0=mnew(k32) sp0=mptr(s0)
+  s1=mnew(k32) sp1=mptr(s1)
+  s2=mnew(k32) sp2=mptr(s2)
+  s3=mnew(k32) sp3=mptr(s3)
+  pwq(sp0,arrp) o0_8=add(sp0,k8) pwq(o0_8,z) o0_16=add(sp0,k16) pwq(o0_16,k1000) o0_24=add(sp0,k24) pwq(o0_24,psp)
+  po1=add(psp,k8) pwq(sp1,arrp) o1_8=add(sp1,k8) pwq(o1_8,k1000) o1_16=add(sp1,k16) pwq(o1_16,k2000) o1_24=add(sp1,k24) pwq(o1_24,po1)
+  po2=add(psp,k16) pwq(sp2,arrp) o2_8=add(sp2,k8) pwq(o2_8,k2000) o2_16=add(sp2,k16) pwq(o2_16,k3000) o2_24=add(sp2,k24) pwq(o2_24,po2)
+  po3=add(psp,k24) pwq(sp3,arrp) o3_8=add(sp3,k8) pwq(o3_8,k3000) o3_16=add(sp3,k16) pwq(o3_16,k4000) o3_24=add(sp3,k24) pwq(o3_24,po3)
+  th0=tspawnos(1,sp0)
+  th1=tspawnos(1,sp1)
+  th2=tspawnos(1,sp2)
+  th3=tspawnos(1,sp3)
+  tjoin(th0) tjoin(th1) tjoin(th2) tjoin(th3)
+  p0v=prq(psp) p1v=prq(po1) p2v=prq(po2) p3v=prq(po3)
+  rs01=add(p0v,p1v) rs23=add(p2v,p3v) rsum=add(rs01,rs23)
+  ers=eq(rsum,k_rsum) ners=not(ers) if(ners) store(ok_all,z) end
+  wsab=mnew(k512) wsap=mptr(wsab)
+  mcall(0,6,wsap)
+  rflg_c=cell(z) rflg_p=cptr(rflg_c)
+  sctx=mnew(k32) scp=mptr(sctx)
+  pwq(scp,k18442) sc8=add(scp,k8) pwq(sc8,ep) sc16=add(scp,k16) pwq(sc16,em_len) sc24=add(scp,k24) pwq(sc24,rflg_p)
+  sth=tspawnos(0,scp)
+  spins=cell(z) sdone=cell(z)
+  loop
+    sx=load(spins) sd=load(sdone) sm=lt(sx,k500) snd=eq(sd,z)
+    ss1=sel(sm,one,z) ss2=sel(snd,one,z) su=and(ss1,ss2) sb=eq(su,one) brf(sb)
+    mfence
+    rfv=prq(rflg_p) rdy=eq(rfv,one)
+    if(rdy) store(sdone,one) else xcall(0,one) nsx=add(sx,one) store(spins,nsx) end
+  end
+  hp=bytes[2f64617461] hpp=sptr(hp) hpl=len(hp)
+  resp=mnew(k4096) respp=mptr(resp)
+  meta=mnew(k32) metap=mptr(meta)
+  req_ok=mcall(0,9,k18442,hpp,hpl,respp,k4096,metap)
+  srv_ok=tjoin(sth)
+  ereq=eq(req_ok,one) nereq=not(ereq) if(nereq) store(ok_all,z) end
+  esrv=eq(srv_ok,one) nesrv=not(esrv) if(nesrv) store(ok_all,z) end
+  http_st=prq(metap) m8=add(metap,k8) b_off=prq(m8) m16=add(metap,k16) b_len=prq(m16)
+  ehs=eq(http_st,k200) nehs=not(ehs) if(nehs) store(ok_all,z) end
+  rm_h=mcall(0,4,p1p,p1l,respp,b_off)
+  ermh=eq(rm_h,one) nermh=not(ermh) if(nermh) store(ok_all,z) end
+  body_p=add(respp,b_off)
+  jr_live=mcall(0,0,body_p,b_len,ok_p,nv_p,as_p)
+  live_ok=load(ok_c) live_n=load(nv_c)
+  ejrl=eq(jr_live,one) nejrl=not(ejrl) if(nejrl) store(ok_all,z) end
+  elok=eq(live_ok,one) nelok=not(elok) if(nelok) store(ok_all,z) end
+  eln=eq(live_n,k42) neln=not(eln) if(neln) store(ok_all,z) end
+  mcall(0,7)
+  rv_ok=load(ok_all) ok_b=eq(rv_ok,one)
+  rv=sel(ok_b,k42,one)
+  mfree(ebuf) mfree(arr) mfree(ps) mfree(s0) mfree(s1) mfree(s2) mfree(s3)
+  mfree(wsab) mfree(sctx) mfree(resp) mfree(meta)
+  ret(rv)
+  lit[0]

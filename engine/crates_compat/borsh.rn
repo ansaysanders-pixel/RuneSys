@@ -1,0 +1,38 @@
+r4 named cap[ffi]
+uuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k16=lit[16] k24=lit[24] km=lit[255]
+  b0=and(1,km) pwb(2,b0)
+  t1=shr(1,k8) b1=and(t1,km) p1=add(2,k1) pwb(p1,b1)
+  t2=shr(1,k16) b2=and(t2,km) p2=add(2,k2) pwb(p2,b2)
+  t3=shr(1,k24) b3=and(t3,km) p3=add(2,k3) pwb(p3,b3)
+  ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    sp=add(0,iv) sb=prb(sp)
+    o=add(k4,iv) dp=add(2,o) pwb(dp,sb)
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=add(1,k4)
+  ret(res)
+  lit[0]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24]
+  b0=prb(0)
+  p1=add(0,k1) b1=prb(p1)
+  p2=add(0,k2) b2=prb(p2)
+  p3=add(0,k3) b3=prb(p3)
+  s1=shl(b1,k8) s2=shl(b2,k16) s3=shl(b3,k24)
+  oa=or(b0,s1) ob=or(s2,s3) res=or(oa,ob)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k7=lit[7] k11=lit[11] k42=lit[42] k64=lit[64]
+  src=bytes[72756e65737973] sp=sptr(src)
+  ob=mnew(k64) op=mptr(ob)
+  n=call(0,sp,k7,op) ok1=eq(n,k11)
+  dl=call(1,op) ok2=eq(dl,k7)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  mfree(ob)
+  ret(out)
+  lit[0]

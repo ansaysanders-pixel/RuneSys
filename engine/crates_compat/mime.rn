@@ -1,0 +1,55 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] k47=lit[47]
+  ci=cell(z) cfound=cell(z) cres=cell(z)
+  loop
+    iv=load(ci) fv=load(cfound)
+    iok=lt(iv,1) fz=eq(fv,z)
+    ui=sel(iok,k1,z) uf=sel(fz,k1,z) ugo=and(ui,uf) go=eq(ugo,k1)
+    brf(go)
+    ip=add(0,iv) b=prb(ip)
+    is_sl=eq(b,k47)
+    if(is_sl)
+      store(cfound,k1) store(cres,iv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cres)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k32=lit[32] k59=lit[59]
+  tl=call(0,0,1)
+  has_sl=lt(z,tl)
+  not_sl=not(has_sl)
+  if(not_sl) ret(z) end
+  start=add(tl,k1)
+  ci=cell(start) cdone=cell(z) ccnt=cell(z)
+  loop
+    iv=load(ci) dv=load(cdone)
+    iok=lt(iv,1) dz=eq(dv,z)
+    ui=sel(iok,k1,z) ud=sel(dz,k1,z) ugo=and(ui,ud) go=eq(ugo,k1)
+    brf(go)
+    ip=add(0,iv) b=prb(ip)
+    is_sc=eq(b,k59) is_sp=eq(b,k32)
+    u1=sel(is_sc,k1,z) u2=sel(is_sp,k1,z) ust=or(u1,u2) stop=eq(ust,k1)
+    if(stop)
+      store(cdone,k1)
+    else
+      cv=load(ccnt) ncv=add(cv,k1) store(ccnt,ncv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k4=lit[4] k11=lit[11] k42=lit[42]
+  s=bytes[6170706c69636174696f6e2f6a736f6e3b20636861727365743d7574662d38]
+  sp=sptr(s) sl=len(s)
+  tl=call(0,sp,sl) ok1=eq(tl,k11)
+  stl=call(1,sp,sl) ok2=eq(stl,k4)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all_ok=eq(both,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

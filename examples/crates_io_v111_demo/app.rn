@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@num_fp_class_crate::num_fp_class_demo)
+  ret(out)
+  lit[0]

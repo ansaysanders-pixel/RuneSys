@@ -1,0 +1,4 @@
+[package]
+name = "str_split_once_crate"
+version = "0.1.0"
+edition = "2021"

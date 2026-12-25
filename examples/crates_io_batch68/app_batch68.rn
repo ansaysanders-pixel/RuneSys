@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  k700=lit[700] k5=lit[5] k100=lit[100] k2=lit[2] one=lit[1] k60=lit[60] k3=lit[3]
+  k64=lit[64] k8=lit[8] k16=lit[16] k4=lit[4] k8080=lit[8080] k117=lit[117] k65=lit[65]
+  a0=call(@zed_font_kit::zfk_is_bold,k700)
+  a1=call(@zed_font_kit::zfk_glyph_ok,k5,k100)
+  b0=call(@zed_scap::zscap_frame_bytes,k2,one)
+  b1=call(@zed_scap::zscap_fps_ok,k60)
+  c0=call(@zeno::zeno_is_nonzero,one)
+  c1=call(@zeno::zeno_mask_len,k3,k3)
+  d0=call(@zerocopy_derive::zcd_is_aligned,k64,k8)
+  d1=call(@zerocopy_derive::zcd_size_ok,k16)
+  e0=call(@zerofrom_derive::zfd_is_borrowed,one)
+  e1=call(@zerofrom_derive::zfd_lifetimes_ok,k2)
+  f0=call(@zeroize_derive::zzd_is_drop,one)
+  f1=call(@zeroize_derive::zzd_fields_ok,k4)
+  g0=call(@zerovec_derive::zvd_is_ule,one)
+  g1=call(@zerovec_derive::zvd_stride_ok,k16,k4)
+  h0=call(@zocket::zocket_is_open,one)
+  h1=call(@zocket::zocket_port_ok,k8080)
+  i0=call(@zvariant::zvar_is_basic_sig,k117)
+  i1=call(@zvariant::zvar_align_up,k5,k8)
+  j0=call(@zvariant_utils::zvu_is_valid_ident,k65)
+  j1=call(@zvariant_utils::zvu_depth_ok,k8)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

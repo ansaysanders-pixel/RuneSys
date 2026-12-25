@@ -1,0 +1,16 @@
+[package]
+name = "rust_static_async_cli"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "net", "time"] }
+clap = "4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+
+[rust-bridge]
+presets = ["tokio", "reqwest", "clap"]
+auto_scan = "extra_crate"
+auto_repr_c = true
+bindings = "examples/rust_static_async_cli/deps/async_cli_rs.rn"
+cargo_lock = "../../interop/rust-native/Cargo.lock"

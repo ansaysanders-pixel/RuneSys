@@ -1,0 +1,56 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] n=lit[5] sz=lit[64] o8=lit[8] k42=lit[42]
+  indeg=mnew(sz) ip=mptr(indeg)
+  p0=add(ip,z) pwq(p0,z)
+  p1=add(ip,o8) pwq(p1,one)
+  o16=lit[16] p2=add(ip,o16) pwq(p2,one)
+  o24=lit[24] p3=add(ip,o24) pwq(p3,one)
+  o32=lit[32] p4=add(ip,o32) pwq(p4,one)
+  efrom=mnew(sz) fp=mptr(efrom)
+  eto=mnew(sz) tp=mptr(eto)
+  k2=lit[2] k3=lit[3] k4=lit[4]
+  pwq(fp,z) f1=add(fp,o8) pwq(f1,z) f2=add(fp,o16) pwq(f2,one) f3=add(fp,o24) pwq(f3,k2)
+  pwq(tp,one) t1=add(tp,o8) pwq(t1,k2) t2=add(tp,o16) pwq(t2,k3) t3=add(tp,o24) pwq(t3,k4)
+  done=mnew(sz) dp=mptr(done)
+  pwq(dp,z) d1=add(dp,o8) pwq(d1,z) d2=add(dp,o16) pwq(d2,z) d3=add(dp,o24) pwq(d3,z) d4=add(dp,o32) pwq(d4,z)
+  resolved=cell(z)
+  round=cell(z)
+  loop
+    r=load(round) rok=lt(r,n) brf(rok)
+    u=cell(z)
+    loop
+      ui=load(u) uok=lt(ui,n) brf(uok)
+      uoff=mul(ui,o8)
+      udp=add(dp,uoff) ud=prq(udp)
+      uip=add(ip,uoff) uin=prq(uip)
+      is_free=eq(ud,z) is_zero=eq(uin,z)
+      if(is_free)
+        if(is_zero)
+          pwq(udp,one)
+          rc=load(resolved) nrc=add(rc,one) store(resolved,nrc)
+          e=cell(z)
+          loop
+            ei=load(e) eok=lt(ei,k4) brf(eok)
+            eoff=mul(ei,o8)
+            efp=add(fp,eoff) ef=prq(efp)
+            match=eq(ef,ui)
+            if(match)
+              etp0=add(tp,eoff) et=prq(etp0)
+              etoff=mul(et,o8)
+              etp=add(ip,etoff)
+              curin=prq(etp) nin=sub(curin,one) pwq(etp,nin)
+            end
+            nei=add(ei,one) store(e,nei)
+          end
+        end
+      end
+      nui=add(ui,one) store(u,nui)
+    end
+    nr=add(r,one) store(round,nr)
+  end
+  tot=load(resolved)
+  mfree(indeg) mfree(efrom) mfree(eto) mfree(done)
+  allok=eq(tot,n) bad=not(allok) if(bad) ret(one) end
+  ret(k42)
+  lit[0]

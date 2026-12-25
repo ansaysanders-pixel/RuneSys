@@ -1,0 +1,52 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] k1=lit[1] kexp=lit[31744] kman=lit[1023]
+  e=and(0,kexp)
+  m=and(0,kman)
+  ise=eq(e,kexp)
+  m0=eq(m,z)
+  mnz=not(m0)
+  u1=sel(ise,k1,z) u2=sel(mnz,k1,z)
+  r=and(u1,u2)
+  ret(r)
+  lit[0]
+
+u:u
+  z=lit[0] k1=lit[1] kexp=lit[31744] kman=lit[1023]
+  e=and(0,kexp)
+  m=and(0,kman)
+  ise=eq(e,kexp)
+  m0=eq(m,z)
+  u1=sel(ise,k1,z) u2=sel(m0,k1,z)
+  r=and(u1,u2)
+  ret(r)
+  lit[0]
+
+u:u
+  z=lit[0] k1=lit[1] kabs=lit[32767]
+  a=and(0,kabs)
+  is0=eq(a,z)
+  r=sel(is0,k1,z)
+  ret(r)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k42=lit[42]
+  hnan=lit[32256]
+  hinf=lit[31744]
+  hnz=lit[32768]
+  hone=lit[15360]
+  r1=call(0,hnan)
+  r2=call(1,hinf)
+  r3=call(2,hnz)
+  r4=call(0,hone)
+  c0=eq(r1,k1)
+  c1=eq(r2,k1)
+  c2=eq(r3,k1)
+  c3=eq(r4,k0)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0) u3=sel(c3,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2) a2=and(a1,u3)
+  ok=eq(a2,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

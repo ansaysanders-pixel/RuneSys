@@ -1,0 +1,4 @@
+[package]
+name = "array_loop_sort_crate"
+version = "0.1.0"
+edition = "2021"

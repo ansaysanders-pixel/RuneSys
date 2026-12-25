@@ -1,0 +1,17 @@
+[package]
+name = "rust_static_lifetimes_closures"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+url = "2"
+bytes = "1"
+anyhow = "1"
+tempfile = "3"
+image = { version = "0.25", default-features = false }
+num-complex = "0.4"
+
+[rust-bridge]
+presets = ["url", "bytes", "anyhow", "tempfile", "image", "num_complex"]
+auto_wrap = "plain_rust"
+bindings = "examples/rust_static_lifetimes_closures/deps/life_clos_rs.rn"

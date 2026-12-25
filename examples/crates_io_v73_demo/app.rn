@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@nonzero_ptr_crate::ptr_provenance_demo)
+  b=call(@nonzero_ptr_crate::nonzero_new_get_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

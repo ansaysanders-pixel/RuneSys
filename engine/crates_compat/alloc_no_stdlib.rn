@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+uu:u
+  one=lit[1]
+  m1=sub(1,one)
+  num=add(0,m1)
+  q=div(num,1)
+  r=mul(q,1)
+  ret(r)
+  lit[0]
+uu:u
+  r=div(0,1)
+  ret(r)
+  lit[0]

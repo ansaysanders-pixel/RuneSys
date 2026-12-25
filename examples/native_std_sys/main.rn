@@ -1,0 +1,38 @@
+r4 named cap[ffi,fs.r,fs.w] use[lib/std_sys.rn]
+:u
+z=lit[0]
+one=lit[1]
+four=lit[4]
+five=lit[5]
+seven=lit[7]
+eight=lit[8]
+ten=lit[10]
+twelve=lit[12]
+sixteen=lit[16]
+acc=cell(z)
+
+th=mcall(0,1)
+th_ok=eq(th,one)
+if(th_ok) s0=load(acc) a0=add(s0,ten) store(acc,a0) end
+
+fs=mcall(0,2)
+fs_ok=eq(fs,one)
+if(fs_ok) s1=load(acc) a1=add(s1,ten) store(acc,a1) end
+
+nt=mcall(0,3)
+nt_ok=eq(nt,one)
+if(nt_ok) s2=load(acc) a2=add(s2,ten) store(acc,a2) end
+
+st=mnew(sixteen)
+msetlen(st,sixteen)
+mwq(st,z,z)
+mwq(st,eight,z)
+p0=mcall(0,4,st,five,seven)
+p1=mcall(0,4,st,five,seven)
+mfree(st)
+p0_ok=eq(p0,z)
+p1_ok=eq(p1,twelve)
+if(p0_ok) s3=load(acc) a3=add(s3,four) store(acc,a3) end
+if(p1_ok) s4=load(acc) a4=add(s4,eight) store(acc,a4) end
+
+load(acc)

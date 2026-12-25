@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:getrandom,crate:generic_array,crate:gimli,crate:gethostname,crate:globwalk,crate:glow,crate:gpu_allocator,crate:glib,crate:gio,crate:gpui]
+:u
+  l42=lit[42] exp=lit[296] bad=lit[151]
+  k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k12=lit[12] k16=lit[16] k20=lit[20] k32=lit[32] k42=lit[42] k64=lit[64] k100=lit[100] k130=lit[130] k10000=lit[10000]
+  r1=crate_call(getrandom::getrand_entropy_words,k32)
+  r2=crate_call(generic_array::garr_byte_len,k4,k8)
+  r3=crate_call(gimli::gimli_uleb_more,k130)
+  r4=crate_call(gethostname::ghname_len_valid,k12)
+  r5=crate_call(globwalk::gwalk_is_wildcard,k42)
+  r6=crate_call(glow::glow_vbo_stride,k3)
+  r7=crate_call(gpu_allocator::gpualloc_align,k100,k64)
+  r8=crate_call(glib::glib_gboolean,k5)
+  r9=crate_call(gio::gio_chunk_clamp,k20,k16)
+  r10=crate_call(gpui::gpui_frame_budget_us,k10000)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

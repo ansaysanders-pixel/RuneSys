@@ -1,0 +1,14 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k15=lit[2015] k18=lit[2018] k21=lit[2021] k24=lit[2024]
+  e1=eq(0,k15) e2=eq(0,k18) e3=eq(0,k21) e4=eq(0,k24)
+  u1=sel(e1,one,z) u2=sel(e2,one,z) u3=sel(e3,one,z) u4=sel(e4,one,z)
+  o1=or(u1,u2) o2=or(u3,u4) r=or(o1,o2)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1]
+  ok=lt(z,0)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]

@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@sync_locks_crate::mutex_rwlock_demo)
+  b=call(@sync_locks_crate::oncelock_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

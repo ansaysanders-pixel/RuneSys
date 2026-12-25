@@ -1,0 +1,4 @@
+[package]
+name = "hash_shrink_crate"
+version = "0.1.0"
+edition = "2021"

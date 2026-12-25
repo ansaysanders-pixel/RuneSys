@@ -1,0 +1,69 @@
+r4 named cap[ffi] ext[kernel32.dll:CreateEventA,SetEvent,WaitForSingleObject,CloseHandle,Sleep]
+u:u
+  o8=lit[8] o16=lit[16] o24=lit[24] o32=lit[32] one=lit[1] two=lit[2]
+  p_ev=add(0,o8) ev=prq(p_ev)
+  p_arg=add(0,o16) arg=prq(p_arg)
+  res=mul(arg,two)
+  p_st=add(0,o24) pwq(p_st,one)
+  p_res=add(0,o32) pwq(p_res,res)
+  xcall(1,ev)
+  ret(res)
+  lit[0]
+u:u
+  z=lit[0] o8=lit[8] o16=lit[16] one=lit[1]
+  p_head=add(0,z)
+  p_tail=add(0,o8)
+  acc=cell(z)
+  loop
+    h=aload(p_head)
+    t=aload(p_tail)
+    has=lt(h,t)
+    brf(has)
+    nh=add(h,one)
+    got=acas(p_head,h,nh)
+    ok=eq(got,h)
+    if(ok)
+      off=mul(h,o8)
+      base=add(0,o16)
+      slot=add(base,off)
+      tptr=prq(slot)
+      poll_fn=prq(tptr)
+      r=icall(poll_fn,tptr)
+      s=load(acc)
+      ns=add(s,r)
+      store(acc,ns)
+    end
+  end
+  out=load(acc)
+  o40=lit[40] p_out=add(0,o40) pwq(p_out,out)
+  ret(out)
+  lit[0]
+:u
+  z=lit[0] one=lit[1] o8=lit[8] o16=lit[16] o24=lit[24] o32=lit[32] o40=lit[40]
+  dq_sz=lit[128] fr_sz=lit[40] wait_ms=lit[5000] v1=lit[10] v2=lit[11]
+  ev1=xcall(0,z,one,z,z)
+  ev2=xcall(0,z,one,z,z)
+  dq=mnew(dq_sz) dqp=mptr(dq)
+  pwq(dqp,z)
+  p_tail=add(dqp,o8) pwq(p_tail,z)
+  f1=mnew(fr_sz) f1p=mptr(f1)
+  f2=mnew(fr_sz) f2p=mptr(f2)
+  pfn=fnptr(0)
+  pwq(f1p,pfn) p1_ev=add(f1p,o8) pwq(p1_ev,ev1) p1_arg=add(f1p,o16) pwq(p1_arg,v1) p1_st=add(f1p,o24) pwq(p1_st,z) p1_res=add(f1p,o32) pwq(p1_res,z)
+  pwq(f2p,pfn) p2_ev=add(f2p,o8) pwq(p2_ev,ev2) p2_arg=add(f2p,o16) pwq(p2_arg,v2) p2_st=add(f2p,o24) pwq(p2_st,z) p2_res=add(f2p,o32) pwq(p2_res,z)
+  s0=add(dqp,o16) pwq(s0,f1p)
+  s1=add(dqp,o24) pwq(s1,f2p)
+  two=lit[2] astore(p_tail,two) mfence
+  th=tspawnos(1,dqp)
+  call(1,dqp)
+  rem=tjoin(th)
+  xcall(2,ev1,wait_ms)
+  xcall(2,ev2,wait_ms)
+  xcall(3,ev1)
+  xcall(3,ev2)
+  r1=prq(p1_res)
+  r2=prq(p2_res)
+  chk=add(r1,r2)
+  mfree(dq) mfree(f1) mfree(f2)
+  ret(chk)
+  lit[0]

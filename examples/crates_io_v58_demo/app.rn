@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:str_trim_matches_crate]
+:u
+  l42=lit[42] e1=lit[26] e2=lit[14] s1=lit[101] s2=lit[102]
+  r1=crate_call(str_trim_matches_crate::str_trim_start_end_matches_demo)
+  ok1=eq(r1,e1)
+  r2=crate_call(str_trim_matches_crate::str_trim_matches_edge_demo)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

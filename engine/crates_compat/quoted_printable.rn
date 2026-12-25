@@ -1,0 +1,91 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] k1=lit[1] k10=lit[10] k48=lit[48] k57=lit[57] k65=lit[65] k70=lit[70] k97=lit[97]
+  lt0=lt(0,k48) gt9=lt(k57,0) u0=sel(lt0,z,k1) u9=sel(gt9,z,k1) ud=and(u0,u9) is_d=eq(ud,k1)
+  vd=sub(0,k48)
+  ltA=lt(0,k65) gtF=lt(k70,0) uA=sel(ltA,z,k1) uF=sel(gtF,z,k1) uu=and(uA,uF) is_u=eq(uu,k1)
+  vu0=sub(0,k65) vu=add(vu0,k10)
+  vl0=sub(0,k97) vl=add(vl0,k10)
+  r1=sel(is_u,vu,vl)
+  r2=sel(is_d,vd,r1)
+  ret(r2)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k4=lit[4] k15=lit[15] k33=lit[33] k61=lit[61] k126=lit[126]
+  hex=bytes[30313233343536373839414243444546] hp=sptr(hex)
+  ci=cell(z) co=cell(z)
+  loop
+    iv=load(ci) ok=lt(iv,1) brf(ok)
+    ip=add(0,iv) b=prb(ip)
+    lt33=lt(b,k33) gt126=lt(k126,b) is_eq=eq(b,k61)
+    u1=sel(lt33,z,k1) u2=sel(gt126,z,k1) u3=sel(is_eq,z,k1)
+    u12=and(u1,u2) uok=and(u12,u3) plain=eq(uok,k1)
+    if(plain)
+      ov=load(co) dp=add(2,ov) pwb(dp,b)
+      nov=add(ov,k1) store(co,nov)
+    else
+      ov2=load(co)
+      dp0=add(2,ov2) pwb(dp0,k61)
+      hi=shr(b,k4) hip=add(hp,hi) hic=prb(hip)
+      ov2a=add(ov2,k1) dp1=add(2,ov2a) pwb(dp1,hic)
+      lo=and(b,k15) lop=add(hp,lo) loc=prb(lop)
+      ov2b=add(ov2a,k1) dp2=add(2,ov2b) pwb(dp2,loc)
+      ov2c=add(ov2b,k1) store(co,ov2c)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k10=lit[10] k13=lit[13] k61=lit[61]
+  ci=cell(z) co=cell(z)
+  loop
+    iv=load(ci) ok=lt(iv,1) brf(ok)
+    ip=add(0,iv) b=prb(ip)
+    is_eq=eq(b,k61)
+    if(is_eq)
+      i1=add(iv,k1) i2=add(iv,k2)
+      has2=lt(i2,1)
+      if(has2)
+        p1=add(0,i1) b1=prb(p1)
+        p2=add(0,i2) b2=prb(p2)
+        is_cr=eq(b1,k13) is_lf=eq(b2,k10)
+        ucr=sel(is_cr,k1,z) ulf=sel(is_lf,k1,z) usoft=and(ucr,ulf) is_soft=eq(usoft,k1)
+        if(is_soft)
+          ni_s=add(iv,k3) store(ci,ni_s)
+        else
+          h=call(0,b1) l=call(0,b2) hs=shl(h,k4) val=or(hs,l)
+          ov=load(co) dp=add(2,ov) pwb(dp,val)
+          nov=add(ov,k1) store(co,nov)
+          ni_h=add(iv,k3) store(ci,ni_h)
+        end
+      else
+        ni_e=add(iv,k1) store(ci,ni_e)
+      end
+    else
+      ov2=load(co) dp2=add(2,ov2) pwb(dp2,b)
+      nov2=add(ov2,k1) store(co,nov2)
+      ni_n=add(iv,k1) store(ci,ni_n)
+    end
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k3=lit[3] k5=lit[5] k42=lit[42] k61=lit[61] k64=lit[64]
+  src=bytes[613d62] sp=sptr(src) sl=len(src)
+  eb=mnew(k64) ep=mptr(eb)
+  db=mnew(k64) dp=mptr(db)
+  en=call(1,sp,sl,ep)
+  ok1=eq(en,k5)
+  dn=call(2,ep,en,dp)
+  ok2=eq(dn,k3)
+  p1=add(dp,k1) b1=prb(p1) ok3=eq(b1,k61)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3)
+  all_ok=eq(a2,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(db) mfree(eb)
+  ret(out)
+  lit[0]

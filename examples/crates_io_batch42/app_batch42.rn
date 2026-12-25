@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:async-compression] use[crate:async-executor] use[crate:async-fs] use[crate:async-io] use[crate:async-lock] use[crate:async-net] use[crate:async-process] use[crate:async-recursion] use[crate:async-stream] use[crate:async-task]
+:u
+  l1=lit[1] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l10=lit[10] l16=lit[16] l25=lit[25] l42=lit[42] l64=lit[64] l80=lit[80] l100=lit[100] l116=lit[116] l127=lit[127]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  ac=crate_call(async-compression::acomp_buf_needed,l100,l16)
+  ok1=eq(ac,l116)
+
+  ae=crate_call(async-executor::aexec_next_tick,l7)
+  ok2=eq(ae,l8)
+
+  af=crate_call(async-fs::afs_chunk_count,l25,l8)
+  ok3=eq(af,l4)
+
+  ai=crate_call(async-io::aio_is_writable,l3)
+  ok4=eq(ai,l1)
+
+  al=crate_call(async-lock::alock_semaphore_avail,l10,l3)
+  ok5=eq(al,l7)
+
+  an=crate_call(async-net::anet_ipv4_is_loopback,l127)
+  ok6=eq(an,l1)
+
+  ap=crate_call(async-process::aproc_stdio_mask,l1,l4)
+  ok7=eq(ap,l5)
+
+  ar=crate_call(async-recursion::arec_frame_size,l64,l16)
+  ok8=eq(ar,l80)
+
+  as1=crate_call(async-stream::astream_yield_count_next,l5)
+  ok9=eq(as1,l6)
+
+  at=crate_call(async-task::atask_is_completed,l3)
+  ok10=eq(at,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,1 @@
+r4 cap[ffi] ext[rust:rs_sqlite_mem_sum,rs_gzip_roundtrip_len,rs_base64_encode,rs_hex_encode,rs_chrono_ymd_days,rs_aes256gcm_roundtrip_ok,rn_wrap_JobRecord_bump_weight,rn_wrap_scale_sum_u64,rn_wrap_format_tag] uu:u xcall001 uu:u xcall101 uuuu:u xcall20123 uuuu:u xcall30123 uuu:u xcall4012 uuuu:u xcall50123 uu:u xcall601 uuu:u xcall7012 uuuuu:u xcall801234

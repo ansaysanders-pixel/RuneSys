@@ -1,0 +1,29 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+:u
+  z=lit[0] k16=lit[16] basis=lit[14695981039346656037]
+  h=xcall(0) p=xcall(1,h,z,k16)
+  pwq(p,basis)
+  ret(p)
+  lit[0]
+u:u
+  z=lit[0] k16=lit[16]
+  h=xcall(0) p=xcall(1,h,z,k16)
+  pwq(p,0)
+  ret(p)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] prime=lit[1099511628211]
+  h0=prq(0)
+  hc=cell(h0) ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,2) brf(c)
+    bp=add(1,iv) b=prb(bp)
+    hv=load(hc) x=xor(hv,b) m=mul(x,prime) store(hc,m)
+    ni=add(iv,one) store(ic,ni)
+  end
+  hf=load(hc) pwq(0,hf)
+  ret(z)
+  lit[0]
+u:u
+  r=prq(0) ret(r) lit[0]
+:u lit[0]

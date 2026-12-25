@@ -1,0 +1,88 @@
+r4 named cap[cli,ffi,io] use[std/stage1_rs_compiler.rn] use[std/stage1_rs_codegen.rn] use[std/subsys1_syntax_macro.rn] use[std/subsys2_type_trait.rn] use[std/subsys3_borrow_nll.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] k4=lit[4] k8=lit[8] k10=lit[10] k32=lit[32] k47=lit[47] k64=lit[64] k256=lit[256] k4096=lit[4096] k65536=lit[65536] k131072=lit[131072]
+narg=argc
+has3=lt(two,narg) no3=not(has3) if(no3) ret(one) end
+cd=argv(z) cdp=sptr(cd) cdl=len(cd)
+rn_o=argv(one) rnp=sptr(rn_o) rnl=len(rn_o)
+ex_o=argv(two) exp=sptr(ex_o) exl=len(ex_o)
+
+pb=mnew(k256) pp=mptr(pb)
+p1=mcall(0,4,pp,z,cdp,cdl)
+s_toml=bytes[2f436172676f2e746f6d6c00] stp=sptr(s_toml) stl=len(s_toml)
+mcall(0,4,pp,p1,stp,stl)
+tmb=mnew(k4096) tmp=mptr(tmb)
+tml=mcall(0,0,pp,tmp,k4096)
+t_bad=eq(tml,z) if(t_bad) ret(two) end
+nm_b=mnew(k256) nmp=mptr(nm_b) nml_c=cell(z) nml_p=cptr(nml_c) ed_c=cell(z) ed_p=cptr(ed_c)
+t_ok=mcall(0,8,tmp,tml,nmp,nml_p,ed_p)
+tb_no=eq(t_ok,z) if(tb_no) ret(three) end
+
+p2=mcall(0,4,pp,z,cdp,cdl)
+s_lib=bytes[2f7372632f6c69622e727300] slp=sptr(s_lib) sll=len(s_lib)
+mcall(0,4,pp,p2,slp,sll)
+lb=mnew(k65536) lp=mptr(lb)
+ll=mcall(0,0,pp,lp,k65536)
+l_bad=eq(ll,z) if(l_bad) ret(k4) end
+
+mod_b=mnew(k256) modp=mptr(mod_b)
+mlen=mcall(0,7,lp,ll,modp)
+sb=mnew(k65536) sp=mptr(sb)
+sl_c=cell(z)
+has_m=lt(z,mlen)
+if(has_m)
+  pm1=mcall(0,4,pp,z,cdp,cdl)
+  s_sd=bytes[2f7372632f] ssdp=sptr(s_sd) ssdl=len(s_sd)
+  pm2=mcall(0,4,pp,pm1,ssdp,ssdl)
+  pm3=mcall(0,4,pp,pm2,modp,mlen)
+  s_rs=bytes[2e727300] srsp=sptr(s_rs) srsl=len(s_rs)
+  mcall(0,4,pp,pm3,srsp,srsl)
+  srd=mcall(0,0,pp,sp,k65536)
+  store(sl_c,srd)
+end
+sl_len=load(sl_c)
+
+cb=mnew(k131072) cp=mptr(cb)
+cs1=mcall(0,3,sp,sl_len,cp,k131072)
+dp_nl=add(cp,cs1) pwb(dp_nl,k10) csn=add(cs1,one)
+rem_c=sub(k131072,csn)
+lb_d=add(cp,csn)
+cs2=mcall(0,3,lp,ll,lb_d,rem_c)
+clen=add(csn,cs2)
+
+tok_b=mnew(k131072) tokp=mptr(tok_b)
+k4096_t=lit[4096]
+tcnt=mcall(0,11,cp,clen,tokp,k4096_t)
+k5=lit[5] k6=lit[6] k7=lit[7]
+t_z=eq(tcnt,z) if(t_z) ret(k5) end
+
+hyx_b=mnew(k4096) hyxp=mptr(hyx_b)
+mcall(2,0,hyxp,k64)
+hmk=mcall(2,1,hyxp,z)
+mcall(2,2,hyxp,k10,hmk,k32)
+hmx_b=mnew(k4096) hmxp=mptr(hmx_b)
+mcall(3,0,hmxp,k64)
+nll_b=mnew(k4096) nllp=mptr(nll_b)
+mcall(4,8,nllp,two)
+
+out_b=mnew(k131072) outp=mptr(out_b)
+olen=mcall(1,18,cp,clen,tokp,tcnt,outp,k131072)
+o_z=eq(olen,z) if(o_z) ret(k6) end
+
+rnp_z=mnew(k256) rzp=mptr(rnp_z)
+rz1=mcall(0,4,rzp,z,rnp,rnl) d_rz=add(rzp,rz1) pwb(d_rz,z)
+wn=mcall(0,1,rzp,outp,olen)
+w_ok=eq(wn,olen) nw_ok=not(w_ok) if(nw_ok) ret(k7) end
+
+cmd_b=mnew(k4096) cmdp=mptr(cmd_b)
+s_c1=bytes[2e5c72756e65632e657865206275696c6420] sc1p=sptr(s_c1) sc1l=len(s_c1)
+s_c2=bytes[202d6f20] sc2p=sptr(s_c2) sc2l=len(s_c2)
+s_c3=bytes[202d2d616c6c6f772d6361703d66666900] sc3p=sptr(s_c3) sc3l=len(s_c3)
+cm1=mcall(0,4,cmdp,z,sc1p,sc1l)
+cm2=mcall(0,4,cmdp,cm1,rnp,rnl)
+cm3=mcall(0,4,cmdp,cm2,sc2p,sc2l)
+cm4=mcall(0,4,cmdp,cm3,exp,exl)
+mcall(0,4,cmdp,cm4,sc3p,sc3l)
+ec=mcall(0,2,cmdp)
+ret(ec)
+lit[0]

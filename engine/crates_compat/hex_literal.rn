@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  k48=lit[48] k58=lit[58] k87=lit[87]
+  is_dig=lt(0,k58)
+  d1=sub(0,k48) d2=sub(0,k87)
+  r=sel(is_dig,d1,d2)
+  ret(r)
+  lit[0]
+u:u
+  k2=lit[2]
+  r=div(0,k2)
+  ret(r)
+  lit[0]

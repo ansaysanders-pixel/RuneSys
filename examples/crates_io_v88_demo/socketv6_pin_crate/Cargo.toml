@@ -1,0 +1,4 @@
+[package]
+name = "socketv6_pin_crate"
+version = "0.1.0"
+edition = "2021"

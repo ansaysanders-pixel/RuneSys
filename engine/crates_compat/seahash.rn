@@ -1,0 +1,79 @@
+r4 named cap[ffi]
+u:u
+  k=lit[7993060983890856527] k32=lit[32] k60=lit[60]
+  x1=mul(0,k)
+  a=shr(x1,k32)
+  b=shr(x1,k60)
+  sh=shr(a,b)
+  x2=xor(x1,sh)
+  x3=mul(x2,k)
+  ret(x3)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k8=lit[8] k64=lit[64]
+  ia=lit[1653137622115903356] ib=lit[13006579977287026796]
+  ic=lit[8062258805288266697] id=lit[1511402585362633601]
+  ca=cell(ia) cb=cell(ib) cc=cell(ic) cd=cell(id) ci=cell(z)
+  loop
+    iv=load(ci)
+    i8=add(iv,k8)
+    gt=lt(1,i8)
+    ok=not(gt)
+    brf(ok)
+    p=add(0,iv)
+    w=prq(p)
+    av=load(ca) bv=load(cb) cv=load(cc) dv=load(cd)
+    xw=xor(av,w)
+    na=call(0,xw)
+    store(ca,bv) store(cb,cv) store(cc,dv) store(cd,na)
+    store(ci,i8)
+  end
+  iv2=load(ci)
+  has_rem=lt(iv2,1)
+  if(has_rem)
+    cw=cell(z) cs=cell(z) cj=cell(iv2)
+    loop
+      jv=load(cj)
+      cok=lt(jv,1)
+      brf(cok)
+      p2=add(0,jv)
+      b8=prb(p2)
+      sv=load(cs)
+      sb=shl(b8,sv)
+      wv=load(cw)
+      wn=or(wv,sb)
+      store(cw,wn)
+      sn=add(sv,k8)
+      store(cs,sn)
+      jn=add(jv,k1)
+      store(cj,jn)
+    end
+    wrem=load(cw)
+    av2=load(ca) bv2=load(cb) cv2=load(cc) dv2=load(cd)
+    xw2=xor(av2,wrem)
+    na2=call(0,xw2)
+    store(ca,bv2) store(cb,cv2) store(cc,dv2) store(cd,na2)
+  end
+  fa=load(ca) fb=load(cb) fc=load(cc) fd=load(cd)
+  t1=xor(fa,fb) t2=xor(t1,fc) t3=xor(t2,fd) t4=xor(t3,1)
+  res=call(0,t4)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k42=lit[42] k1=lit[1]
+  e1=lit[14492805990617963705]
+  e2=lit[1705785031139253279]
+  s0=bytes[]
+  p0=sptr(s0) l0=len(s0)
+  h0=call(1,p0,l0)
+  ok0=eq(h0,e1)
+  s1=bytes[68656c6c6f20776f726c64]
+  p1=sptr(s1) l1=len(s1)
+  h1=call(1,p1,l1)
+  ok1=eq(h1,e2)
+  u0=sel(ok0,k1,z) u1=sel(ok1,k1,z)
+  both=and(u0,u1)
+  all_ok=eq(both,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

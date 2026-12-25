@@ -1,0 +1,440 @@
+r4 named cap[ffi] ext[kernel32.dll:GetTickCount64]
+mu:u
+z=lit[0]
+eight=lit[8]
+sixteen=lit[16]
+mwq(0,z,1)
+mwq(0,eight,z)
+mwq(0,sixteen,z)
+lit[1]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+twentyfour=lit[24]
+cap=mrq(0,z)
+head=mrq(0,eight)
+ln=mrq(0,sixteen)
+ltc=lt(ln,cap)
+if(ltc)
+  sum=add(head,ln)
+  tail=rem(sum,cap)
+  toff=mul(tail,eight)
+  off=add(twentyfour,toff)
+  mwq(0,off,1)
+  lnn=add(ln,o)
+  mwq(0,sixteen,lnn)
+  ret(o)
+end
+lit[0]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+twentyfour=lit[24]
+cap=mrq(0,z)
+head=mrq(0,eight)
+ln=mrq(0,sixteen)
+ltc=lt(ln,cap)
+if(ltc)
+  hc=add(head,cap)
+  hm1=sub(hc,o)
+  nh=rem(hm1,cap)
+  hoff=mul(nh,eight)
+  off=add(twentyfour,hoff)
+  mwq(0,off,1)
+  mwq(0,eight,nh)
+  lnn=add(ln,o)
+  mwq(0,sixteen,lnn)
+  ret(o)
+end
+lit[0]
+
+m:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+twentyfour=lit[24]
+cap=mrq(0,z)
+head=mrq(0,eight)
+ln=mrq(0,sixteen)
+has=lt(z,ln)
+if(has)
+  hoff=mul(head,eight)
+  off=add(twentyfour,hoff)
+  val=mrq(0,off)
+  h1=add(head,o)
+  nh=rem(h1,cap)
+  mwq(0,eight,nh)
+  lnn=sub(ln,o)
+  mwq(0,sixteen,lnn)
+  ret(val)
+end
+lit[0]
+
+m:u
+sixteen=lit[16]
+mrq(0,sixteen)
+
+mu:u
+z=lit[0]
+eight=lit[8]
+mwq(0,z,1)
+mwq(0,eight,z)
+lit[1]
+
+mu:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+eight=lit[8]
+sixteen=lit[16]
+cap=mrq(0,z)
+ln=mrq(0,eight)
+okc=lt(ln,cap)
+if(okc)
+  ioff=mul(ln,eight)
+  aoff=add(sixteen,ioff)
+  mwq(0,aoff,1)
+  idx=cell(ln)
+  done=cell(z)
+  loop
+    iv=load(idx)
+    dv=load(done)
+    gt0=lt(z,iv)
+    d0=eq(dv,z)
+    gtu=sel(gt0,o,z)
+    d0u=sel(d0,o,z)
+    cu=and(gtu,d0u)
+    c=eq(cu,o)
+    brf(c)
+    im1=sub(iv,o)
+    par=div(im1,two)
+    poff=mul(par,eight)
+    pa=add(sixteen,poff)
+    coff=mul(iv,eight)
+    ca=add(sixteen,coff)
+    pv=mrq(0,pa)
+    cv=mrq(0,ca)
+    sw=lt(pv,cv)
+    if(sw)
+      mwq(0,pa,cv)
+      mwq(0,ca,pv)
+      store(idx,par)
+    else
+      store(done,o)
+    end
+  end
+  lnn=add(ln,o)
+  mwq(0,eight,lnn)
+  ret(o)
+end
+lit[0]
+
+m:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+eight=lit[8]
+sixteen=lit[16]
+ln=mrq(0,eight)
+has=lt(z,ln)
+if(has)
+  top=mrq(0,sixteen)
+  lnn=sub(ln,o)
+  mwq(0,eight,lnn)
+  has2=lt(z,lnn)
+  if(has2)
+    loff=mul(lnn,eight)
+    la=add(sixteen,loff)
+    lv=mrq(0,la)
+    mwq(0,sixteen,lv)
+    idx=cell(z)
+    done=cell(z)
+    loop
+      iv=load(idx)
+      dv=load(done)
+      d0=eq(dv,z)
+      i2=mul(iv,two)
+      lc=add(i2,o)
+      rc=add(lc,o)
+      has_l=lt(lc,lnn)
+      d0u=sel(d0,o,z)
+      hlu=sel(has_l,o,z)
+      cu=and(d0u,hlu)
+      c=eq(cu,o)
+      brf(c)
+      best=cell(iv)
+      ivoff=mul(iv,eight)
+      ba0=add(sixteen,ivoff)
+      bv0=mrq(0,ba0)
+      best_v=cell(bv0)
+      lcoff=mul(lc,eight)
+      lca=add(sixteen,lcoff)
+      lcv=mrq(0,lca)
+      lt_l=lt(bv0,lcv)
+      if(lt_l)
+        store(best,lc)
+        store(best_v,lcv)
+      end
+      has_r=lt(rc,lnn)
+      if(has_r)
+        rcoff=mul(rc,eight)
+        rca=add(sixteen,rcoff)
+        rcv=mrq(0,rca)
+        bvc=load(best_v)
+        lt_r=lt(bvc,rcv)
+        if(lt_r)
+          store(best,rc)
+          store(best_v,rcv)
+        end
+      end
+      bi=load(best)
+      same=eq(bi,iv)
+      if(same)
+        store(done,o)
+      else
+        bva=load(best_v)
+        bioff=mul(bi,eight)
+        ba=add(sixteen,bioff)
+        mwq(0,ba0,bva)
+        mwq(0,ba,bv0)
+        store(idx,bi)
+      end
+    end
+  end
+  ret(top)
+end
+lit[0]
+
+mu:u
+z=lit[0]
+eight=lit[8]
+mwq(0,z,1)
+mwq(0,eight,z)
+lit[1]
+
+muu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+cap=mrq(0,z)
+ln=mrq(0,eight)
+pos=cell(z)
+found=cell(z)
+loop
+  iv=load(pos)
+  fv=load(found)
+  f0=eq(fv,z)
+  lti=lt(iv,ln)
+  f0u=sel(f0,o,z)
+  ltu=sel(lti,o,z)
+  cu=and(f0u,ltu)
+  c=eq(cu,o)
+  brf(c)
+  koff=mul(iv,sixteen)
+  ka=add(sixteen,koff)
+  kv=mrq(0,ka)
+  eqk=eq(kv,1)
+  if(eqk)
+    va=add(ka,eight)
+    mwq(0,va,2)
+    store(found,o)
+    ret(o)
+  end
+  lt_k=lt(kv,1)
+  if(lt_k)
+    inext=add(iv,o)
+    store(pos,inext)
+  else
+    store(found,o)
+  end
+end
+has_room=lt(ln,cap)
+if(has_room)
+  ins_p=load(pos)
+  sh=cell(ln)
+  loop
+    sv=load(sh)
+    gtp=lt(ins_p,sv)
+    brf(gtp)
+    sm1=sub(sv,o)
+    soff=mul(sm1,sixteen)
+    sa=add(sixteen,soff)
+    doff=mul(sv,sixteen)
+    da=add(sixteen,doff)
+    sk=mrq(0,sa)
+    sva=add(sa,eight)
+    sval=mrq(0,sva)
+    mwq(0,da,sk)
+    dva=add(da,eight)
+    mwq(0,dva,sval)
+    store(sh,sm1)
+  end
+  ioff=mul(ins_p,sixteen)
+  ia=add(sixteen,ioff)
+  mwq(0,ia,1)
+  iva=add(ia,eight)
+  mwq(0,iva,2)
+  lnn=add(ln,o)
+  mwq(0,eight,lnn)
+  ret(o)
+end
+lit[0]
+
+mu:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+eight=lit[8]
+sixteen=lit[16]
+ln=mrq(0,eight)
+lo=cell(z)
+hi=cell(ln)
+loop
+  lv=load(lo)
+  hv=load(hi)
+  ok=lt(lv,hv)
+  brf(ok)
+  sum=add(lv,hv)
+  mid=div(sum,two)
+  moff=mul(mid,sixteen)
+  ma=add(sixteen,moff)
+  mk=mrq(0,ma)
+  eqk=eq(mk,1)
+  if(eqk)
+    va=add(ma,eight)
+    v=mrq(0,va)
+    ret(v)
+  end
+  ltk=lt(mk,1)
+  if(ltk)
+    nl=add(mid,o)
+    store(lo,nl)
+  else
+    store(hi,mid)
+  end
+end
+lit[0]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+mwq(0,z,1)
+mwq(0,eight,z)
+i=cell(z)
+loop
+  iv=load(i)
+  ok=lt(iv,1)
+  brf(ok)
+  ioff=mul(iv,sixteen)
+  ia=add(sixteen,ioff)
+  mwq(0,ia,z)
+  inext=add(iv,o)
+  store(i,inext)
+end
+lit[1]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+cap=mrq(0,z)
+ln=mrq(0,eight)
+start=rem(1,cap)
+step=cell(z)
+loop
+  st=load(step)
+  ok=lt(st,cap)
+  brf(ok)
+  sidx=add(start,st)
+  idx=rem(sidx,cap)
+  ioff=mul(idx,sixteen)
+  ia=add(sixteen,ioff)
+  used=mrq(0,ia)
+  is_empty=eq(used,z)
+  if(is_empty)
+    mwq(0,ia,o)
+    ka=add(ia,eight)
+    mwq(0,ka,1)
+    lnn=add(ln,o)
+    mwq(0,eight,lnn)
+    ret(o)
+  end
+  ka2=add(ia,eight)
+  kv=mrq(0,ka2)
+  dup=eq(kv,1)
+  if(dup)
+    ret(z)
+  end
+  stn=add(st,o)
+  store(step,stn)
+end
+lit[0]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+sixteen=lit[16]
+cap=mrq(0,z)
+start=rem(1,cap)
+step=cell(z)
+loop
+  st=load(step)
+  ok=lt(st,cap)
+  brf(ok)
+  sidx=add(start,st)
+  idx=rem(sidx,cap)
+  ioff=mul(idx,sixteen)
+  ia=add(sixteen,ioff)
+  used=mrq(0,ia)
+  is_empty=eq(used,z)
+  if(is_empty)
+    ret(z)
+  end
+  ka=add(ia,eight)
+  kv=mrq(0,ka)
+  hit=eq(kv,1)
+  if(hit)
+    ret(o)
+  end
+  stn=add(st,o)
+  store(step,stn)
+end
+lit[0]
+
+m:u
+eight=lit[8]
+mrq(0,eight)
+
+m:u
+z=lit[0]
+eight=lit[8]
+mwq(0,z,z)
+mwq(0,eight,z)
+lit[1]
+
+mu:u
+z=lit[0]
+o=lit[1]
+eight=lit[8]
+fl=mrq(0,z)
+is0=eq(fl,z)
+if(is0)
+  mwq(0,z,o)
+  mwq(0,eight,1)
+end
+mrq(0,eight)
+
+:u
+xcall(0)

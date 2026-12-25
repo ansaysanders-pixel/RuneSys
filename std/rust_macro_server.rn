@@ -1,0 +1,1 @@
+r4 cap[ffi] uuuu:u lit[0] lit[1] lit[8] cell4 cell4 loop load7 lt91 brf(10) mul96 add0(11) prq(12) mul(13)2 add(14)3 load8 add(16)(15) store8(17) add95 store7(19) end load8 ret(21) lit[0] uuu:u lit[8] lit[16] pwq01 add03 pwq62 ret4 lit[0] u:u lit[8] prq0 add01 prq3 add24 ret5 lit[0]

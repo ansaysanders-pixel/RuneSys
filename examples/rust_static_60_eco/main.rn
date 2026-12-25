@@ -1,0 +1,70 @@
+r4 named cap[ffi] ext[rust:rs_log_level_order,rs_lazy_static_add,rs_pm2_token_count,rs_quote_ident_tokens_len,rs_unicode_width_str,rs_itoa_digit_len,rs_semver_matches,rs_memchr_find,rs_ryu_f64_len,rs_aho_count_matches]
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+eight=lit[8]
+nine=lit[9]
+ten=lit[10]
+acc=cell(z)
+
+lv=xcall(0)
+lv_ok=eq(lv,three)
+if(lv_ok) s0=load(acc) a0=add(s0,four) store(acc,a0) end
+
+ls=xcall(1,ten)
+ls_exp=lit[22]
+ls_ok=eq(ls,ls_exp)
+if(ls_ok) s1=load(acc) a1=add(s1,four) store(acc,a1) end
+
+ts=bytes[666e20612829207b7d]
+tsp=sptr(ts)
+pm=xcall(2,tsp,nine)
+pm_ok=eq(pm,four)
+if(pm_ok) s2=load(acc) a2=add(s2,four) store(acc,a2) end
+
+id=bytes[6869]
+idp=sptr(id)
+qt=xcall(3,idp,two)
+qt_ok=lt(eight,qt)
+if(qt_ok) s3=load(acc) a3=add(s3,four) store(acc,a3) end
+
+rn=bytes[72756e65]
+rnp=sptr(rn)
+uw=xcall(4,rnp,four)
+uw_ok=eq(uw,four)
+if(uw_ok) s4=load(acc) a4=add(s4,four) store(acc,a4) end
+
+big=lit[12345]
+it=xcall(5,big)
+it_ok=eq(it,five)
+if(it_ok) s5=load(acc) a5=add(s5,four) store(acc,a5) end
+
+req=bytes[5e312e32]
+ver=bytes[312e352e30]
+reqp=sptr(req)
+verp=sptr(ver)
+sv=xcall(6,reqp,four,verp,five)
+sv_ok=eq(sv,one)
+if(sv_ok) s6=load(acc) a6=add(s6,four) store(acc,a6) end
+
+ch_e=lit[101]
+mc=xcall(7,ch_e,rnp,four)
+mc_ok=eq(mc,four)
+if(mc_ok) s7=load(acc) a7=add(s7,four) store(acc,a7) end
+
+n42=lit[42]
+ry=xcall(8,n42)
+ry_ok=lt(one,ry)
+if(ry_ok) s8=load(acc) a8=add(s8,five) store(acc,a8) end
+
+both=bytes[72756e652b72757374]
+bp=sptr(both)
+ac=xcall(9,bp,nine)
+ac_ok=eq(ac,two)
+if(ac_ok) s9=load(acc) a9=add(s9,five) store(acc,a9) end
+
+load(acc)

@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k47=lit[47] k92=lit[92]
+  e1=eq(0,k47) e2=eq(0,k92)
+  u1=sel(e1,one,z) u2=sel(e2,one,z)
+  r=or(u1,u2)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k260=lit[260]
+  pos=lt(z,0) ok2=lt(0,k260)
+  u1=sel(pos,one,z) u2=sel(ok2,one,z)
+  r=and(u1,u2)
+  ret(r)
+  lit[0]

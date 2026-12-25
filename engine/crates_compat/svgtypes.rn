@@ -1,0 +1,56 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k65=lit[65] k91=lit[91] k97=lit[97] k123=lit[123]
+  ci=cell(z) cc=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    l1=lt(b,k65) g1=not(l1) t1=lt(b,k91) u1a=sel(g1,one,z) u1b=sel(t1,one,z) up=and(u1a,u1b)
+    l2=lt(b,k97) g2=not(l2) t2=lt(b,k123) u2a=sel(g2,one,z) u2b=sel(t2,one,z) lo=and(u2a,u2b)
+    al_u=or(up,lo) is_al=eq(al_u,one)
+    if(is_al)
+      cur=load(cc) nc=add(cur,one) store(cc,nc)
+    end
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cc)
+  ret(out)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k4=lit[4] k6=lit[6] k48=lit[48] k58=lit[58] k65=lit[65] k71=lit[71] k97=lit[97] k55=lit[55] k87=lit[87]
+  ci=cell(z) cacc=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,k6)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    isd=lt(b,k58)
+    isu=lt(b,k71)
+    d1=sub(b,k48)
+    d2=sub(b,k55)
+    d3=sub(b,k87)
+    v23=sel(isu,d2,d3)
+    nib=sel(isd,d1,v23)
+    acc=load(cacc)
+    a1=shl(acc,k4) a2=or(a1,nib)
+    store(cacc,a2)
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cacc)
+  ret(out)
+  lit[0]
+:u
+  p=bytes[4d302030204c3130203130205a] pp=sptr(p) pl=len(p)
+  c=bytes[313233346162] cp=sptr(c)
+  nc=call(0,pp,pl)
+  rgb=call(1,cp)
+  k3=lit[3] ergb=lit[1193131] one=lit[1] z=lit[0]
+  ok1=eq(nc,k3) ok2=eq(rgb,ergb)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z)
+  a=and(u1,u2) all=eq(a,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

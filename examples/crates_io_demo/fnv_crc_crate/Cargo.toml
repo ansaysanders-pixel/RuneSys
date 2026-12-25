@@ -1,0 +1,10 @@
+[package]
+name = "fnv-crc-crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "fnv_crc_crate"
+path = "src/lib.rs"
+
+[dependencies]

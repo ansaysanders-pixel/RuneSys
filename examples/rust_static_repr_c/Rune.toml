@@ -1,0 +1,12 @@
+[package]
+name = "rust_static_repr_c"
+entry = "src/main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+sha2 = "=0.10.9"
+
+[rust-bridge]
+presets = ["sha2"]
+source = "rust/bridge.rs"
+bindings = "examples/rust_static_repr_c/deps/repr_c_bridge.rn"

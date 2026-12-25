@@ -1,0 +1,8 @@
+[package]
+name = "btreemap_heap_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "btreemap_heap_crate"
+path = "src/lib.rs"

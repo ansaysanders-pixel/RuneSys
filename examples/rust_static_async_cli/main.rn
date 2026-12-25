@@ -1,0 +1,37 @@
+r4 named cap[ffi]
+const[BASE_W=2+3*4]
+const[HALF_MASK=1<<4]
+struct[C:AppCfg:port:2,workers:1,weight:8]
+use[examples/rust_static_async_cli/deps/async_cli_rs.rn]
+:u
+  z=lit[0]
+  one=lit[1]
+  k6=lit[6]
+  k4=lit[4]
+  k10=lit[10]
+  k16=lit[16]
+
+  arg=bytes[2d2d706f7274203138]
+  argp=sptr(arg)
+  argl=len(arg)
+  port=mcall(0,2,argp,argl)
+
+  tok=mcall(0,0,k6,k4)
+  tok_ok=eq(tok,k10)
+
+  req_ok=mcall(0,1)
+  hm=const(HALF_MASK)
+  hm_ok=eq(hm,k16)
+
+  sz=ssize(AppCfg)
+  let[buf:?]=mnew(sz)
+  msetlen(buf,sz)
+  p=mptr(buf)
+  bw=const(BASE_W)
+  sset(AppCfg,port,p,port)
+  sset(AppCfg,workers,p,req_ok)
+  sset(AppCfg,weight,p,bw)
+
+  score=mcall(0,3,p)
+  r1=sel(tok_ok,score,z)
+  sel(hm_ok,r1,z)

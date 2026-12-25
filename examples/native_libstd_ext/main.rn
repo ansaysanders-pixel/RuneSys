@@ -1,0 +1,100 @@
+r4 named cap[ffi] use[lib/std_ext.rn]
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+seven=lit[7]
+eight=lit[8]
+nine=lit[9]
+ten=lit[10]
+sixteen=lit[16]
+twenty=lit[20]
+thirty=lit[30]
+sz56=lit[56]
+sz80=lit[80]
+sz144=lit[144]
+acc=cell(z)
+
+dq=mnew(sz56)
+msetlen(dq,sz56)
+di=mcall(0,0,dq,four)
+d1=mcall(0,1,dq,ten)
+d2=mcall(0,1,dq,twenty)
+d3=mcall(0,2,dq,five)
+p1=mcall(0,3,dq)
+p2=mcall(0,3,dq)
+dl=mcall(0,4,dq)
+mfree(dq)
+dq_ok1=eq(p1,five)
+dq_ok2=eq(p2,ten)
+dq_ok3=eq(dl,one)
+if(dq_ok1) s0=load(acc) a0=add(s0,three) store(acc,a0) end
+if(dq_ok2) s1=load(acc) a1=add(s1,two) store(acc,a1) end
+if(dq_ok3) s2=load(acc) a2=add(s2,two) store(acc,a2) end
+
+hp=mnew(sz80)
+msetlen(hp,sz80)
+hi=mcall(0,5,hp,eight)
+hp1=mcall(0,6,hp,ten)
+hp2=mcall(0,6,hp,thirty)
+hp3=mcall(0,6,hp,twenty)
+hm1=mcall(0,7,hp)
+hm2=mcall(0,7,hp)
+mfree(hp)
+hp_ok1=eq(hm1,thirty)
+hp_ok2=eq(hm2,twenty)
+if(hp_ok1) s3=load(acc) a3=add(s3,four) store(acc,a3) end
+if(hp_ok2) s4=load(acc) a4=add(s4,three) store(acc,a4) end
+
+bt=mnew(sz144)
+msetlen(bt,sz144)
+bi=mcall(0,8,bt,eight)
+b1=mcall(0,9,bt,thirty,three)
+b2=mcall(0,9,bt,ten,one)
+b3=mcall(0,9,bt,twenty,two)
+b4=mcall(0,9,bt,twenty,nine)
+gv1=mcall(0,10,bt,ten)
+gv2=mcall(0,10,bt,twenty)
+gv3=mcall(0,10,bt,thirty)
+mfree(bt)
+bt_ok1=eq(gv1,one)
+bt_ok2=eq(gv2,nine)
+bt_ok3=eq(gv3,three)
+if(bt_ok1) s5=load(acc) a5=add(s5,two) store(acc,a5) end
+if(bt_ok2) s6=load(acc) a6=add(s6,three) store(acc,a6) end
+if(bt_ok3) s7=load(acc) a7=add(s7,two) store(acc,a7) end
+
+hs=mnew(sz144)
+msetlen(hs,sz144)
+hsi=mcall(0,11,hs,eight)
+h1=mcall(0,12,hs,five)
+h2=mcall(0,12,hs,ten)
+h3=mcall(0,12,hs,five)
+hc1=mcall(0,13,hs,ten)
+hc2=mcall(0,13,hs,seven)
+hl=mcall(0,14,hs)
+mfree(hs)
+hs_ok1=eq(hl,two)
+hs_ok2=eq(hc1,one)
+hs_ok3=eq(hc2,z)
+if(hs_ok1) s8=load(acc) a8=add(s8,three) store(acc,a8) end
+if(hs_ok2) s9=load(acc) a9=add(s9,two) store(acc,a9) end
+if(hs_ok3) s10=load(acc) a10=add(s10,two) store(acc,a10) end
+
+ol=mnew(sixteen)
+msetlen(ol,sixteen)
+oli=mcall(0,15,ol)
+ov1=mcall(0,16,ol,seven)
+ov2=mcall(0,16,ol,twenty)
+mfree(ol)
+ol_ok=eq(ov2,seven)
+if(ol_ok) s11=load(acc) a11=add(s11,seven) store(acc,a11) end
+
+ts=mcall(0,17)
+ts_ok=lt(z,ts)
+if(ts_ok) s12=load(acc) a12=add(s12,seven) store(acc,a12) end
+
+load(acc)

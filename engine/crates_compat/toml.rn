@@ -1,0 +1,203 @@
+r4 named cap[ffi]
+uuuu:u
+  l0=lit[0] l1=lit[1] l9=lit[9] l10=lit[10] l13=lit[13] l32=lit[32] l35=lit[35] l91=lit[91] l93=lit[93]
+  ic=cell(l0)
+  loop
+    ii=load(ic) igo=lt(ii,1) brf(igo)
+    loop
+      wi=load(ic) wgo=lt(wi,1) brf(wgo)
+      wp=add(0,wi) wb=prb(wp)
+      isp=eq(wb,l32) ist=eq(wb,l9)
+      sp_u=sel(isp,l1,l0) tb_u=sel(ist,l1,l0) ws_u=or(sp_u,tb_u) isws=eq(ws_u,l1)
+      brf(isws)
+      nwi=add(wi,l1) store(ic,nwi)
+    end
+    ci=load(ic) cgo=lt(ci,1) brf(cgo)
+    cp=add(0,ci) cb=prb(cp)
+    islb=eq(cb,l91)
+    if(islb)
+      s0=add(ci,l1) s1=add(s0,3)
+      fits=lt(s1,1)
+      if(fits)
+        rp=add(0,s1) rb=prb(rp) isrb=eq(rb,l93)
+        if(isrb)
+          mc=cell(l0) okc=cell(l1)
+          loop
+            mi=load(mc) mgo=lt(mi,3) brf(mgo)
+            a_off=add(s0,mi) ap=add(0,a_off) ab=prb(ap)
+            bp=add(2,mi) bb=prb(bp)
+            eqm=eq(ab,bb) neqm=not(eqm)
+            if(neqm) store(okc,l0) end
+            nmi=add(mi,l1) store(mc,nmi)
+          end
+          okv=load(okc) isok=eq(okv,l1)
+          if(isok) ret(l1) end
+        end
+      end
+    end
+    loop
+      ei=load(ic) ego=lt(ei,1) brf(ego)
+      ep=add(0,ei) eb=prb(ep)
+      nei=add(ei,l1) store(ic,nei)
+      isnl=eq(eb,l10) notnl=not(isnl) brf(notnl)
+    end
+  end
+  ret(l0)
+  lit[0]
+uuuuu:u
+  l0=lit[0] l1=lit[1] l9=lit[9] l10=lit[10] l13=lit[13] l32=lit[32] l48=lit[48] l57=lit[57] l61=lit[61]
+  ic=cell(l0)
+  loop
+    ii=load(ic) igo=lt(ii,1) brf(igo)
+    loop
+      wi=load(ic) wgo=lt(wi,1) brf(wgo)
+      wp=add(0,wi) wb=prb(wp)
+      isp=eq(wb,l32) ist=eq(wb,l9)
+      sp_u=sel(isp,l1,l0) tb_u=sel(ist,l1,l0) ws_u=or(sp_u,tb_u) isws=eq(ws_u,l1)
+      brf(isws)
+      nwi=add(wi,l1) store(ic,nwi)
+    end
+    ci=load(ic) cgo=lt(ci,1) brf(cgo)
+    kend=add(ci,3)
+    kfits=lt(kend,1)
+    if(kfits)
+      mc=cell(l0) okc=cell(l1)
+      loop
+        mi=load(mc) mgo=lt(mi,3) brf(mgo)
+        a_off=add(ci,mi) ap=add(0,a_off) ab=prb(ap)
+        bp=add(2,mi) bb=prb(bp)
+        eqm=eq(ab,bb) neqm=not(eqm)
+        if(neqm) store(okc,l0) end
+        nmi=add(mi,l1) store(mc,nmi)
+      end
+      okv=load(okc) isok=eq(okv,l1)
+      if(isok)
+        vc=cell(kend)
+        loop
+          vi=load(vc) vgo=lt(vi,1) brf(vgo)
+          vp=add(0,vi) vb=prb(vp)
+          isp2=eq(vb,l32) ist2=eq(vb,l9)
+          s2u=sel(isp2,l1,l0) t2u=sel(ist2,l1,l0) w2u=or(s2u,t2u) isw2=eq(w2u,l1)
+          brf(isw2)
+          nvi=add(vi,l1) store(vc,nvi)
+        end
+        eqi=load(vc) eqgo=lt(eqi,1)
+        if(eqgo)
+          eqp=add(0,eqi) eqb=prb(eqp) iseq=eq(eqb,l61)
+          if(iseq)
+            nvc=add(eqi,l1) store(vc,nvc)
+            loop
+              vi2=load(vc) vgo2=lt(vi2,1) brf(vgo2)
+              vp2=add(0,vi2) vb2=prb(vp2)
+              isp3=eq(vb2,l32) ist3=eq(vb2,l9)
+              s3u=sel(isp3,l1,l0) t3u=sel(ist3,l1,l0) w3u=or(s3u,t3u) isw3=eq(w3u,l1)
+              brf(isw3)
+              nvi2=add(vi2,l1) store(vc,nvi2)
+            end
+            acc=cell(l0) got=cell(l0)
+            loop
+              di=load(vc) dgo=lt(di,1) brf(dgo)
+              dp=add(0,di) db=prb(dp)
+              lt0=lt(db,l48) gt9=lt(l57,db)
+              l0u=sel(lt0,l1,l0) g9u=sel(gt9,l1,l0) badu=or(l0u,g9u) isdig=eq(badu,l0)
+              brf(isdig)
+              dig=sub(db,l48) av=load(acc) av10=mul(av,l10) nav=add(av10,dig)
+              store(acc,nav) store(got,l1)
+              ndi=add(di,l1) store(vc,ndi)
+            end
+            gv=load(got) isg=eq(gv,l1)
+            if(isg) rv=load(acc) ret(rv) end
+          end
+        end
+      end
+    end
+    loop
+      ei=load(ic) ego=lt(ei,1) brf(ego)
+      ep=add(0,ei) eb=prb(ep)
+      nei=add(ei,l1) store(ic,nei)
+      isnl=eq(eb,l10) notnl=not(isnl) brf(notnl)
+    end
+  end
+  ret(4)
+  lit[0]
+uuuuu:u
+  l0=lit[0] l1=lit[1] l9=lit[9] l10=lit[10] l32=lit[32] l34=lit[34] l61=lit[61]
+  ic=cell(l0)
+  loop
+    ii=load(ic) igo=lt(ii,1) brf(igo)
+    loop
+      wi=load(ic) wgo=lt(wi,1) brf(wgo)
+      wp=add(0,wi) wb=prb(wp)
+      isp=eq(wb,l32) ist=eq(wb,l9)
+      sp_u=sel(isp,l1,l0) tb_u=sel(ist,l1,l0) ws_u=or(sp_u,tb_u) isws=eq(ws_u,l1)
+      brf(isws)
+      nwi=add(wi,l1) store(ic,nwi)
+    end
+    ci=load(ic) cgo=lt(ci,1) brf(cgo)
+    kend=add(ci,3)
+    kfits=lt(kend,1)
+    if(kfits)
+      mc=cell(l0) okc=cell(l1)
+      loop
+        mi=load(mc) mgo=lt(mi,3) brf(mgo)
+        a_off=add(ci,mi) ap=add(0,a_off) ab=prb(ap)
+        bp=add(2,mi) bb=prb(bp)
+        eqm=eq(ab,bb) neqm=not(eqm)
+        if(neqm) store(okc,l0) end
+        nmi=add(mi,l1) store(mc,nmi)
+      end
+      okv=load(okc) isok=eq(okv,l1)
+      if(isok)
+        vc=cell(kend)
+        loop
+          vi=load(vc) vgo=lt(vi,1) brf(vgo)
+          vp=add(0,vi) vb=prb(vp)
+          isp2=eq(vb,l32) ist2=eq(vb,l9)
+          s2u=sel(isp2,l1,l0) t2u=sel(ist2,l1,l0) w2u=or(s2u,t2u) isw2=eq(w2u,l1)
+          brf(isw2)
+          nvi=add(vi,l1) store(vc,nvi)
+        end
+        eqi=load(vc) eqgo=lt(eqi,1)
+        if(eqgo)
+          eqp=add(0,eqi) eqb=prb(eqp) iseq=eq(eqb,l61)
+          if(iseq)
+            nvc=add(eqi,l1) store(vc,nvc)
+            loop
+              vi2=load(vc) vgo2=lt(vi2,1) brf(vgo2)
+              vp2=add(0,vi2) vb2=prb(vp2)
+              isp3=eq(vb2,l32) ist3=eq(vb2,l9)
+              s3u=sel(isp3,l1,l0) t3u=sel(ist3,l1,l0) w3u=or(s3u,t3u) isw3=eq(w3u,l1)
+              brf(isw3)
+              nvi2=add(vi2,l1) store(vc,nvi2)
+            end
+            qi=load(vc) qgo=lt(qi,1)
+            if(qgo)
+              qp=add(0,qi) qb=prb(qp) isq=eq(qb,l34)
+              if(isq)
+                nqi=add(qi,l1) store(vc,nqi)
+                oc=cell(l0)
+                loop
+                  si=load(vc) sgo=lt(si,1) brf(sgo)
+                  sp=add(0,si) sb=prb(sp)
+                  isend=eq(sb,l34) notend=not(isend) brf(notend)
+                  ov=load(oc) op=add(4,ov) pwb(op,sb)
+                  nov=add(ov,l1) store(oc,nov)
+                  nsi=add(si,l1) store(vc,nsi)
+                end
+                ol=load(oc) ret(ol)
+              end
+            end
+          end
+        end
+      end
+    end
+    loop
+      ei=load(ic) ego=lt(ei,1) brf(ego)
+      ep=add(0,ei) eb=prb(ep)
+      nei=add(ei,l1) store(ic,nei)
+      isnl=eq(eb,l10) notnl=not(isnl) brf(notnl)
+    end
+  end
+  ret(l0)
+  lit[0]
+:u lit[0]

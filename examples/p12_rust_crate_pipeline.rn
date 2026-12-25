@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[std/rust_abi_mangle.rn] use[std/rust_libstd_core.rn] use[std/rust_frontend.rn] use[std/cargo_manifest.rn]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k16=lit[16] k24=lit[24] k32=lit[32] sz=lit[512]
+  fspec=mnew(sz) fsp=mptr(fspec)
+  foff=mnew(sz) fop=mptr(foff)
+  pwq(fsp,one) p0a=add(fsp,k8) pwq(p0a,one)
+  p1s=add(fsp,k16) pwq(p1s,k8) p1a=add(fsp,k24) pwq(p1a,k8)
+  p2s=add(fsp,k32) pwq(p2s,k4) k40=lit[40] p2a=add(fsp,k40) pwq(p2a,k4)
+  struct_sz=mcall(0,1,fsp,k3,fop)
+  off1_p=add(fop,k8) off1=prq(off1_p)
+  off2_p=add(fop,k16) off2=prq(off2_p)
+  abi_ok1=eq(struct_sz,k24) abi_ok2=eq(off1,k8) abi_ok3=eq(off2,k16)
+  mbuf=mnew(sz) mp=mptr(mbuf)
+  cr_s=bytes[64656d6f] fn_s=bytes[616464]
+  cr_p=sptr(cr_s) fn_p=sptr(fn_s)
+  mlen_m=mcall(0,2,mp,cr_p,k4,fn_p,k3)
+  k13=lit[13] m_ok1=eq(mlen_m,k13)
+  b0=prb(mp) k95=lit[95] m_ok2=eq(b0,k95)
+  k12=lit[12] mp_e=add(mp,k12) be=prb(mp_e) k69=lit[69] m_ok3=eq(be,k69)
+  vdata=mnew(sz) vdp=mptr(vdata)
+  vhdr=mnew(sz) vhp=mptr(vhdr)
+  pwq(vhp,vdp) vp_len=add(vhp,k8) pwq(vp_len,z) vp_cap=add(vhp,k16) pwq(vp_cap,k16)
+  k10=lit[10] k11=lit[11]
+  mcall(1,0,vhp,k10) mcall(1,0,vhp,k11)
+  vg0=mcall(1,1,vhp,z) vpop=mcall(1,2,vhp)
+  vec_ok=eq(vpop,k11)
+  hdata=mnew(sz) hdp=mptr(hdata)
+  hhdr=mnew(sz) hhp=mptr(hhdr)
+  pwq(hhp,k16) hp_b=add(hhp,k8) pwq(hp_b,hdp)
+  k77=lit[77]
+  mcall(1,3,hhp,k77,k11)
+  hgot=mcall(1,4,hhp,k77)
+  hm_ok=eq(hgot,k11)
+  opt_v=mcall(1,5,one,k10,z)
+  opt_ok=eq(opt_v,k10)
+  toml=bytes[76657273696f6e3d22312e342e3222]
+  tp=sptr(toml) tlen=len(toml)
+  vout=mnew(sz) vop=mptr(vout)
+  nparts=mcall(3,0,tp,tlen,vop)
+  maj=prq(vop) p_min=add(vop,k8) min=prq(p_min) p_pat=add(vop,k16) pat=prq(p_pat)
+  tom_ok1=eq(nparts,k3) tom_ok2=eq(maj,one) tom_ok3=eq(min,k4) tom_ok4=eq(pat,k2)
+  rs_src=bytes[666e20636f6d7075746528612c62297b28612b62292a327d]
+  rsp=sptr(rs_src) rslen=len(rs_src)
+  rs_val=mcall(2,1,rsp,rslen,vg0,hgot)
+  r0=sel(abi_ok1,rs_val,one)
+  r1=sel(abi_ok2,r0,one) r2=sel(abi_ok3,r1,one)
+  r3=sel(m_ok1,r2,one) r4=sel(m_ok2,r3,one) r5=sel(m_ok3,r4,one)
+  r6=sel(vec_ok,r5,one) r7=sel(hm_ok,r6,one) r8=sel(opt_ok,r7,one)
+  r9=sel(tom_ok1,r8,one) r10=sel(tom_ok2,r9,one) r11=sel(tom_ok3,r10,one) r12=sel(tom_ok4,r11,one)
+  mfree(fspec) mfree(foff) mfree(mbuf) mfree(vdata) mfree(vhdr) mfree(hdata) mfree(hhdr) mfree(vout)
+  ret(r12)
+  lit[0]

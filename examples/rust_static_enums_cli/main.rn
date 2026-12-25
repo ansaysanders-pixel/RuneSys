@@ -1,0 +1,82 @@
+r4 named cap[ffi] ext[rust:rs_thiserror_check_code,rs_tracing_span_add,rs_futures_join_add,rs_rational_add_numer,rs_dirs_home_len,rs_syn_parse_ident_len,rs_itertools_unique_sum,rn_wrap_enum_Event_tag,rn_wrap_enum_Event_free,rn_wrap_Event_make_pair,rn_wrap_Event_payload_sum,rn_wrap_classify_status,rn_wrap_status_score,rn_wrap_combine_pair_u32_u64]
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+ten=lit[10]
+twelve=lit[12]
+sixteen=lit[16]
+twenty=lit[20]
+twentyfour=lit[24]
+acc=cell(z)
+
+te=xcall(0,z)
+te_ok=eq(te,four)
+if(te_ok) s1=load(acc) a1=add(s1,four) store(acc,a1) end
+
+tr=xcall(1,ten,twelve)
+tr_exp=lit[22]
+tr_ok=eq(tr,tr_exp)
+if(tr_ok) s2=load(acc) a2=add(s2,four) store(acc,a2) end
+
+fu=xcall(2,seven,ten)
+fu_exp=lit[17]
+fu_ok=eq(fu,fu_exp)
+if(fu_ok) s3=load(acc) a3=add(s3,four) store(acc,a3) end
+
+nr=xcall(3,one,two,one,three)
+nr_ok=eq(nr,five)
+if(nr_ok) s4=load(acc) a4=add(s4,four) store(acc,a4) end
+
+dh=xcall(4)
+dh_ok=lt(z,dh)
+if(dh_ok) s5=load(acc) a5=add(s5,four) store(acc,a5) end
+
+id_s=bytes[72756e655f6964]
+id_p=sptr(id_s)
+sy=xcall(5,id_p,seven)
+sy_ok=eq(sy,seven)
+if(sy_ok) s6=load(acc) a6=add(s6,four) store(acc,a6) end
+
+arr=mnew(twentyfour)
+msetlen(arr,twentyfour)
+mwq(arr,z,two)
+mwq(arr,eight,five)
+mwq(arr,sixteen,two)
+ap=mptr(arr)
+it=xcall(6,ap,three)
+it_ok=eq(it,seven)
+if(it_ok) s7=load(acc) a7=add(s7,four) store(acc,a7) end
+mfree(arr)
+
+ev=xcall(9,three,four)
+etag=xcall(7,ev)
+etag_ok=eq(etag,two)
+esum=xcall(10,ev)
+esum_ok=eq(esum,seven)
+efr=xcall(8,ev)
+efr_ok=eq(efr,one)
+if(etag_ok) s8=load(acc) a8=add(s8,two) store(acc,a8) end
+if(esum_ok) s9=load(acc) a9=add(s9,two) store(acc,a9) end
+if(efr_ok) s10=load(acc) a10=add(s10,two) store(acc,a10) end
+
+st=xcall(11,five)
+st_ok=eq(st,one)
+ssc=xcall(12,st)
+ssc_ok=eq(ssc,three)
+if(st_ok) s11=load(acc) a11=add(s11,two) store(acc,a11) end
+if(ssc_ok) s12=load(acc) a12=add(s12,two) store(acc,a12) end
+
+lbl=bytes[6f6b]
+lp=sptr(lbl)
+cp=xcall(13,lp,two,six,twelve)
+cp_ok=eq(cp,twenty)
+if(cp_ok) s13=load(acc) a13=add(s13,four) store(acc,a13) end
+
+load(acc)

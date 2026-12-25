@@ -1,0 +1,21 @@
+[package]
+name = "rune_enums_cli"
+entry = "main.rn"
+capabilities = "ffi"
+opt = false
+
+[rust-crates]
+thiserror = "2"
+tracing = "0.1"
+futures = "0.3"
+num-rational = "0.4"
+dirs = "6"
+syn = "2"
+itertools = "0.14"
+
+[rust-bridge]
+presets = ["thiserror", "tracing", "futures", "num_rational", "dirs", "syn", "itertools"]
+auto_wrap = "plain_rust"
+auto_wrap_enum = ["Status", "Event"]
+auto_wrap_inst = ["combine_pair<u32, u64>"]
+bindings = "build/rust_enums_cli_bindings.rn"

@@ -1,0 +1,48 @@
+r4 named cap[ffi] struct[C:Packet:tag:1,val:8,flags:2] use[examples/rust_static_repr_c/deps/repr_c_bridge.rn]
+:u
+  sz=ssize(Packet)
+  let[pkt_buf:?]=mnew(sz)
+  msetlen(pkt_buf,sz)
+  p=mptr(pkt_buf)
+  v_tag=lit[7]
+  v_val=lit[100]
+  v_flg=lit[3]
+  sset(Packet,tag,p,v_tag)
+  sset(Packet,val,p,v_val)
+  sset(Packet,flags,p,v_flg)
+
+  ok=mcall(0,1,p,sz)
+  z=lit[0]
+  one=lit[1]
+  t_ok=eq(ok,one)
+  bad_ok=not(t_ok)
+  let[bad_f:?]=not(t_ok)
+
+  new_tag=sget(Packet,tag,p)
+  new_val=sget(Packet,val,p)
+  new_flg=sget(Packet,flags,p)
+  v9=lit[9]
+  tag_ok=eq(new_tag,v9)
+
+  abc=bytes[616263]
+  abcp=sptr(abc)
+  len3=lit[3]
+  hsz=lit[32]
+  let[hbuf:?]=mnew(hsz)
+  msetlen(hbuf,hsz)
+  hp=mptr(hbuf)
+  hlen=mcall(0,0,abcp,len3,hp)
+  hb0=mget(hbuf,z)
+  exp_ba=lit[186]
+  h_ok=eq(hb0,exp_ba)
+  hl_ok=eq(hlen,hsz)
+
+  sum=add(new_val,new_flg)
+  p1=sel(bad_f,v_val,z)
+  p2=sel(tag_ok,z,one)
+  p3=sel(h_ok,z,one)
+  p4=sel(hl_ok,z,one)
+  pa=add(p1,p2)
+  pb=add(p3,p4)
+  pt=add(pa,pb)
+  sub(sum,pt)

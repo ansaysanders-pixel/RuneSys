@@ -1,0 +1,7 @@
+mod app
+use slice_trait_match_crate
+
+fn 0(){
+  u0=call(slice_trait_match_crate.slice_trait_match_demo)
+  ret(u0)
+}

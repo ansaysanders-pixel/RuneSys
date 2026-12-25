@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:deque_append_strict_crate]
+:u
+  l42=lit[42] k110=lit[110] k148=lit[148]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(deque_append_strict_crate::deque_append_v27_test)
+  ok1=eq(r1,k110)
+
+  r2=crate_call(deque_append_strict_crate::strict_math_v27_test)
+  ok2=eq(r2,k148)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

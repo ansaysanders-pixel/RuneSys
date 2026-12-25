@@ -1,0 +1,19 @@
+[package]
+name = "rust_static_full_eco"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+rusqlite = { version = "0.35", features = ["bundled"] }
+flate2 = "1"
+base64 = "0.22"
+hex = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+aes-gcm = "0.10"
+
+[rust-bridge]
+presets = ["rusqlite", "flate2", "base64", "hex", "chrono", "aes_gcm"]
+auto_wrap = "plain_rust"
+auto_wrap_inst = ["scale_sum<u64>"]
+auto_repr_c = true
+bindings = "examples/rust_static_full_eco/deps/full_eco_rs.rn"

@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k4=lit[4] k6=lit[6] k8=lit[8] k16=lit[16]
+  k32=lit[32] k64=lit[64] k100=lit[100] k256=lit[256]
+  a0=call(@gdk_sys::gdks_win_ok,k64)
+  a1=call(@gdk_sys::gdks_mask_ok,k16)
+  b0=call(@gdkwayland_sys::gdkwl_disp_ok,k32)
+  b1=call(@gdkwayland_sys::gdkwl_surf_ok,k16)
+  c0=call(@gdkx11::gdkx_xid_ok,k256)
+  c1=call(@gdkx11::gdkx_scr_ok,k2)
+  d0=call(@gdkx11_sys::gdkxs_atom_ok,k64)
+  d1=call(@gdkx11_sys::gdkxs_vis_ok,k32)
+  e0=call(@gio_sys::gios_app_ok,k8)
+  e1=call(@gio_sys::gios_flag_ok,k4)
+  f0=call(@gl_generator::glg_api_ok,k2)
+  f1=call(@gl_generator::glg_ver_ok,k4,k6)
+  g0=call(@glib_macros::glbm_prop_ok,k8)
+  g1=call(@glib_macros::glbm_sig_ok,k4)
+  h0=call(@glib_sys::glbs_type_ok,k16)
+  h1=call(@glib_sys::glbs_prio_ok,k100)
+  i0=call(@glutin_wgl_sys::wgl_fmt_ok,k32)
+  i1=call(@glutin_wgl_sys::wgl_ctx_ok,k64)
+  j0=call(@gobject_sys::gobj_gtype_ok,k64)
+  j1=call(@gobject_sys::gobj_ref_ok,one)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

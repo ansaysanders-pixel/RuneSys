@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@ptr_nonnull_crate::ptr_nonnull_demo)
+  ret(out)
+  lit[0]

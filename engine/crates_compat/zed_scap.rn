@@ -1,0 +1,16 @@
+r4 named cap[ffi]
+uu:u
+  k4=lit[4]
+  a=mul(0,1)
+  out=mul(a,k4)
+  ret(out)
+  lit[0]
+u:u
+  z=lit[0] k241=lit[241] one=lit[1]
+  g0=lt(z,0) lmax=lt(0,k241)
+  u1=sel(g0,one,z) u2=sel(lmax,one,z)
+  out=and(u1,u2)
+  ret(out)
+  lit[0]
+:u
+  lit[0]

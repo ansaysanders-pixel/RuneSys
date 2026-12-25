@@ -1,0 +1,76 @@
+r4 named cap[ffi]
+uuuu:u
+  z=lit[0] k1=lit[1] k8=lit[8]
+  cols=add(3,k1)
+  rbytes=mul(cols,k8)
+  prev_b=mnew(rbytes) prev=mptr(prev_b)
+  curr_b=mnew(rbytes) curr=mptr(curr_b)
+  cz=cell(z)
+  loop
+    zv=load(cz) zok=lt(zv,cols) brf(zok)
+    zoff=mul(zv,k8)
+    pp=add(prev,zoff) pwq(pp,z)
+    pc=add(curr,zoff) pwq(pc,z)
+    nz=add(zv,k1) store(cz,nz)
+  end
+  ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    pwq(curr,z)
+    pa=add(0,iv) ca=prb(pa)
+    cj=cell(z)
+    loop
+      jv=load(cj) jok=lt(jv,3) brf(jok)
+      pb=add(2,jv) cb=prb(pb)
+      jp1=add(jv,k1)
+      joff=mul(jv,k8)
+      jp1off=mul(jp1,k8)
+      same=eq(ca,cb)
+      pdst=add(curr,jp1off)
+      if(same)
+        pdiag=add(prev,joff) vdiag=prq(pdiag)
+        vnew=add(vdiag,k1)
+        pwq(pdst,vnew)
+      else
+        pup=add(prev,jp1off) vup=prq(pup)
+        plf=add(curr,joff) vlf=prq(plf)
+        uplt=lt(vup,vlf)
+        mx=sel(uplt,vlf,vup)
+        pwq(pdst,mx)
+      end
+      nj=add(jv,k1) store(cj,nj)
+    end
+    ck=cell(z)
+    loop
+      kv=load(ck) kok=lt(kv,cols) brf(kok)
+      koff=mul(kv,k8)
+      psrc=add(curr,koff) vsrc=prq(psrc)
+      pd3=add(prev,koff) pwq(pd3,vsrc)
+      nk=add(kv,k1) store(ck,nk)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  loff=mul(3,k8) pans=add(prev,loff) ans=prq(pans)
+  mfree(prev_b) mfree(curr_b)
+  ret(ans)
+  lit[0]
+uuuu:u
+  lcs=call(0,0,1,2,3)
+  dels=sub(1,lcs)
+  inss=sub(3,lcs)
+  tot=add(dels,inss)
+  ret(tot)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7] k42=lit[42]
+  sa=bytes[6b697474656e] ap=sptr(sa)
+  sb=bytes[73697474696e67] bp=sptr(sb)
+  lcs1=call(0,ap,k6,bp,k7)
+  ops1=call(1,ap,k6,bp,k7)
+  ops0=call(1,ap,k6,ap,k6)
+  ok1=eq(lcs1,k4) ok2=eq(ops1,k5) ok3=eq(ops0,z)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all_ok=eq(a2,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

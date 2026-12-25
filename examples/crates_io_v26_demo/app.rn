@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:split_resize_math_crate]
+:u
+  l42=lit[42] k87=lit[87] k79=lit[79]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(split_resize_math_crate::str_deque_v26_test)
+  ok1=eq(r1,k87)
+
+  r2=crate_call(split_resize_math_crate::vec_math_v26_test)
+  ok2=eq(r2,k79)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:cfg_if,crate:cc,crate:cargo_metadata,crate:cargo_platform,crate:cargo_toml,crate:cbindgen,crate:cfg_expr,crate:cap_std,crate:cap_primitives,crate:calloop]
+:u
+  l42=lit[42] exp=lit[96] bad=lit[146]
+  k1=lit[1] k2=lit[2] k3=lit[3] k6=lit[6] k8=lit[8] k19=lit[19] k97=lit[97] k2024=lit[2024]
+  r1=crate_call(cfg_if::cfgif_target_bits,k1)
+  r2=crate_call(cc::cc_opt_level_valid,k3)
+  r3=crate_call(cargo_metadata::cmeta_format_supported,k1)
+  r4=crate_call(cargo_platform::cplat_is_unix_family,k2)
+  r5=crate_call(cargo_toml::ctoml_edition_valid,k2024)
+  r6=crate_call(cbindgen::cbind_align_struct,k19,k8)
+  r7=crate_call(cfg_expr::cfgexpr_eval_all,k1,k1)
+  r8=crate_call(cap_std::capstd_can_write,k3)
+  r9=crate_call(cap_primitives::capprim_is_relative,k97)
+  r10=crate_call(calloop::calloop_ready_events,k6,k2)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

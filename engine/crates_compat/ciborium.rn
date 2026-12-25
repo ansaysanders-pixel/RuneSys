@@ -1,0 +1,66 @@
+r4 named cap[ffi]
+uu:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k16=lit[16] k24=lit[24] k25=lit[25] k26=lit[26] k255=lit[255] k256=lit[256] k65536=lit[65536]
+  lt24=lt(0,k24)
+  if(lt24)
+    pwb(1,0)
+    ret(k1)
+  end
+  lt256=lt(0,k256)
+  if(lt256)
+    pwb(1,k24)
+    p1=add(1,k1) pwb(p1,0)
+    ret(k2)
+  end
+  lt64k=lt(0,k65536)
+  if(lt64k)
+    pwb(1,k25)
+    hi=shr(0,k8) lo=and(0,k255)
+    p1a=add(1,k1) pwb(p1a,hi)
+    p2a=add(1,k2) pwb(p2a,lo)
+    ret(k3)
+  end
+  pwb(1,k26)
+  b0=shr(0,k24) b0m=and(b0,k255)
+  b1=shr(0,k16) b1m=and(b1,k255)
+  b2=shr(0,k8) b2m=and(b2,k255)
+  b3m=and(0,k255)
+  q1=add(1,k1) pwb(q1,b0m)
+  q2=add(1,k2) pwb(q2,b1m)
+  q3=add(1,k3) pwb(q3,b2m)
+  q4=add(1,k4) pwb(q4,b3m)
+  ret(k5)
+  lit[0]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k16=lit[16] k24=lit[24] k25=lit[25] k26=lit[26]
+  b0=prb(0)
+  lt24=lt(b0,k24)
+  if(lt24) ret(b0) end
+  is24=eq(b0,k24)
+  if(is24)
+    p1=add(0,k1) v1=prb(p1) ret(v1)
+  end
+  is25=eq(b0,k25)
+  if(is25)
+    p1a=add(0,k1) hi=prb(p1a) p2a=add(0,k2) lo=prb(p2a)
+    sh=shl(hi,k8) v2=or(sh,lo) ret(v2)
+  end
+  q1=add(0,k1) c0=prb(q1) q2=add(0,k2) c1=prb(q2) q3=add(0,k3) c2=prb(q3) q4=add(0,k4) c3=prb(q4)
+  s0=shl(c0,k24) s1=shl(c1,k16) s2=shl(c2,k8) wa=or(s0,s1) wb=or(s2,c3) w=or(wa,wb)
+  ret(w)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k5=lit[5] k10=lit[10] k42=lit[42] k64=lit[64] k100=lit[100] k1000=lit[1000] k100000=lit[100000]
+  buf=mnew(k64) bp=mptr(buf)
+  n1=call(0,k10,bp) d1=call(1,bp) ok1=eq(n1,k1) ok1b=eq(d1,k10)
+  n2=call(0,k100,bp) d2=call(1,bp) ok2=eq(n2,k2) ok2b=eq(d2,k100)
+  n3=call(0,k1000,bp) d3=call(1,bp) ok3=eq(n3,k3) ok3b=eq(d3,k1000)
+  n4=call(0,k100000,bp) d4=call(1,bp) ok4=eq(n4,k5) ok4b=eq(d4,k100000)
+  u1=sel(ok1,k1,z) u1b=sel(ok1b,k1,z) u2=sel(ok2,k1,z) u2b=sel(ok2b,k1,z)
+  u3=sel(ok3,k1,z) u3b=sel(ok3b,k1,z) u4=sel(ok4,k1,z) u4b=sel(ok4b,k1,z)
+  a1=and(u1,u1b) a2=and(u2,u2b) a3=and(u3,u3b) a4=and(u4,u4b)
+  b1=and(a1,a2) b2=and(a3,a4) all=and(b1,b2) all_ok=eq(all,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(buf)
+  ret(out)
+  lit[0]

@@ -1,0 +1,10 @@
+[package]
+name = "stage1-nostd-crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "stage1_nostd_crate"
+path = "src/lib.rs"
+
+[dependencies]

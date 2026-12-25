@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "examples/rust_static_enums_cli/Rune.toml",
+    "examples/rust_static_50_slices/Rune.toml",
+    "examples/rust_static_60_eco/Rune.toml",
+]

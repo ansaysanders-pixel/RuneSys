@@ -1,0 +1,12 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1]
+  ok=lt(0,1)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+u:u
+  k8=lit[8]
+  r=mul(0,k8)
+  ret(r)
+  lit[0]

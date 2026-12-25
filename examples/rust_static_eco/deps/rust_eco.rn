@@ -1,0 +1,1 @@
+r4 cap[ffi] ext[rust:rs_json_parse,rs_json_get_u64,rs_json_free,rs_serde_sum_encode,rs_regex_count,rs_regex_is_match,rs_rayon_par_sum_sq,rs_rayon_par_sum] uu:u xcall001 uuu:u xcall1012 u:u xcall20 uuuu:u xcall30123 uuuu:u xcall40123 uuuu:u xcall50123 uu:u xcall601 uu:u xcall701

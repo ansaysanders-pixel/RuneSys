@@ -1,0 +1,23 @@
+r4 named cap[ffi]
+uu:u
+  one=lit[1] z=lit[0]
+  ok=lt(0,1)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+u:u
+  one=lit[1] p80=lit[80] p443=lit[443]
+  is_tls=eq(0,one)
+  r=sel(is_tls,p443,p80)
+  ret(r)
+  lit[0]
+:u
+  k2=lit[2] k10=lit[10] k1=lit[1] p443=lit[443] k42=lit[42] z=lit[0]
+  r0=call(0,k2,k10)
+  r1=call(1,k1)
+  ok0=eq(r0,k1) ok1=eq(r1,p443)
+  u0=sel(ok0,k1,z) u1=sel(ok1,k1,z)
+  both=and(u0,u1) ok=eq(both,k1)
+  res=sel(ok,k42,k1)
+  ret(res)
+  lit[0]

@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k10=lit[10] k14=lit[14]
+  k30=lit[30] k60=lit[60] k64=lit[64] k96=lit[96] k100=lit[100] k120=lit[120] k144=lit[144] k200=lit[200] k800=lit[800]
+  a0=call(@gpui_bench_metrics::gpbm_sample_ok,k10)
+  a1=call(@gpui_bench_metrics::gpbm_budget_ok,k8)
+  b0=call(@gpui_derive_refineable::gpdr_field_ok,k4)
+  b1=call(@gpui_derive_refineable::gpdr_depth_ok,k2)
+  c0=call(@gpui_http_client::gphc_status_ok,k200)
+  c1=call(@gpui_http_client::gphc_timeout_ok,k30)
+  d0=call(@gpui_platform_apple::gpa_scale_ok,k2)
+  d1=call(@gpui_platform_apple::gpa_metal_ok,k3)
+  e0=call(@gpui_platform_ios::gpios_touch_ok,k2)
+  e1=call(@gpui_platform_ios::gpios_hz_ok,k120)
+  f0=call(@gpui_platform_linux::gplin_backend_ok,one)
+  f1=call(@gpui_platform_linux::gplin_dpi_ok,k96)
+  g0=call(@gpui_platform_macos::gpmac_win_ok,k100)
+  g1=call(@gpui_platform_macos::gpmac_sdk_ok,k14)
+  h0=call(@gpui_platform_web::gpweb_canvas_ok,k800)
+  h1=call(@gpui_platform_web::gpweb_raf_ok,k60)
+  i0=call(@gpui_platform_windows::gpwin_hwnd_ok,k64)
+  i1=call(@gpui_platform_windows::gpwin_dpi_ok,k144)
+  j0=call(@gpui_platform::gppl_disp_ok,k2)
+  j1=call(@gpui_platform::gppl_vsync_ok,one)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

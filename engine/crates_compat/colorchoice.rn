@@ -1,0 +1,28 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2]
+  is_never=eq(0,z)
+  if(is_never) ret(z) end
+  is_always=eq(0,k2)
+  if(is_always) ret(one) end
+  hastty=lt(z,1)
+  res=sel(hastty,one,z)
+  ret(res)
+  lit[0]
+u:u
+  k2=lit[2]
+  gt2=lt(k2,0)
+  res=sel(gt2,k2,0)
+  ret(res)
+  lit[0]
+:u
+  k0=lit[0] k1=lit[1] k2=lit[2] k9=lit[9] k42=lit[42]
+  r1=call(0,k1,k1)
+  r2=call(0,k0,k1)
+  r3=call(1,k9)
+  ok1=eq(r1,k1) ok2=eq(r2,k0) ok3=eq(r3,k2)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0) u3=sel(ok3,k1,k0)
+  a12=and(u1,u2) all=and(a12,u3) ok=eq(all,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

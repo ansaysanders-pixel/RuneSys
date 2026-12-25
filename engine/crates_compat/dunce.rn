@@ -1,0 +1,34 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k92=lit[92] k63=lit[63]
+  lt4=lt(1,k4)
+  if(lt4) ret(z) end
+  b0=prb(0)
+  p1=add(0,one) b1=prb(p1)
+  p2=add(0,k2) b2=prb(p2)
+  p3=add(0,k3) b3=prb(p3)
+  c0=eq(b0,k92) c1=eq(b1,k92) c2=eq(b2,k63) c3=eq(b3,k92)
+  u0=sel(c0,one,z) u1=sel(c1,one,z) u2=sel(c2,one,z) u3=sel(c3,one,z)
+  a01=and(u0,u1) a23=and(u2,u3) all=and(a01,a23) ok=eq(all,one)
+  res=sel(ok,k4,z)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k4=lit[4]
+  off=call(0,0,1)
+  is4=eq(off,k4)
+  res=sel(is4,one,z)
+  ret(res)
+  lit[0]
+:u
+  s=bytes[5c5c3f5c433a5c61]
+  p=sptr(s) n=len(s)
+  off=call(0,p,n)
+  isp=call(1,p,n)
+  k0=lit[0] k1=lit[1] k4=lit[4] k42=lit[42]
+  ok1=eq(off,k4) ok2=eq(isp,k1)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

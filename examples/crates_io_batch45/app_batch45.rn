@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:alloc_no_stdlib,crate:alloc_stdlib,crate:ambient_authority,crate:android_logger,crate:asn1_rs,crate:async_broadcast,crate:async_channel,crate:async_signal,crate:async_stream_impl,crate:allo_isolate]
+:u
+  l42=lit[42] exp=lit[71] bad=lit[145]
+  k0=lit[0] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k7=lit[7] k8=lit[8] k10=lit[10] k13=lit[13] k30=lit[30] k48=lit[48] k8192=lit[8192]
+  r1=crate_call(alloc_no_stdlib::anostd_align_up,k13,k8)
+  r2=crate_call(alloc_stdlib::astd_grow_cap,k0)
+  r3=crate_call(ambient_authority::ambauth_is_granted,k7,k2)
+  r4=crate_call(android_logger::alog_truncate_tag,k30)
+  r5=crate_call(asn1_rs::asn1_is_constructed,k48)
+  r6=crate_call(async_broadcast::abcast_next_pos,k7,k8)
+  r7=crate_call(async_channel::achan_free_slots,k3,k10)
+  r8=crate_call(async_signal::asig_to_mask,k4)
+  r9=crate_call(async_stream_impl::astrm_yield_state,k5)
+  r10=crate_call(allo_isolate::aisolate_zero_copy_threshold,k8192)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

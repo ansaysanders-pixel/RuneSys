@@ -1,0 +1,113 @@
+r4 named cap[ffi] use[std/subsys1_syntax_macro.rn] use[std/subsys2_type_trait.rn] use[std/subsys3_borrow_nll.rn] use[std/subsys4_procmacro_buildrs.rn] use[std/subsys5_std_runtime.rn] use[std/subsys6_layout_ssa.rn]
+u:u
+two=lit[2] mul(0,two)
+
+uu:u
+add(0,1)
+
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9]
+k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k20=lit[20] k24=lit[24]
+k30=lit[30] k32=lit[32] k40=lit[40] k42=lit[42] k64=lit[64] k128=lit[128] k256=lit[256] k195=lit[195] k1024=lit[1024] k2020=lit[2020] k4096=lit[4096]
+err=cell(z)
+
+s1b=mnew(k4096) s1p=mptr(s1b)
+mcall(0,0,s1p,k64)
+mk1=mcall(0,1,s1p,z)
+mcall(0,2,s1p,k10,z,k10)
+mcall(0,2,s1p,k10,mk1,k20)
+hr0=mcall(0,3,s1p,k10,z)
+hr1=mcall(0,3,s1p,k10,mk1)
+ob=mnew(k64) op=mptr(ob)
+ar_ok=mcall(0,6,k20,k10,k30,op)
+le_v=mcall(0,8,ar_ok,k42,z)
+c1=eq(hr0,k10) q1=not(c1) if(q1) store(err,one) end
+c2=eq(hr1,k20) q2=not(c2) if(q2) store(err,two) end
+c3=eq(le_v,k42) q3=not(c3) if(q3) store(err,three) end
+
+s2b=mnew(k4096) s2p=mptr(s2b)
+mcall(1,0,s2p,k64)
+va=mcall(1,1,s2p)
+tu=mcall(1,2,s2p,two)
+fa=mcall(1,3,s2p,one,va,va)
+fu=mcall(1,3,s2p,one,tu,tu)
+uok=mcall(1,6,s2p,fa,fu)
+c4=eq(uok,one) q4=not(c4) if(q4) store(err,four) end
+m2b=mnew(k1024) m2p=mptr(m2b)
+mcall(1,16,m2p,k16)
+id1=mcall(1,17,m2p,one,two,three,k8)
+id2=mcall(1,17,m2p,one,two,three,k8)
+c5=eq(id1,id2) q5=not(c5) if(q5) store(err,five) end
+
+s3b=mnew(k4096) s3p=mptr(s3b)
+mcall(2,8,s3p,three)
+mcall(2,9,s3p,z,one)
+mcall(2,9,s3p,one,two)
+ln0=mcall(2,10,s3p,z,k10,z,k8,z)
+mcall(2,11,s3p,one,ln0)
+mcall(2,12,s3p,two,two,k10,z,k8)
+nll_ok=mcall(2,13,s3p)
+ltb=mnew(k1024) ltp=mptr(ltb)
+mcall(2,14,ltp,four)
+mcall(2,15,ltp,z,one)
+mcall(2,15,ltp,one,two)
+dag=mcall(2,16,ltp)
+tr=mcall(2,17,ltp,z,two)
+inv_no=mcall(2,19,ltp,one,z,two)
+c6=eq(nll_ok,one) q6=not(c6) if(q6) store(err,k6) end
+c7=eq(dag,one) q7=not(c7) if(q7) store(err,k7) end
+c8=eq(tr,one) q8=not(c8) if(q8) store(err,k8) end
+c9=eq(inv_no,z) q9=not(c9) if(q9) store(err,k9) end
+
+src_s=bytes[235b6465726976652853657269616c697a652c4465627567295d2073747275637420506f696e74207b20783a206936342c20793a20693634207d]
+sp=sptr(src_s) sl=len(src_s)
+tb=mnew(k4096) tp=mptr(tb)
+es=cell(z) esp=cptr(es)
+nt=mcall(3,0,sp,sl,tp,k128,esp)
+db=mnew(k128) dp=mptr(db)
+pd=mcall(3,1,sp,tp,nt,dp)
+jb=mnew(k256) jp=mptr(jb)
+jl=mcall(3,3,sp,dp,k10,k11,jp)
+v1c=cell(z) v2c=cell(z) v1p=cptr(v1c) v2p=cptr(v2c)
+ds=mcall(3,4,jp,jl,v1p,v2p)
+dv1=load(v1c) dv2=load(v2c)
+c10=eq(pd,one) q10=not(c10) if(q10) store(err,k10) end
+c11=eq(ds,one) q11=not(c11) if(q11) store(err,k11) end
+
+ab=mnew(k64) ap=mptr(ab)
+pwq(ap,dv1) ap8=add(ap,k8) pwq(ap8,dv2)
+mb=mnew(k64) mp=mptr(mb)
+fn_dbl=fnptr(0) fn_add=fnptr(1)
+nm=mcall(4,0,ap,two,fn_dbl,mp)
+sum42=mcall(4,7,mp,nm,z,fn_add)
+fb=mnew(k64) fp=mptr(fb)
+tm=bytes[7b7d] tmp=sptr(tm) tml=len(tm)
+fl=mcall(4,11,tmp,tml,sum42,z,fp,z)
+arcb=mnew(k64) arcp=mptr(arcb)
+mcall(4,17,arcp,z)
+av=mcall(4,22,arcp,sum42)
+c12=eq(sum42,k42) q12=not(c12) if(q12) store(err,k12) end
+c13=eq(fl,two) q13=not(c13) if(q13) store(err,k13) end
+c14=eq(av,k42) q14=not(c14) if(q14) store(err,k14) end
+
+szb=mnew(k64) szp=mptr(szb) alb=mnew(k64) alp=mptr(alb) ofb=mnew(k64) ofp=mptr(ofb) mtb=mnew(k64) mtp=mptr(mtb)
+pwq(szp,one) sz1=add(szp,k8) pwq(sz1,four) sz2=add(szp,k16) pwq(sz2,one) sz3=add(szp,k24) pwq(sz3,k8)
+pwq(alp,one) al1=add(alp,k8) pwq(al1,four) al2=add(alp,k16) pwq(al2,one) al3=add(alp,k24) pwq(al3,k8)
+rcsz=mcall(5,0,szp,alp,four,z,z,ofp,mtp)
+stb=mnew(k64) stp=mptr(stb)
+yr=mcall(5,10,stp)
+irb=mnew(k256) irp=mptr(irb)
+pwq(irp,one) a0p=add(irp,k8) pwq(a0p,k42)
+ir1=add(irp,k40) pwq(ir1,k8) a1p=add(ir1,k8) pwq(a1p,z)
+cb=mnew(k64) cp=mptr(cb)
+clen=mcall(5,17,irp,two,cp)
+lb=sub(clen,one) lbp=add(cp,lb) last_op=prb(lbp)
+c15=eq(rcsz,k24) q15=not(c15) if(q15) store(err,k15) end
+c16=lt(k2020,yr) q16=not(c16) if(q16) store(err,k16) end
+c17=eq(last_op,k195) q17=not(c17) if(q17) store(err,k16) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(s1b) mfree(ob) mfree(s2b) mfree(m2b) mfree(s3b) mfree(ltb) mfree(tb) mfree(db) mfree(jb)
+mfree(ab) mfree(mb) mfree(fb) mfree(arcb) mfree(szb) mfree(alb) mfree(ofb) mfree(mtb) mfree(stb) mfree(irb) mfree(cb)
+ret(rv)
+lit[0]

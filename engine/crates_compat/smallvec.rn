@@ -1,0 +1,40 @@
+r4 named cap[ffi]
+uu:u
+  k1=lit[1] k8=lit[8]
+  len=prq(0)
+  off=mul(len,k8) o=add(k8,off) ep=add(0,o)
+  pwq(ep,1)
+  nlen=add(len,k1) pwq(0,nlen)
+  ret(nlen)
+  lit[0]
+u:u
+  z=lit[0] k1=lit[1] k8=lit[8]
+  len=prq(0)
+  ez=eq(len,z)
+  if(ez) ret(z) end
+  nlen=sub(len,k1) pwq(0,nlen)
+  off=mul(nlen,k8) o=add(k8,off) ep=add(0,o)
+  v=prq(ep)
+  ret(v)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1]
+  len=prq(0)
+  sp=lt(1,len)
+  res=sel(sp,k1,z)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k10=lit[10] k20=lit[20] k30=lit[30] k42=lit[42] k256=lit[256]
+  vb=mnew(k256) vp=mptr(vb)
+  pwq(vp,z)
+  n1=call(0,vp,k10) n2=call(0,vp,k20) n3=call(0,vp,k30)
+  sp0=call(2,vp,k4) ok1=eq(sp0,z)
+  sp1=call(2,vp,k2) ok2=eq(sp1,k1)
+  pv=call(1,vp) ok3=eq(pv,k30)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,k1)
+  out=sel(all,k42,k1)
+  mfree(vb)
+  ret(out)
+  lit[0]

@@ -1,0 +1,18 @@
+r4 named cap[ffi] use[crate:array_loop_sort_crate]
+:u
+  l6=lit[6] l7=lit[7] l18=lit[18] l42=lit[42] k523=lit[523]
+  s1=lit[101] s2=lit[102] s3=lit[103]
+
+  r1=crate_call(array_loop_sort_crate::sort_and_search)
+  ok1=eq(r1,k523)
+
+  r2=crate_call(array_loop_sort_crate::repeat_array_sum,l7,l6)
+  ok2=eq(r2,l42)
+
+  r3=crate_call(array_loop_sort_crate::loop_break_continue_test,l6)
+  ok3=eq(r3,l18)
+
+  t1=sel(ok1,l42,s1)
+  t2=sel(ok2,t1,s2)
+  tf=sel(ok3,t2,s3)
+  ret(tf) lit[0]

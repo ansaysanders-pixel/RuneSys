@@ -1,0 +1,139 @@
+r4 named cap[ffi]
+uuu:u
+  l0=lit[0] l1=lit[1] l58=lit[58] l256=lit[256] c1=lit[49]
+  alph=bytes[31323334353637383941424344454647484a4b4c4d4e505152535455565758595a6162636465666768696a6b6d6e6f707172737475767778797a]
+  zc=cell(l0)
+  loop
+    zi=load(zc) zgo=lt(zi,1) brf(zgo)
+    zp=add(0,zi) zb=prb(zp) isz=eq(zb,l0) brf(isz)
+    nzi=add(zi,l1) store(zc,nzi)
+  end
+  zeros=load(zc)
+
+  cap=lit[512]
+  dig=mnew(cap) msetlen(dig,cap)
+  dlen=cell(l0)
+  ic=cell(zeros)
+  loop
+    ii=load(ic) igo=lt(ii,1) brf(igo)
+    sp=add(0,ii) sb=prb(sp)
+    car=cell(sb)
+    jc=cell(l0)
+    cur_dl=load(dlen)
+    loop
+      ji=load(jc) jgo=lt(ji,cur_dl) brf(jgo)
+      dv=mgetb(dig,ji)
+      cv=load(car)
+      t1=mul(dv,l256) t2=add(t1,cv)
+      remv=rem(t2,l58) quot=div(t2,l58)
+      msetb(dig,ji,remv) store(car,quot)
+      nji=add(ji,l1) store(jc,nji)
+    end
+    loop
+      cv2=load(car) nz=eq(cv2,l0) hasc=not(nz) brf(hasc)
+      remv2=rem(cv2,l58) quot2=div(cv2,l58)
+      dl2=load(dlen) msetb(dig,dl2,remv2)
+      ndl2=add(dl2,l1) store(dlen,ndl2)
+      store(car,quot2)
+    end
+    nii=add(ii,l1) store(ic,nii)
+  end
+
+  oc=cell(l0)
+  store(ic,l0)
+  loop
+    wi=load(ic) wgo=lt(wi,zeros) brf(wgo)
+    op=add(2,wi) pwb(op,c1)
+    nwi=add(wi,l1) store(ic,nwi)
+  end
+  store(oc,zeros)
+
+  fdl=load(dlen)
+  store(ic,l0)
+  loop
+    ri=load(ic) rgo=lt(ri,fdl) brf(rgo)
+    sub1=sub(fdl,l1) idx=sub(sub1,ri)
+    dval=mgetb(dig,idx)
+    ach=get(alph,dval)
+    ov=load(oc) op2=add(2,ov) pwb(op2,ach)
+    nov=add(ov,l1) store(oc,nov)
+    nri=add(ri,l1) store(ic,nri)
+  end
+  out_len=load(oc)
+  mfree(dig)
+  ret(out_len)
+  lit[0]
+uuu:u
+  l0=lit[0] l1=lit[1] l58=lit[58] l256=lit[256] c1=lit[49] bad=lit[18446744073709551615]
+  alph=bytes[31323334353637383941424344454647484a4b4c4d4e505152535455565758595a6162636465666768696a6b6d6e6f707172737475767778797a]
+  zc=cell(l0)
+  loop
+    zi=load(zc) zgo=lt(zi,1) brf(zgo)
+    zp=add(0,zi) zb=prb(zp) is1=eq(zb,c1) brf(is1)
+    nzi=add(zi,l1) store(zc,nzi)
+  end
+  zeros=load(zc)
+
+  cap=lit[512]
+  buf=mnew(cap) msetlen(buf,cap)
+  blen=cell(l0)
+  ic=cell(zeros)
+  loop
+    ii=load(ic) igo=lt(ii,1) brf(igo)
+    sp=add(0,ii) ch=prb(sp)
+    fc=cell(l0) found=cell(bad)
+    loop
+      fi=load(fc) fgo=lt(fi,l58) brf(fgo)
+      ac=get(alph,fi) eqc=eq(ac,ch)
+      if(eqc) store(found,fi) end
+      nfi=add(fi,l1) store(fc,nfi)
+    end
+    val=load(found) isbad=eq(val,bad)
+    if(isbad) mfree(buf) ret(bad) end
+
+    car=cell(val)
+    jc=cell(l0)
+    cur_bl=load(blen)
+    loop
+      ji=load(jc) jgo=lt(ji,cur_bl) brf(jgo)
+      bv=mgetb(buf,ji)
+      cv=load(car)
+      t1=mul(bv,l58) t2=add(t1,cv)
+      remv=rem(t2,l256) quot=div(t2,l256)
+      msetb(buf,ji,remv) store(car,quot)
+      nji=add(ji,l1) store(jc,nji)
+    end
+    loop
+      cv2=load(car) nz=eq(cv2,l0) hasc=not(nz) brf(hasc)
+      remv2=rem(cv2,l256) quot2=div(cv2,l256)
+      bl2=load(blen) msetb(buf,bl2,remv2)
+      nbl2=add(bl2,l1) store(blen,nbl2)
+      store(car,quot2)
+    end
+    nii=add(ii,l1) store(ic,nii)
+  end
+
+  oc=cell(l0)
+  store(ic,l0)
+  loop
+    wi=load(ic) wgo=lt(wi,zeros) brf(wgo)
+    op=add(2,wi) pwb(op,l0)
+    nwi=add(wi,l1) store(ic,nwi)
+  end
+  store(oc,zeros)
+
+  fbl=load(blen)
+  store(ic,l0)
+  loop
+    ri=load(ic) rgo=lt(ri,fbl) brf(rgo)
+    sub1=sub(fbl,l1) idx=sub(sub1,ri)
+    bval=mgetb(buf,idx)
+    ov=load(oc) op2=add(2,ov) pwb(op2,bval)
+    nov=add(ov,l1) store(oc,nov)
+    nri=add(ri,l1) store(ic,nri)
+  end
+  out_len=load(oc)
+  mfree(buf)
+  ret(out_len)
+  lit[0]
+:u lit[0]

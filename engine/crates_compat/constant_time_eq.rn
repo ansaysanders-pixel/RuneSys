@@ -1,0 +1,51 @@
+r4 named cap[ffi]
+uuuu:u
+  z=lit[0] k1=lit[1]
+  leq=eq(1,3)
+  lne=not(leq)
+  if(lne) ret(z) end
+  ci=cell(z)
+  cdiff=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    a=add(0,iv)
+    b=add(2,iv)
+    ba=prb(a)
+    bb=prb(b)
+    x=xor(ba,bb)
+    dv=load(cdiff)
+    nd=or(dv,x)
+    store(cdiff,nd)
+    ni=add(iv,k1)
+    store(ci,ni)
+  end
+  fd=load(cdiff)
+  eq0=eq(fd,z)
+  r=sel(eq0,k1,z)
+  ret(r)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k42=lit[42]
+  s1=bytes[68656c6c6f5f72756e65]
+  s2=bytes[68656c6c6f5f72756e65]
+  s3=bytes[68656c6c6f5f72757374]
+  s4=bytes[68656c6c6f]
+  p1=sptr(s1) l1=len(s1)
+  p2=sptr(s2) l2=len(s2)
+  p3=sptr(s3) l3=len(s3)
+  p4=sptr(s4) l4=len(s4)
+  r1=call(0,p1,l1,p2,l2)
+  r2=call(0,p1,l1,p3,l3)
+  r3=call(0,p1,l1,p4,l4)
+  c0=eq(r1,k1)
+  c1=eq(r2,k0)
+  c2=eq(r3,k0)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2)
+  ok=eq(a1,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

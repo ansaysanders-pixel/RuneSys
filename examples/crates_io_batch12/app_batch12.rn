@@ -1,0 +1,51 @@
+r4 named cap[ffi] use[crate:foldhash] use[crate:bytesize] use[crate:num-complex] use[crate:base64ct] use[crate:borsh] use[crate:indexmap] use[crate:smallvec] use[crate:nohash-hasher]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l10=lit[10] l11=lit[11] l20=lit[20] l25=lit[25] l42=lit[42] l64=lit[64] l100=lit[100] l200=lit[200] l512=lit[512]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  hs=bytes[68656c6c6f] hsp=sptr(hs)
+  fh=crate_call(foldhash::hash_bytes,hsp,l5)
+  ok1=lt(l0,fh)
+
+  k4096=lit[4096]
+  bs=crate_call(bytesize::kib,l4)
+  ok2=eq(bs,k4096)
+
+  ns=crate_call(num-complex::norm_sqr,l3,l4)
+  ok3=eq(ns,l25)
+
+  buf=mnew(l64) bp=mptr(buf)
+  fb=bytes[666f6f626172] fbp=sptr(fb)
+  b64n=crate_call(base64ct::encode_unpadded,fbp,l6,bp)
+  ok4=eq(b64n,l8)
+
+  rs=bytes[72756e65737973] rsp=sptr(rs)
+  bn=crate_call(borsh::encode_bytes,rsp,l7,bp)
+  ok5=eq(bn,l11)
+
+  mb=mnew(l512) mp=mptr(mb) pwq(mp,l0)
+  im1=crate_call(indexmap::insert,mp,l20,l200)
+  im2=crate_call(indexmap::insert,mp,l10,l100)
+  imv=crate_call(indexmap::get,mp,l10)
+  ok6=eq(imv,l100)
+
+  svb=mnew(l512) svp=mptr(svb) pwq(svp,l0)
+  sv1=crate_call(smallvec::push,svp,l10)
+  sv2=crate_call(smallvec::push,svp,l20)
+  svp1=crate_call(smallvec::pop,svp)
+  ok7=eq(svp1,l20)
+
+  nh=crate_call(nohash-hasher::hash_u64,l42)
+  ok8=eq(nh,l42)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  rf=sel(ok8,r6,s8)
+
+  mfree(svb) mfree(mb) mfree(buf)
+  ret(rf) lit[0]

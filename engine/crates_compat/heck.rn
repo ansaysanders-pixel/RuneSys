@@ -1,0 +1,141 @@
+r4 named cap[ffi]
+uuu:u
+  z=lit[0] k1=lit[1] k32=lit[32] k45=lit[45] k65=lit[65] k90=lit[90] k95=lit[95] k97=lit[97] k122=lit[122]
+  ci=cell(z) co=cell(z) cprev=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    p=add(0,iv) b=prb(p)
+    is_sep1=eq(b,k95) is_sep2=eq(b,k45) is_sep3=eq(b,k32)
+    u1=sel(is_sep1,k1,z) u2=sel(is_sep2,k1,z) u3=sel(is_sep3,k1,z)
+    usep=or(u1,u2) usep2=or(usep,u3)
+    is_sep=eq(usep2,k1)
+    if(is_sep)
+      ov=load(co)
+      has_o=lt(z,ov)
+      if(has_o)
+        pv=load(cprev)
+        eq_sep=eq(pv,k95)
+        not_sep=not(eq_sep)
+        if(not_sep)
+          dp=add(2,ov) pwb(dp,k95)
+          nov=add(ov,k1) store(co,nov)
+          store(cprev,k95)
+        end
+      end
+    else
+      ltA=lt(b,k65) gtZ=lt(k90,b)
+      uA=sel(ltA,z,k1) uZ=sel(gtZ,z,k1) uUp=and(uA,uZ)
+      is_up=eq(uUp,k1)
+      if(is_up)
+        ov2=load(co)
+        pv2=load(cprev)
+        lt_a=lt(pv2,k97) gt_z=lt(k122,pv2)
+        ua=sel(lt_a,z,k1) uz=sel(gt_z,z,k1) uLo=and(ua,uz)
+        prev_lo=eq(uLo,k1)
+        if(prev_lo)
+          dp2=add(2,ov2) pwb(dp2,k95)
+          nov2=add(ov2,k1) store(co,nov2)
+        end
+        ov3=load(co)
+        lo_b=add(b,k32)
+        dp3=add(2,ov3) pwb(dp3,lo_b)
+        nov3=add(ov3,k1) store(co,nov3)
+        store(cprev,b)
+      else
+        ov4=load(co)
+        dp4=add(2,ov4) pwb(dp4,b)
+        nov4=add(ov4,k1) store(co,nov4)
+        store(cprev,b)
+      end
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k32=lit[32] k45=lit[45] k65=lit[65] k90=lit[90] k95=lit[95] k97=lit[97] k122=lit[122]
+  ci=cell(z) co=cell(z) ccap=cell(k1)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    p=add(0,iv) b=prb(p)
+    is_sep1=eq(b,k95) is_sep2=eq(b,k45) is_sep3=eq(b,k32)
+    u1=sel(is_sep1,k1,z) u2=sel(is_sep2,k1,z) u3=sel(is_sep3,k1,z)
+    usep=or(u1,u2) usep2=or(usep,u3)
+    is_sep=eq(usep2,k1)
+    if(is_sep)
+      store(ccap,k1)
+    else
+      cv=load(ccap)
+      do_cap=eq(cv,k1)
+      ov=load(co)
+      dp=add(2,ov)
+      if(do_cap)
+        lta=lt(b,k97) gtz=lt(k122,b)
+        ua=sel(lta,z,k1) uz=sel(gtz,z,k1) uLo=and(ua,uz)
+        is_lo=eq(uLo,k1)
+        upb=sub(b,k32)
+        wb=sel(is_lo,upb,b)
+        pwb(dp,wb)
+        store(ccap,z)
+      else
+        ltA=lt(b,k65) gtZ=lt(k90,b)
+        uA=sel(ltA,z,k1) uZ=sel(gtZ,z,k1) uUp=and(uA,uZ)
+        is_up=eq(uUp,k1)
+        lob=add(b,k32)
+        wb2=sel(is_up,lob,b)
+        pwb(dp,wb2)
+      end
+      nov=add(ov,k1) store(co,nov)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k45=lit[45] k95=lit[95]
+  n=call(0,0,1,2)
+  ci=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,n)
+    brf(ok)
+    p=add(2,iv) b=prb(p)
+    is_u=eq(b,k95)
+    nb=sel(is_u,k45,b)
+    pwb(p,nb)
+    ni=add(iv,k1) store(ci,ni)
+  end
+  ret(n)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k5=lit[5] k10=lit[10] k42=lit[42] k45=lit[45] k64=lit[64] k72=lit[72] k87=lit[87] k95=lit[95]
+  buf=mnew(k64) bp=mptr(buf)
+  s1=bytes[48656c6c6f576f726c64]
+  p1=sptr(s1) l1=len(s1)
+  n1=call(0,p1,l1,bp)
+  e1=bytes[68656c6c6f5f776f726c64]
+  el1=len(e1)
+  ok1=eq(n1,el1)
+  p1_5=add(bp,k5) b1_5=prb(p1_5)
+  ok1b=eq(b1_5,k95)
+  s2=bytes[68656c6c6f5f776f726c64]
+  p2=sptr(s2) l2=len(s2)
+  n2=call(1,p2,l2,bp)
+  ok2=eq(n2,k10)
+  b2_0=prb(bp) ok2b=eq(b2_0,k72)
+  p2_5=add(bp,k5) b2_5=prb(p2_5) ok2c=eq(b2_5,k87)
+  n3=call(2,p1,l1,bp)
+  p3_5=add(bp,k5) b3_5=prb(p3_5) ok3=eq(b3_5,k45)
+  u1=sel(ok1,k1,z) u1b=sel(ok1b,k1,z) u2=sel(ok2,k1,z) u2b=sel(ok2b,k1,z) u2c=sel(ok2c,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u1b) a2=and(u2,u2b) a3=and(u2c,u3) a4=and(a1,a2) a5=and(a4,a3)
+  all_ok=eq(a5,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(buf)
+  ret(out)
+  lit[0]

@@ -1,0 +1,225 @@
+r4 named cap[cli,fs.r,fs.w,ffi]
+:u
+zero=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+nine=lit[9]
+ten=lit[10]
+d0=lit[48]
+d9=lit[57]
+cap_out=lit[8192]
+in_path=argv(zero)
+out_path=argv(one)
+src=fsr(in_path)
+slen=len(src)
+out=mnew(cap_out)
+msetlen(out,zero)
+
+hdr=bytes[7234206e616d6564206361705b6666695d20636f6e73745b424f4e55533d]
+hlen=len(hdr)
+j0=cell(zero)
+loop
+  jv0=load(j0)
+  ok0=lt(jv0,hlen)
+  brf(ok0)
+  hb0=get(hdr,jv0)
+  mpush(out,hb0)
+  jv0n=add(jv0,one)
+  store(j0,jv0n)
+end
+
+tag_eq=lit[61]
+tag_B=lit[66]
+tag_O=lit[79]
+tag_N=lit[78]
+tag_U=lit[85]
+tag_S=lit[83]
+
+p_bonus=cell(zero)
+found_b=cell(zero)
+loop
+  pb=load(p_bonus)
+  fb=load(found_b)
+  fb0=eq(fb,zero)
+  p6=add(pb,six)
+  lt_p=lt(p6,slen)
+  fb0u=sel(fb0,one,zero)
+  ltpu=sel(lt_p,one,zero)
+  cb_u=and(fb0u,ltpu)
+  cond_b=eq(cb_u,one)
+  brf(cond_b)
+  pb1=add(pb,one)
+  pb2=add(pb,two)
+  pb3=add(pb,three)
+  pb4=add(pb,four)
+  pb5=add(pb,five)
+  c0=get(src,pb)
+  c1=get(src,pb1)
+  c2=get(src,pb2)
+  c3=get(src,pb3)
+  c4=get(src,pb4)
+  c5=get(src,pb5)
+  mb0=eq(c0,tag_B)
+  mb1=eq(c1,tag_O)
+  mb2=eq(c2,tag_N)
+  mb3=eq(c3,tag_U)
+  mb4=eq(c4,tag_S)
+  mb5=eq(c5,tag_eq)
+  m0=sel(mb0,one,zero)
+  m1=sel(mb1,one,zero)
+  m2=sel(mb2,one,zero)
+  m3=sel(mb3,one,zero)
+  m4=sel(mb4,one,zero)
+  m5=sel(mb5,one,zero)
+  ma=and(m0,m1)
+  mb=and(m2,m3)
+  mc=and(m4,m5)
+  mab=and(ma,mb)
+  mall_u=and(mab,mc)
+  mall=eq(mall_u,one)
+  if(mall)
+    store(found_b,one)
+    store(p_bonus,p6)
+  else
+    store(p_bonus,pb1)
+  end
+end
+
+b_done=cell(zero)
+loop
+  pd=load(p_bonus)
+  bd=load(b_done)
+  bd0=eq(bd,zero)
+  lt_d=lt(pd,slen)
+  bd0u=sel(bd0,one,zero)
+  ltdu=sel(lt_d,one,zero)
+  cd_u=and(bd0u,ltdu)
+  cond_d=eq(cd_u,one)
+  brf(cond_d)
+  ch=get(src,pd)
+  lt_d0=lt(ch,d0)
+  ge0=not(lt_d0)
+  gt_d9=lt(d9,ch)
+  le9=not(gt_d9)
+  ge0u=sel(ge0,one,zero)
+  le9u=sel(le9,one,zero)
+  id_u=and(ge0u,le9u)
+  is_dig=eq(id_u,one)
+  if(is_dig)
+    mpush(out,ch)
+    pdn=add(pd,one)
+    store(p_bonus,pdn)
+  else
+    store(b_done,one)
+  end
+end
+
+mid=bytes[5d0a7374727563745b433a506f696e743a783a382c793a385d0a757575753a75207a3d6c69745b305d206f3d6c69745b315d2065313d657128302c32292065323d657128312c33292075313d73656c2865312c6f2c7a292075323d73656c2865322c6f2c7a2920616e642875312c7532290a75753a75206b3d6c69745b33315d20683d6d756c28302c6b2920786f7228682c31290a3a75206c69745b305d0a]
+midlen=len(mid)
+jm=cell(zero)
+loop
+  jvm=load(jm)
+  okm=lt(jvm,midlen)
+  brf(okm)
+  bm=get(mid,jvm)
+  mpush(out,bm)
+  jvmn=add(jvm,one)
+  store(jm,jvmn)
+end
+
+p_body=cell(zero)
+found_m=cell(zero)
+c_dash=lit[45]
+c_B=lit[66]
+c_O=lit[79]
+c_D=lit[68]
+c_Y=lit[89]
+loop
+  pm=load(p_body)
+  fm=load(found_m)
+  fm0=eq(fm,zero)
+  p10=add(pm,ten)
+  lt_m=lt(p10,slen)
+  fm0u=sel(fm0,one,zero)
+  ltmu=sel(lt_m,one,zero)
+  cm_u=and(fm0u,ltmu)
+  cond_m=eq(cm_u,one)
+  brf(cond_m)
+  pm1=add(pm,one)
+  pm2=add(pm,two)
+  pm3=add(pm,three)
+  pm4=add(pm,four)
+  pm5=add(pm,five)
+  pm6=add(pm,six)
+  pm7=add(pm,seven)
+  pm8=add(pm,eight)
+  pm9=add(pm,nine)
+  k0=get(src,pm)
+  k1=get(src,pm1)
+  k2=get(src,pm2)
+  k3=get(src,pm3)
+  k4=get(src,pm4)
+  k5=get(src,pm5)
+  k6=get(src,pm6)
+  k7=get(src,pm7)
+  k8=get(src,pm8)
+  k9=get(src,pm9)
+  nb0=eq(k0,c_dash)
+  nb1=eq(k1,c_dash)
+  nb2=eq(k2,c_dash)
+  nb3=eq(k3,c_B)
+  nb4=eq(k4,c_O)
+  nb5=eq(k5,c_D)
+  nb6=eq(k6,c_Y)
+  nb7=eq(k7,c_dash)
+  nb8=eq(k8,c_dash)
+  nb9=eq(k9,c_dash)
+  n0=sel(nb0,one,zero)
+  n1=sel(nb1,one,zero)
+  n2=sel(nb2,one,zero)
+  n3=sel(nb3,one,zero)
+  n4=sel(nb4,one,zero)
+  n5=sel(nb5,one,zero)
+  n6=sel(nb6,one,zero)
+  n7=sel(nb7,one,zero)
+  n8=sel(nb8,one,zero)
+  n9=sel(nb9,one,zero)
+  g0=and(n0,n1)
+  g1=and(n2,n3)
+  g2=and(n4,n5)
+  g3=and(n6,n7)
+  g4=and(n8,n9)
+  ga=and(g0,g1)
+  gb=and(g2,g3)
+  gab=and(ga,gb)
+  gall_u=and(gab,g4)
+  gall=eq(gall_u,one)
+  if(gall)
+    store(found_m,one)
+    store(p_body,p10)
+  else
+    store(p_body,pm1)
+  end
+end
+
+loop
+  pr=load(p_body)
+  okr=lt(pr,slen)
+  brf(okr)
+  br=get(src,pr)
+  mpush(out,br)
+  prn=add(pr,one)
+  store(p_body,prn)
+end
+
+out_len=mlen(out)
+out_sl=mslice(out,zero,out_len)
+okw=fsw(out_path,out_sl)
+mfree(out)
+sub(one,okw)

@@ -1,0 +1,66 @@
+r4 named cap[ffi] use[examples/rust_static_eco/deps/rust_eco.rn] use[std/numeric.rn]
+:u
+  j1=bytes[7b2262617365223a31352c22626f6e7573223a377d]
+  j1p=sptr(j1)
+  j1len=lit[21]
+  h1=mcall(0,0,j1p,j1len)
+
+  kb=bytes[62617365]
+  kbp=sptr(kb)
+  kblen=lit[4]
+  vbase=mcall(0,1,h1,kbp,kblen)
+
+  kbo=bytes[626f6e7573]
+  kbop=sptr(kbo)
+  kbolen=lit[5]
+  vbonus=mcall(0,1,h1,kbop,kbolen)
+  fre1=mcall(0,2,h1)
+  s1=add(vbase,vbonus)
+
+  j2=bytes[7b226e616d65223a2272756e65222c2262617365223a332c22626f6e7573223a347d]
+  j2p=sptr(j2)
+  j2len=lit[34]
+  ocap=lit[128]
+  obuf=mnew(ocap)
+  msetlen(obuf,ocap)
+  optr=mptr(obuf)
+  olen=mcall(0,3,j2p,j2len,optr,ocap)
+  h2=mcall(0,0,optr,olen)
+  kt=bytes[746f74616c]
+  ktp=sptr(kt)
+  ktlen=lit[5]
+  vtot=mcall(0,1,h2,ktp,ktlen)
+  fre2=mcall(0,2,h2)
+
+  pat=bytes[5b302d395d2b]
+  patp=sptr(pat)
+  patlen=lit[6]
+  txt=bytes[6131302062323020633330]
+  txtp=sptr(txt)
+  txtlen=lit[11]
+  mcnt=mcall(0,4,patp,patlen,txtp,txtlen)
+
+  asz=lit[24]
+  abuf=mnew(asz)
+  msetlen(abuf,asz)
+  o0=lit[0]
+  o8=lit[8]
+  o16=lit[16]
+  v1=lit[1]
+  v2=lit[2]
+  v3=lit[3]
+  mwq(abuf,o0,v1)
+  mwq(abuf,o8,v2)
+  mwq(abuf,o16,v3)
+  aptr=mptr(abuf)
+  cnt3=lit[3]
+  psum=mcall(0,6,aptr,cnt3)
+
+  g12=lit[12]
+  g8=lit[8]
+  gval=mcall(1,0,g12,g8)
+
+  t1=add(s1,vtot)
+  t2=add(t1,mcnt)
+  t3=add(t2,psum)
+  sub(t3,gval)

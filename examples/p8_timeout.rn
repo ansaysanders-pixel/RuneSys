@@ -1,0 +1,4 @@
+r4 named cap[ffi]
+asyncfn[fast] d=lit[2] await_sleep(d) x=lit[30] await_ready(x) endasync
+asyncfn[slow] d=lit[20] await_sleep(d) x=lit[1] await_ready(x) endasync
+:u b=lit[5] fb1=lit[99] fb2=lit[12] r1=timeout_on(fast,b,fb1) r2=timeout_on(slow,b,fb2) add(r1,r2)

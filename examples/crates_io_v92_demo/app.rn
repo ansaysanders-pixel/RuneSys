@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@once_lazy_crate::once_demo)
+  b=call(@once_lazy_crate::lazy_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

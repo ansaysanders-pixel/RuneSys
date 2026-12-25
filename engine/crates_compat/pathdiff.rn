@@ -1,0 +1,87 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] k47=lit[47]
+  ci=cell(z)
+  ccnt=cell(z)
+  cin=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    ep=add(0,iv)
+    b=prb(ep)
+    iss=eq(b,k47)
+    if(iss)
+      store(cin,z)
+    else
+      inv=load(cin)
+      iz=eq(inv,z)
+      if(iz)
+        cv=load(ccnt)
+        nc=add(cv,k1)
+        store(ccnt,nc)
+        store(cin,k1)
+      end
+    end
+    ni=add(iv,k1)
+    store(ci,ni)
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+
+uuuu:u
+  z=lit[0] k1=lit[1] k47=lit[47]
+  lt12=lt(1,3)
+  mlen=sel(lt12,1,3)
+  ci=cell(z)
+  clast=cell(z)
+  cdone=cell(z)
+  loop
+    dv=load(cdone)
+    dz=eq(dv,z)
+    iv=load(ci)
+    ok=lt(iv,mlen)
+    u1=sel(dz,k1,z) u2=sel(ok,k1,z)
+    ugo=and(u1,u2) go=eq(ugo,k1)
+    brf(go)
+    pa=add(0,iv)
+    pb=add(2,iv)
+    ba=prb(pa)
+    bb=prb(pb)
+    eqb=eq(ba,bb)
+    if(eqb)
+      iss=eq(ba,k47)
+      if(iss)
+        ni0=add(iv,k1)
+        store(clast,ni0)
+      end
+      ni=add(iv,k1)
+      store(ci,ni)
+    else
+      store(cdone,k1)
+    end
+  end
+  ls=load(clast)
+  brem=sub(1,ls)
+  bp2=add(0,ls)
+  ups=call(0,bp2,brem)
+  ret(ups)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k42=lit[42]
+  b=bytes[2f612f622f63]
+  t=bytes[2f612f642f65]
+  bp=sptr(b) bl=len(b)
+  tp=sptr(t) tl=len(t)
+  s=call(0,bp,bl)
+  u=call(1,bp,bl,tp,tl)
+  c0=eq(s,k3)
+  c1=eq(u,k2)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0)
+  a0=and(u0,u1)
+  ok=eq(a0,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

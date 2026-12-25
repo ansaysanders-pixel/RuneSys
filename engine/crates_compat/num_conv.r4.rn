@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[255] and01 ret2 lit[0] u:u lit[65535] and01 ret2 lit[0] u:u lit[4294967295] and01 ret2 lit[0] u:u ret0 lit[0] :u lit[305419896] call00 call10 call20 call30 lit[120] lit[22136] lit[1] lit[0] eq15 eq26 eq30 eq40 sel978 sel(10)78 sel(11)78 sel(12)78 and(13)(14) and(17)(15) and(18)(16) eq(19)7 lit[42] sel(20)(21)7 ret(22) lit[0]

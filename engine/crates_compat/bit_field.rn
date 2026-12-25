@@ -1,0 +1,46 @@
+r4 named cap[ffi]
+uu:u
+  k1=lit[1]
+  s=shr(0,1)
+  r=and(s,k1)
+  ret(r)
+  lit[0]
+
+uuu:u
+  k1=lit[1]
+  all1=lit[18446744073709551615]
+  m=shl(k1,1)
+  is1=eq(2,k1)
+  setv=or(0,m)
+  invm=xor(m,all1)
+  clrv=and(0,invm)
+  r=sel(is1,setv,clrv)
+  ret(r)
+  lit[0]
+
+uuu:u
+  k1=lit[1]
+  w=sub(2,1)
+  sh=shl(k1,w)
+  mask=sub(sh,k1)
+  s=shr(0,1)
+  r=and(s,mask)
+  ret(r)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k2=lit[2] k4=lit[4] k8=lit[8] k11=lit[11] k42=lit[42]
+  khex=lit[2748]
+  b2=call(0,khex,k2)
+  v1=call(1,k0,k4,k1)
+  g4=call(0,v1,k4)
+  bits=call(2,khex,k4,k8)
+  c0=eq(b2,k1)
+  c1=eq(g4,k1)
+  c2=eq(bits,k11)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2)
+  ok=eq(a1,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

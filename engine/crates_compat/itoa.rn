@@ -1,0 +1,40 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+uu:u
+  z=lit[0] one=lit[1] k10=lit[10] c0=lit[48]
+  isz=eq(0,z)
+  if(isz) pwb(1,c0) ret(one) end
+  vc=cell(0) lc=cell(z)
+  loop
+    v=load(vc) c=lt(z,v) brf(c)
+    d=rem(v,k10) ch=add(d,c0)
+    lv=load(lc) p=add(1,lv) pwb(p,ch)
+    nl=add(lv,one) store(lc,nl)
+    nv=div(v,k10) store(vc,nv)
+  end
+  tot=load(lc)
+  ic=cell(z)
+  loop
+    iv=load(ic) j0=sub(tot,one) j=sub(j0,iv)
+    c2=lt(iv,j) brf(c2)
+    pa=add(1,iv) pb=add(1,j)
+    ba=prb(pa) bb=prb(pb)
+    pwb(pa,bb) pwb(pb,ba)
+    ni=add(iv,one) store(ic,ni)
+  end
+  ret(tot)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k63=lit[63] cDash=lit[45]
+  sgn=shr(0,k63) isneg=eq(sgn,one)
+  if(isneg)
+    pwb(1,cDash)
+    mag=sub(z,0)
+    p1=add(1,one)
+    n=call(0,mag,p1)
+    tot=add(n,one)
+    ret(tot)
+  end
+  n2=call(0,0,1)
+  ret(n2)
+  lit[0]
+:u lit[0]

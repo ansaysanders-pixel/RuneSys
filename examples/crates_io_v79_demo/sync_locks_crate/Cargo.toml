@@ -1,0 +1,8 @@
+[package]
+name = "sync_locks_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sync_locks_crate"
+path = "src/lib.rs"

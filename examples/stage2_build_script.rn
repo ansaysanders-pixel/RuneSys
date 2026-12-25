@@ -1,0 +1,15 @@
+r4 named cap[ffi,io] ext[kernel32.dll:CreateFileA,WriteFile,CloseHandle]
+:u
+z=lit[0] two=lit[2] gw=lit[1073741824] attr=lit[128] inv=lit[18446744073709551615]
+msg=bytes[636172676f3a3a72757374632d6366673d6861735f666173745f6372630a636172676f3a3a72757374632d656e763d43524154455f4d414749433d34320a636172676f3a3a72757374632d6c696e6b2d6c69623d6b65726e656c33320a636172676f3a3a726572756e2d69662d6368616e6765643d6275696c642e72730a]
+out(msg)
+fp=bytes[6275696c645c73325f6f75745f6469725f67656e2e727300] fpp=sptr(fp)
+pay=bytes[70756220636f6e73742043524154455f4d414749433a20753634203d2034323b0a] payp=sptr(pay) payl=len(pay)
+h=xcall(0,fpp,gw,z,z,two,attr,z)
+k1=lit[1]
+bad=eq(h,inv) if(bad) ret(k1) end
+wc=cell(z) wp=cptr(wc)
+xcall(1,h,payp,payl,wp,z)
+xcall(2,h)
+ret(z)
+lit[0]

@@ -1,0 +1,8 @@
+[package]
+name = "matches_utf8_rawptr_crate"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fnv = "1.0"
+adler2 = "2.0"

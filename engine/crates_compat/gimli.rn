@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] km=lit[4294967295]
+  ok=eq(0,km)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k128=lit[128]
+  m=and(0,k128) isz=eq(m,z) nz=not(isz)
+  r=sel(nz,one,z)
+  ret(r)
+  lit[0]

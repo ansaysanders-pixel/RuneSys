@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@mem_cmp_convert_crate::mem_align_demo)
+  b=call(@mem_cmp_convert_crate::cmp_by_key_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

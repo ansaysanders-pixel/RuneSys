@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  k1023=lit[1023] k1024=lit[1024]
+  a=add(0,k1023)
+  r=div(a,k1024)
+  ret(r)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1]
+  ok=lt(0,1)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]

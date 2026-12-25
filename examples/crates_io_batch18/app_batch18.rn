@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[crate:bytemuck] use[crate:zerocopy] use[crate:equivalent] use[crate:option-ext] use[crate:strict-num] use[crate:plain] use[crate:untrusted] use[crate:utf8parse] use[crate:minimal-lexical] use[crate:data-url]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l4=lit[4] l7=lit[7] l8=lit[8] l10=lit[10] l13=lit[13] l16=lit[16] l32=lit[32] l42=lit[42] l64=lit[64] l99=lit[99] l1000=lit[1000] l1500=lit[1500]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  bm=crate_call(bytemuck::is_aligned,l64,l8)
+  ok1=eq(bm,l1)
+
+  zc=crate_call(zerocopy::align_up,l13,l8)
+  ok2=eq(zc,l16)
+
+  eqv=crate_call(equivalent::equiv_u64,l7,l7)
+  ok3=eq(eqv,l1)
+
+  oe=crate_call(option-ext::opt_map_or,l0,l10,l99)
+  ok4=eq(oe,l99)
+
+  sn=crate_call(strict-num::normalized_clamp,l1500)
+  ok5=eq(sn,l1000)
+
+  pl=crate_call(plain::slice_elem_count,l32,l8)
+  ok6=eq(pl,l4)
+
+  us=bytes[00ff1234] usp=sptr(us) usl=len(us)
+  eu=lit[4660]
+  uv=crate_call(untrusted::read_u16_be,usp,usl,l2)
+  ok7=eq(uv,eu)
+
+  u8s=bytes[61e4b8ad62] u8p=sptr(u8s) u8l=len(u8s)
+  u8v=crate_call(utf8parse::utf8_is_valid,u8p,u8l)
+  ok8=eq(u8v,l1)
+
+  ms=bytes[3132333435] msp=sptr(ms) msl=len(ms)
+  em=lit[12345]
+  mv=crate_call(minimal-lexical::parse_u64_dec,msp,msl)
+  ok9=eq(mv,em)
+
+  ds=bytes[646174613a746578742f706c61696e2c6869] dsp=sptr(ds) dsl=len(ds)
+  doff=crate_call(data-url::payload_offset,dsp,dsl)
+  ok10=eq(doff,l16)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

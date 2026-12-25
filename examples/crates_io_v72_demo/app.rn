@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@ptr_transmute_crate::ptr_null_eq_demo)
+  b=call(@ptr_transmute_crate::mem_transmute_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

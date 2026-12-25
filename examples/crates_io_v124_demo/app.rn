@@ -1,0 +1,7 @@
+mod app
+use cfg_if_subtle_crate
+
+fn 0(){
+  u0=call(cfg_if_subtle_crate.cfg_if_subtle_demo)
+  ret(u0)
+}

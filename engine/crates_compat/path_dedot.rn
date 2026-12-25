@@ -1,0 +1,80 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k47=lit[47] k46=lit[46] k2=lit[2]
+  ci=cell(z) cdep=cell(z) cseg=cell(z) cdots=cell(z)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    issl=eq(b,k47)
+    if(issl)
+      sl=load(cseg) dc=load(cdots)
+      isdot2=eq(sl,k2) isd2=eq(dc,k2)
+      u1=sel(isdot2,one,z) u2=sel(isd2,one,z) p2=and(u1,u2) isparent=eq(p2,one)
+      if(isparent)
+        d=load(cdep) hasd=lt(z,d)
+        if(hasd) dm1=sub(d,one) store(cdep,dm1) end
+      else
+        isdot1=eq(sl,one) isd1=eq(dc,one)
+        v1=sel(isdot1,one,z) v2=sel(isd1,one,z) p1=and(v1,v2) iscur=eq(p1,one)
+        notcur=not(iscur)
+        hasseg=lt(z,sl)
+        w1=sel(notcur,one,z) w2=sel(hasseg,one,z) pn=and(w1,w2) isreal=eq(pn,one)
+        if(isreal)
+          d2=load(cdep) dp1=add(d2,one) store(cdep,dp1)
+        end
+      end
+      store(cseg,z) store(cdots,z)
+    else
+      sl2=load(cseg) nsl=add(sl2,one) store(cseg,nsl)
+      isdt=eq(b,k46)
+      if(isdt) dc2=load(cdots) ndc=add(dc2,one) store(cdots,ndc) end
+    end
+    ni=add(i,one) store(ci,ni)
+  end
+  sl3=load(cseg) dc3=load(cdots)
+  isdot2b=eq(sl3,k2) isd2b=eq(dc3,k2)
+  u1b=sel(isdot2b,one,z) u2b=sel(isd2b,one,z) p2b=and(u1b,u2b) isparentb=eq(p2b,one)
+  if(isparentb)
+    db=load(cdep) hasdb=lt(z,db)
+    if(hasdb) dm1b=sub(db,one) store(cdep,dm1b) end
+  else
+    isdot1b=eq(sl3,one) isd1b=eq(dc3,one)
+    v1b=sel(isdot1b,one,z) v2b=sel(isd1b,one,z) p1b=and(v1b,v2b) iscurb=eq(p1b,one)
+    notcurb=not(iscurb) hassegb=lt(z,sl3)
+    w1b=sel(notcurb,one,z) w2b=sel(hassegb,one,z) pnb=and(w1b,w2b) isrealb=eq(pnb,one)
+    if(isrealb)
+      d2b=load(cdep) dp1b=add(d2b,one) store(cdep,dp1b)
+    end
+  end
+  res=load(cdep)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k46=lit[46]
+  ci=cell(z) cc=cell(z)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    isdt=eq(b,k46)
+    if(isdt) c=load(cc) nc=add(c,one) store(cc,nc) end
+    ni=add(i,one) store(ci,ni)
+  end
+  res=load(cc)
+  ret(res)
+  lit[0]
+:u
+  s=bytes[612f622f2e2e2f632f2e]
+  p=sptr(s) n=len(s)
+  d=call(0,p,n)
+  c=call(1,p,n)
+  k0=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k42=lit[42]
+  ok1=eq(d,k2) ok2=eq(c,k3)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

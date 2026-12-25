@@ -1,0 +1,56 @@
+r4 named cap[ffi] use[crate:adler2] use[crate:crc32fast] use[crate:hex] use[crate:base64] use[crate:semver]
+:u
+  z=lit[0] one=lit[1] k3=lit[3] k4=lit[4] k5=lit[5] k9=lit[9] k10=lit[10] k42=lit[42] sz=lit[128]
+  wiki=bytes[57696b697065646961]
+  wp=sptr(wiki) wl=len(wiki)
+  a_wiki=crate_call(adler2::adler32_slice,wp,wl)
+  exp_wiki=lit[300286872]
+  ok1=eq(a_wiki,exp_wiki)
+
+  digits=bytes[313233343536373839]
+  dp=sptr(digits) dl=len(digits)
+  c_all=crate_call(crc32fast::hash,dp,dl)
+  exp_crc=lit[3421780262]
+  ok2=eq(c_all,exp_crc)
+
+  hello=bytes[48656c6c6f]
+  hp=sptr(hello) hl=len(hello)
+  hex_out=mnew(sz) hop=mptr(hex_out)
+  hex_dec=mnew(sz) hdp=mptr(hex_dec)
+  hlen=crate_call(hex::encode_to_slice,hp,hl,hop)
+  dlen=crate_call(hex::decode_to_slice,hop,hlen,hdp)
+  hb0=prb(hop) db0=prb(hdp)
+  c52=lit[52] c72=lit[72]
+  ok3a=eq(hlen,k10) ok3b=eq(dlen,k5) ok3c=eq(hb0,c52) ok3d=eq(db0,c72)
+
+  foo=bytes[666f6f]
+  fp=sptr(foo) fl=len(foo)
+  b64_o=mnew(sz) b64p=mptr(b64_o)
+  b64_d=mnew(sz) b64dp=mptr(b64_d)
+  bl1=crate_call(base64::encode_standard,fp,fl,b64p)
+  bdl=crate_call(base64::decode_standard,b64p,bl1,b64dp)
+  bc0=prb(b64p) bdb0=prb(b64dp)
+  c90=lit[90] c102=lit[102]
+  ok4a=eq(bl1,k4) ok4b=eq(bdl,k3) ok4c=eq(bc0,c90) ok4d=eq(bdb0,c102)
+
+  v_req=bytes[312e322e33] v_ok=bytes[312e332e30] v_big=bytes[322e302e30]
+  vr_b=mnew(sz) vrp=mptr(vr_b)
+  vo_b=mnew(sz) vop=mptr(vo_b)
+  vb_b=mnew(sz) vbp=mptr(vb_b)
+  vr_s=sptr(v_req) vr_l=len(v_req)
+  vo_s=sptr(v_ok) vo_l=len(v_ok)
+  vb_s=sptr(v_big) vb_l=len(v_big)
+  sp1=crate_call(semver::Version::parse,vr_s,vr_l,vrp)
+  sp2=crate_call(semver::Version::parse,vo_s,vo_l,vop)
+  sp3=crate_call(semver::Version::parse,vb_s,vb_l,vbp)
+  mc_yes=crate_call(semver::VersionReq::matches_caret,vrp,vop)
+  mc_no=crate_call(semver::VersionReq::matches_caret,vrp,vbp)
+  ok5a=eq(sp1,one) ok5b=eq(sp2,one) ok5c=eq(sp3,one) ok5d=eq(mc_yes,one) ok5e=eq(mc_no,z)
+
+  r0=sel(ok1,k42,one) r1=sel(ok2,r0,one)
+  r2=sel(ok3a,r1,one) r3=sel(ok3b,r2,one) r4=sel(ok3c,r3,one) r5=sel(ok3d,r4,one)
+  r6=sel(ok4a,r5,one) r7=sel(ok4b,r6,one) r8=sel(ok4c,r7,one) r9=sel(ok4d,r8,one)
+  r10=sel(ok5a,r9,one) r11=sel(ok5b,r10,one) r12=sel(ok5c,r11,one) r13=sel(ok5d,r12,one) r14=sel(ok5e,r13,one)
+  mfree(hex_out) mfree(hex_dec) mfree(b64_o) mfree(b64_d) mfree(vr_b) mfree(vo_b) mfree(vb_b)
+  ret(r14)
+  lit[0]

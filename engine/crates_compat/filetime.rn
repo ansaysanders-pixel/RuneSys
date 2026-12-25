@@ -1,0 +1,25 @@
+r4 named cap[ffi]
+u:u
+  off=lit[11644473600]
+  scale=lit[10000000]
+  s=add(0,off)
+  r=mul(s,scale)
+  ret(r)
+  lit[0]
+u:u
+  ns=lit[1000000000]
+  r=mul(0,ns)
+  ret(r)
+  lit[0]
+:u
+  k0=lit[0] k1=lit[1] k3=lit[3] k42=lit[42]
+  ft=call(0,k0)
+  exp1=lit[116444736000000000]
+  ns=call(1,k3)
+  exp2=lit[3000000000]
+  ok1=eq(ft,exp1) ok2=eq(ns,exp2)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

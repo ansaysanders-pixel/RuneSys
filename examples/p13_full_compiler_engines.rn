@@ -1,0 +1,48 @@
+r4 named cap[ffi] use[std/rust_macro_server.rn] use[std/rust_trait_const_spec.rn] use[std/polonius_nll.rn] use[std/build_rs_engine.rn]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k10=lit[10] k16=lit[16] k24=lit[24] k32=lit[32] sz=lit[256]
+  arr=mnew(sz) ap=mptr(arr)
+  pwq(ap,k2) ap1=add(ap,k8) pwq(ap1,k3) ap2=add(ap,k16) pwq(ap2,k4)
+  mac_sum=mcall(0,0,ap,k3,k2,one)
+  ipc=mnew(sz) ipcp=mptr(ipc)
+  mcall(0,1,ipcp,k10,k32)
+  ipc_sum=mcall(0,2,ipcp)
+  k21=lit[21] k42=lit[42]
+  ok_mac=eq(mac_sum,k21) ok_ipc=eq(ipc_sum,k42)
+  stbl=mnew(sz) sp=mptr(stbl)
+  pwq(sp,k2)
+  e0=add(sp,k8) pwq(e0,one) e0r=add(e0,k8) pwq(e0r,k2) e0f=add(e0,k16) pwq(e0f,k10) e0p=add(e0,k24) pwq(e0p,one)
+  e1=add(e0,k32) pwq(e1,one) e1r=add(e1,k8) pwq(e1r,k2) e1f=add(e1,k16) pwq(e1f,k42) e1p=add(e1,k24) pwq(e1p,k2)
+  spec_fn=mcall(1,0,sp,one,k2,z,z)
+  ok_spec=eq(spec_fn,k42)
+  cg_ok=mcall(1,1,k4,k3,one)
+  cg_oob=mcall(1,1,k4,k4,one)
+  ok_cg1=eq(cg_ok,one) ok_cg2=eq(cg_oob,z)
+  pmask=mnew(sz) pmp=mptr(pmask)
+  pwq(pmp,one) pm1=add(pmp,k8) pwq(pm1,z) pm2=add(pmp,k16) pwq(pm2,z)
+  pedge=mnew(sz) pep=mptr(pedge)
+  pwq(pep,z) pe0=add(pep,k8) pwq(pe0,one)
+  pe1=add(pep,k16) pwq(pe1,one) pe1b=add(pep,k24) pwq(pe1b,k2)
+  mcall(2,0,k3,pmp,k2,pep)
+  pol_err=mcall(2,1,pmp,k2,one)
+  pol_ok=mcall(2,1,pmp,k2,k2)
+  ok_pol1=eq(pol_err,one) ok_pol2=eq(pol_ok,z)
+  d_cfg=bytes[636172676f3a72757374632d6366673d78]
+  d_lib=bytes[636172676f3a72757374632d6c69623d79]
+  d_env=bytes[636172676f3a72757374632d656e763d7a]
+  p_cfg=sptr(d_cfg) l_cfg=len(d_cfg)
+  p_lib=sptr(d_lib) l_lib=len(d_lib)
+  p_env=sptr(d_env) l_env=len(d_env)
+  b1=mcall(3,0,p_cfg,l_cfg)
+  b2=mcall(3,0,p_lib,l_lib)
+  b3=mcall(3,0,p_env,l_env)
+  ok_b1=eq(b1,one) ok_b2=eq(b2,k2) ok_b3=eq(b3,k3)
+  r0=sel(ok_spec,k42,one)
+  r1=sel(ok_mac,r0,one)
+  r2=sel(ok_ipc,r1,one)
+  r3=sel(ok_cg1,r2,one) r4=sel(ok_cg2,r3,one)
+  r5=sel(ok_pol1,r4,one) r6=sel(ok_pol2,r5,one)
+  r7=sel(ok_b1,r6,one) r8=sel(ok_b2,r7,one) r9=sel(ok_b3,r8,one)
+  mfree(arr) mfree(ipc) mfree(stbl) mfree(pmask) mfree(pedge)
+  ret(r9)
+  lit[0]

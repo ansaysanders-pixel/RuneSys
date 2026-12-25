@@ -1,0 +1,8 @@
+[package]
+name = "btreeset_arith_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "btreeset_arith_crate"
+path = "src/lib.rs"

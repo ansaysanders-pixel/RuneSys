@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[crate:zerovec] use[crate:potential_utf] use[crate:anstyle] use[crate:colorchoice] use[crate:termcolor] use[crate:anstyle-parse] use[crate:home] use[crate:which] use[crate:walkdir] use[crate:tempfile]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l7=lit[7] l11=lit[11] l42=lit[42] l259=lit[259] l926=lit[926]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  zv_b=bytes[010000002a000000] zv_p=sptr(zv_b)
+  zv=crate_call(zerovec::zerovec_get_u32,zv_p,l1)
+  ok1=eq(zv,l42)
+
+  pu_b=bytes[72757374] pu_p=sptr(pu_b) pu_l=len(pu_b)
+  pu=crate_call(potential_utf::is_ascii_potential,pu_p,pu_l)
+  ok2=eq(pu,l1)
+
+  as_r=crate_call(anstyle::style_combine,l1,l4)
+  ok3=eq(as_r,l5)
+
+  cc_r=crate_call(colorchoice::should_color,l1,l1)
+  ok4=eq(cc_r,l1)
+
+  tc_r=crate_call(termcolor::color_spec_bits,l3,l1,l0)
+  ok5=eq(tc_r,l259)
+
+  ap_b=bytes[1b5b33316d1b5b306d] ap_p=sptr(ap_b) ap_l=len(ap_b)
+  ap_r=crate_call(anstyle-parse::count_esc_bytes,ap_p,ap_l)
+  ok6=eq(ap_r,l2)
+
+  hm_b=bytes[7e2f2e636172676f] hm_p=sptr(hm_b) hm_l=len(hm_b)
+  hm_r=crate_call(home::is_tilde_path,hm_p,hm_l)
+  ok7=eq(hm_r,l1)
+
+  wh_b=bytes[433a5c613b443a5c623b453a5c63] wh_p=sptr(wh_b) wh_l=len(wh_b)
+  wh_r=crate_call(which::count_path_entries,wh_p,wh_l)
+  ok8=eq(wh_r,l3)
+
+  wd_b=bytes[612f622f632f64] wd_p=sptr(wd_b) wd_l=len(wd_b)
+  wd_r=crate_call(walkdir::path_depth,wd_p,wd_l)
+  ok9=eq(wd_r,l3)
+
+  tf_r=crate_call(tempfile::temp_name_hash,l7,l11)
+  ok10=eq(tf_r,l926)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

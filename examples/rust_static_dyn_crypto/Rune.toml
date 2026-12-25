@@ -1,0 +1,20 @@
+[package]
+name = "rust_static_dyn_crypto"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+ed25519-dalek = "3"
+chacha20poly1305 = "0.11"
+hmac = "0.12"
+sha2 = "0.10"
+crossbeam-channel = "0.5"
+rand = "0.8"
+nom = "7"
+
+[rust-bridge]
+presets = ["ed25519_dalek", "chacha20poly1305", "hmac", "crossbeam_channel", "rand", "nom"]
+auto_wrap = "plain_rust"
+auto_wrap_opaque = ["Holder"]
+auto_wrap_dyn = ["Scorer"]
+bindings = "examples/rust_static_dyn_crypto/deps/dyn_crypto_rs.rn"

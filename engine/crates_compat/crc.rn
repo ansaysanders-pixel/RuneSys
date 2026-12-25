@@ -1,0 +1,112 @@
+r4 named cap[ffi]
+uu:u
+  l0=lit[0] l1=lit[1] l8=lit[8]
+  poly=lit[4129] init=lit[65535] top=lit[32768] mask16=lit[65535]
+  crc=cell(init)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    p=add(0,i) b=prb(p)
+    bs=shl(b,l8)
+    cv=load(crc) cv2=xor(cv,bs) store(crc,cv2)
+    jc=cell(l0)
+    loop
+      j=load(jc) jgo=lt(j,l8) brf(jgo)
+      cur=load(crc)
+      hi=and(cur,top) hiz=eq(hi,l0) ishi=not(hiz)
+      sh=shl(cur,l1)
+      shx=xor(sh,poly)
+      nxt0=sel(ishi,shx,sh)
+      nxt=and(nxt0,mask16)
+      store(crc,nxt)
+      nj=add(j,l1) store(jc,nj)
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  load(crc)
+uu:u
+  l0=lit[0] l1=lit[1] l8=lit[8]
+  poly=lit[40961] init=lit[65535]
+  crc=cell(init)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    p=add(0,i) b=prb(p)
+    cv=load(crc) cv2=xor(cv,b) store(crc,cv2)
+    jc=cell(l0)
+    loop
+      j=load(jc) jgo=lt(j,l8) brf(jgo)
+      cur=load(crc)
+      lo=and(cur,l1) loz=eq(lo,l0) islo=not(loz)
+      sh=shr(cur,l1)
+      shx=xor(sh,poly)
+      nxt=sel(islo,shx,sh)
+      store(crc,nxt)
+      nj=add(j,l1) store(jc,nj)
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  load(crc)
+uu:u
+  l0=lit[0] l1=lit[1] l8=lit[8]
+  poly=lit[3988292384] init=lit[4294967295]
+  crc=cell(init)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    p=add(0,i) b=prb(p)
+    cv=load(crc) cv2=xor(cv,b) store(crc,cv2)
+    jc=cell(l0)
+    loop
+      j=load(jc) jgo=lt(j,l8) brf(jgo)
+      cur=load(crc)
+      lo=and(cur,l1) loz=eq(lo,l0) islo=not(loz)
+      sh=shr(cur,l1)
+      shx=xor(sh,poly)
+      nxt=sel(islo,shx,sh)
+      store(crc,nxt)
+      nj=add(j,l1) store(jc,nj)
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  fin=load(crc)
+  xor(fin,init)
+uu:u
+  l0=lit[0] l1=lit[1] l8=lit[8] l56=lit[56]
+  poly=lit[4823603603198064275]
+  top=lit[9223372036854775808]
+  crc=cell(l0)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    p=add(0,i) b=prb(p)
+    bs=shl(b,l56)
+    cv=load(crc) cv2=xor(cv,bs) store(crc,cv2)
+    jc=cell(l0)
+    loop
+      j=load(jc) jgo=lt(j,l8) brf(jgo)
+      cur=load(crc)
+      hi=and(cur,top) hiz=eq(hi,l0) ishi=not(hiz)
+      sh=shl(cur,l1)
+      shx=xor(sh,poly)
+      nxt=sel(ishi,shx,sh)
+      store(crc,nxt)
+      nj=add(j,l1) store(jc,nj)
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  load(crc)
+:u
+  s=bytes[313233343536373839]
+  sp=sptr(s) sl=len(s)
+  r0=call(0,sp,sl)
+  r1=call(1,sp,sl)
+  r2=call(2,sp,sl)
+  r3=call(3,sp,sl)
+  e0=lit[10673] e1=lit[19255] e2=lit[3421780262] e3=lit[7800480153909949255]
+  k0=lit[0] k1=lit[1] k4=lit[4] k42=lit[42]
+  o0=eq(r0,e0) o1=eq(r1,e1) o2=eq(r2,e2) o3=eq(r3,e3)
+  t0=sel(o0,k1,k0) t1=sel(o1,k1,k0) t2=sel(o2,k1,k0) t3=sel(o3,k1,k0)
+  u0=add(t0,t1) u1=add(t2,t3) tot=add(u0,u1)
+  ok=eq(tot,k4)
+  sel(ok,k42,tot)

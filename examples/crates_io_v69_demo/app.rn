@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@bool_then_crate::bool_then_some_demo)
+  b=call(@bool_then_crate::bool_then_lazy_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

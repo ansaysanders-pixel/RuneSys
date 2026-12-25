@@ -1,0 +1,70 @@
+r4 named cap[ffi] use[crate:slab] use[crate:bit-vec] use[crate:fastrand] use[crate:constant_time_eq] use[crate:zeroize] use[crate:httparse] use[crate:httpdate] use[crate:pathdiff] use[crate:shell-words] use[crate:topological-sort]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l6=lit[6] l7=lit[7] l8=lit[8] l11=lit[11] l16=lit[16] l24=lit[24] l32=lit[32] l42=lit[42] l99=lit[99] l100=lit[100] l256=lit[256]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  sb=mnew(l256) sp=mptr(sb)
+  si=crate_call(slab::init,sp,l8)
+  sid=crate_call(slab::insert,sp,l99)
+  sv=crate_call(slab::get,sp,sid)
+  ok1=eq(sv,l99)
+
+  bv0=crate_call(bit-vec::set,l0,l3)
+  bv1=crate_call(bit-vec::set,bv0,l7)
+  bc=crate_call(bit-vec::count_ones,bv1)
+  ok2=eq(bc,l2)
+
+  fs1=crate_call(fastrand::next_state,l42)
+  fr=crate_call(fastrand::usize_bound,fs1,l100)
+  ok3=lt(fr,l100)
+
+  cs1=bytes[68656c6c6f] cs2=bytes[68656c6c6f]
+  cp1=sptr(cs1) cl1=len(cs1) cp2=sptr(cs2) cl2=len(cs2)
+  ceq=crate_call(constant_time_eq::constant_time_eq,cp1,cl1,cp2,cl2)
+  ok4=eq(ceq,l1)
+
+  zb=mnew(l16) zp=mptr(zb) pwb(zp,l99)
+  zw=crate_call(zeroize::zeroize_bytes,zp,l16)
+  zz=crate_call(zeroize::is_zeroed,zp,l16)
+  ok5=eq(zz,l1)
+
+  hr=bytes[474554202f20485454502f312e310d0a486f73743a20610d0a4163636570743a20620d0a0d0a]
+  hrp=sptr(hr) hrl=len(hr)
+  hc=crate_call(httparse::count_headers,hrp,hrl)
+  ok6=eq(hc,l2)
+
+  hd=bytes[4e6f76] hdp=sptr(hd)
+  hm=crate_call(httpdate::parse_month,hdp)
+  ok7=eq(hm,l11)
+
+  pb=bytes[2f612f622f63] pt=bytes[2f612f642f65]
+  pbp=sptr(pb) pbl=len(pb) ptp=sptr(pt) ptl=len(pt)
+  pu=crate_call(pathdiff::diff_up_count,pbp,pbl,ptp,ptl)
+  ok8=eq(pu,l2)
+
+  sws=bytes[6563686f202268692074686572652220276120622720666f6f5c20626172]
+  swp=sptr(sws) swl=len(sws)
+  swc=crate_call(shell-words::split_count,swp,swl)
+  ok9=eq(swc,l4)
+
+  tb=mnew(l32) tp=mptr(tb)
+  pwq(tp,l6)
+  tp1=add(tp,l8) pwq(tp1,l8)
+  tp2=add(tp,l16) pwq(tp2,l8)
+  tp3=add(tp,l24) pwq(tp3,l0)
+  tc=crate_call(topological-sort::topo_order_count,tp,l4)
+  ok10=eq(tc,l4)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+
+  mfree(tb) mfree(zb) mfree(sb)
+  ret(rf) lit[0]

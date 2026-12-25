@@ -1,0 +1,8 @@
+[package]
+name = "net_ipv4_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "net_ipv4_crate"
+path = "src/lib.rs"

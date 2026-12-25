@@ -1,0 +1,17 @@
+r4 named cap[ffi] use[crate:slice_vec_crate]
+:u
+  l2=lit[2] l5=lit[5] l42=lit[42] k51=lit[51] k1433=lit[1433]
+  s1=lit[101] s2=lit[102]
+
+  d=bytes[68656c6c6f] dp=sptr(d)
+  p=bytes[6865] pp=sptr(p)
+  s=bytes[6c6f] sp=sptr(s)
+  r1=crate_call(slice_vec_crate::slice_query_test,dp,l5,pp,l2,sp,l2)
+  ok1=eq(r1,k1433)
+
+  r2=crate_call(slice_vec_crate::vec_swap_clear_test)
+  ok2=eq(r2,k51)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

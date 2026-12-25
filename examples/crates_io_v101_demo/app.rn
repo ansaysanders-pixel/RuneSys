@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@socketaddr_nonzero32_crate::socketaddr_nonzero32_demo)
+  ret(out)
+  lit[0]

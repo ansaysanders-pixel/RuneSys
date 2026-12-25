@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[0] lit[1] lit[4096] lt10 sel421 lt03 sel621 and57 ret8 lit[0] u:u lit[4095] lit[4096] add01 div32 mul42 ret5 lit[0]

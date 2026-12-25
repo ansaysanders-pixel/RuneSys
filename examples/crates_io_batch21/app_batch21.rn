@@ -1,0 +1,51 @@
+r4 named cap[ffi] use[crate:camino] use[crate:dunce] use[crate:fluent-uri] use[crate:mac-addr] use[crate:ordered-float] use[crate:scopeguard] use[crate:unic-char-range] use[crate:unicode-ident] use[crate:unicode-bidi] use[crate:utf8_iter]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l26=lit[26] l42=lit[42] l65=lit[65] l90=lit[90] l99=lit[99] l1488=lit[1488]
+  nan=lit[9221120237041090561]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  cs=bytes[2f612f622e7273] csp=sptr(cs) csl=len(cs)
+  cm=crate_call(camino::utf8_path_ext_len,csp,csl)
+  ok1=eq(cm,l2)
+
+  ds=bytes[5c5c3f5c433a5c61] dsp=sptr(ds) dsl=len(ds)
+  du=crate_call(dunce::strip_unc_offset,dsp,dsl)
+  ok2=eq(du,l4)
+
+  us=bytes[68747470733a2f2f612e62] usp=sptr(us) usl=len(us)
+  fl=crate_call(fluent-uri::uri_scheme_len,usp,usl)
+  ok3=eq(fl,l5)
+
+  mc=crate_call(mac-addr::is_multicast,l3)
+  ok4=eq(mc,l1)
+
+  of=crate_call(ordered-float::is_nan_bits,nan)
+  ok5=eq(of,l1)
+
+  sg=crate_call(scopeguard::guard_commit,l1,l99)
+  ok6=eq(sg,l99)
+
+  ur=crate_call(unic-char-range::range_len,l65,l90)
+  ok7=eq(ur,l26)
+
+  ui=crate_call(unicode-ident::is_xid_start,l65)
+  ok8=eq(ui,l1)
+
+  ub=crate_call(unicode-bidi::is_rtl_char,l1488)
+  ok9=eq(ub,l1)
+
+  ut=bytes[61c3a9e4b8ad] utp=sptr(ut) utl=len(ut)
+  uc=crate_call(utf8_iter::count_utf8_chars,utp,utl)
+  ok10=eq(uc,l3)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

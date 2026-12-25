@@ -1,0 +1,245 @@
+r4 named cap[ffi]
+u:u
+z=lit[0] one=lit[1] two=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9] k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k17=lit[17] k18=lit[18] k19=lit[19] k20=lit[20] k21=lit[21] k22=lit[22] k23=lit[23] k24=lit[24] k25=lit[25] k26=lit[26] k27=lit[27] k28=lit[28] k29=lit[29] k30=lit[30] k31=lit[31] k32=lit[32] k33=lit[33] k34=lit[34] k35=lit[35] k36=lit[36] k37=lit[37] k38=lit[38] k39=lit[39] k40=lit[40] k41=lit[41]
+pwq(0,k41)
+h1=lit[17991567260590197172] e1=add(0,k8) pwq(e1,h1) e1a=add(e1,k8) pwq(e1a,one) e1b=add(e1,k16) pwq(e1b,z) e1c=add(e1,k24) pwq(e1c,one) e1d=add(e1,k32) pwq(e1d,one)
+h2=lit[10987302160203042645] e2=add(e1,k40) pwq(e2,h2) e2a=add(e2,k8) pwq(e2a,two) e2b=add(e2,k16) pwq(e2b,z) e2c=add(e2,k24) pwq(e2c,one) e2d=add(e2,k32) pwq(e2d,one)
+h3=lit[2157089091991324993] e3=add(e2,k40) pwq(e3,h3) e3a=add(e3,k8) pwq(e3a,k3) e3b=add(e3,k16) pwq(e3b,z) e3c=add(e3,k24) pwq(e3c,one) e3d=add(e3,k32) pwq(e3d,one)
+h4=lit[16190821201246381288] e4=add(e3,k40) pwq(e4,h4) e4a=add(e4,k8) pwq(e4a,k4) e4b=add(e4,k16) pwq(e4b,z) e4c=add(e4,k24) pwq(e4c,one) e4d=add(e4,k32) pwq(e4d,one)
+h5=lit[11525247020250704583] e5=add(e4,k40) pwq(e5,h5) e5a=add(e5,k8) pwq(e5a,k5) e5b=add(e5,k16) pwq(e5b,z) e5c=add(e5,k24) pwq(e5c,one) e5d=add(e5,k32) pwq(e5d,one)
+h6=lit[3165923572241827689] e6=add(e5,k40) pwq(e6,h6) e6a=add(e6,k8) pwq(e6a,k6) e6b=add(e6,k16) pwq(e6b,z) e6c=add(e6,k24) pwq(e6c,one) e6d=add(e6,k32) pwq(e6d,one)
+h7=lit[3352833346824994669] e7=add(e6,k40) pwq(e7,h7) e7a=add(e7,k8) pwq(e7a,k7) e7b=add(e7,k16) pwq(e7b,z) e7c=add(e7,k24) pwq(e7c,one) e7d=add(e7,k32) pwq(e7d,one)
+h8=lit[16168239007730545061] e8=add(e7,k40) pwq(e8,h8) e8a=add(e8,k8) pwq(e8a,k8) e8b=add(e8,k16) pwq(e8b,z) e8c=add(e8,k24) pwq(e8c,one) e8d=add(e8,k32) pwq(e8d,one)
+h9=lit[10974921659271846710] e9=add(e8,k40) pwq(e9,h9) e9a=add(e9,k8) pwq(e9a,k9) e9b=add(e9,k16) pwq(e9b,z) e9c=add(e9,k24) pwq(e9c,one) e9d=add(e9,k32) pwq(e9d,one)
+h10=lit[10974915062202077444] e10=add(e9,k40) pwq(e10,h10) e10a=add(e10,k8) pwq(e10a,k10) e10b=add(e10,k16) pwq(e10b,z) e10c=add(e10,k24) pwq(e10c,one) e10d=add(e10,k32) pwq(e10d,one)
+h11=lit[4868239421676624107] e11=add(e10,k40) pwq(e11,h11) e11a=add(e11,k8) pwq(e11a,k11) e11b=add(e11,k16) pwq(e11b,z) e11c=add(e11,k24) pwq(e11c,one) e11d=add(e11,k32) pwq(e11d,one)
+h12=lit[2576202870013948587] e12=add(e11,k40) pwq(e12,h12) e12a=add(e12,k8) pwq(e12a,k12) e12b=add(e12,k16) pwq(e12b,z) e12c=add(e12,k24) pwq(e12c,k3) e12d=add(e12,k32) pwq(e12d,one)
+h13=lit[650024710383249109] e13=add(e12,k40) pwq(e13,h13) e13a=add(e13,k8) pwq(e13a,k13) e13b=add(e13,k16) pwq(e13b,k14) e13c=add(e13,k24) pwq(e13c,one) e13d=add(e13,k32) pwq(e13d,one)
+h14=lit[11957048336668467081] e14=add(e13,k40) pwq(e14,h14) e14a=add(e14,k8) pwq(e14a,k14) e14b=add(e14,k16) pwq(e14b,k15) e14c=add(e14,k24) pwq(e14c,one) e14d=add(e14,k32) pwq(e14d,one)
+h15=lit[9048282914517877652] e15=add(e14,k40) pwq(e15,h15) e15a=add(e15,k8) pwq(e15a,k15) e15b=add(e15,k16) pwq(e15b,z) e15c=add(e15,k24) pwq(e15c,one) e15d=add(e15,k32) pwq(e15d,one)
+h16=lit[1866015415975627348] e16=add(e15,k40) pwq(e16,h16) e16a=add(e16,k8) pwq(e16a,k16) e16b=add(e16,k16) pwq(e16b,z) e16c=add(e16,k24) pwq(e16c,z) e16d=add(e16,k32) pwq(e16d,one)
+h17=lit[647175875755122083] e17=add(e16,k40) pwq(e17,h17) e17a=add(e17,k8) pwq(e17a,k17) e17b=add(e17,k16) pwq(e17b,k16) e17c=add(e17,k24) pwq(e17c,z) e17d=add(e17,k32) pwq(e17d,z)
+h18=lit[5439652799690249017] e18=add(e17,k40) pwq(e18,h18) e18a=add(e18,k8) pwq(e18a,k18) e18b=add(e18,k16) pwq(e18b,k16) e18c=add(e18,k24) pwq(e18c,z) e18d=add(e18,k32) pwq(e18d,one)
+h19=lit[3460076341779015328] e19=add(e18,k40) pwq(e19,h19) e19a=add(e19,k8) pwq(e19a,k19) e19b=add(e19,k16) pwq(e19b,k17) e19c=add(e19,k24) pwq(e19c,z) e19d=add(e19,k32) pwq(e19d,one)
+h20=lit[12009782462284650645] e20=add(e19,k40) pwq(e20,h20) e20a=add(e20,k8) pwq(e20a,k20) e20b=add(e20,k16) pwq(e20b,z) e20c=add(e20,k24) pwq(e20c,z) e20d=add(e20,k32) pwq(e20d,one)
+h21=lit[2320701609568425347] e21=add(e20,k40) pwq(e21,h21) e21a=add(e21,k8) pwq(e21a,k21) e21b=add(e21,k16) pwq(e21b,z) e21c=add(e21,k24) pwq(e21c,z) e21d=add(e21,k32) pwq(e21d,z)
+h22=lit[14036390185638691690] e22=add(e21,k40) pwq(e22,h22) e22a=add(e22,k8) pwq(e22a,k22) e22b=add(e22,k16) pwq(e22b,z) e22c=add(e22,k24) pwq(e22c,k4) e22d=add(e22,k32) pwq(e22d,one)
+h23=lit[5772350790135622640] e23=add(e22,k40) pwq(e23,h23) e23a=add(e23,k8) pwq(e23a,k23) e23b=add(e23,k16) pwq(e23b,z) e23c=add(e23,k24) pwq(e23c,k4) e23d=add(e23,k32) pwq(e23d,z)
+h24=lit[12334170590929847546] e24=add(e23,k40) pwq(e24,h24) e24a=add(e24,k8) pwq(e24a,k24) e24b=add(e24,k16) pwq(e24b,z) e24c=add(e24,k24) pwq(e24c,z) e24d=add(e24,k32) pwq(e24d,z)
+h25=lit[11517889857399395553] e25=add(e24,k40) pwq(e25,h25) e25a=add(e25,k8) pwq(e25a,k25) e25b=add(e25,k16) pwq(e25b,z) e25c=add(e25,k24) pwq(e25c,z) e25d=add(e25,k32) pwq(e25d,z)
+h26=lit[1239175796708298334] e26=add(e25,k40) pwq(e26,h26) e26a=add(e26,k8) pwq(e26a,k26) e26b=add(e26,k16) pwq(e26b,z) e26c=add(e26,k24) pwq(e26c,z) e26d=add(e26,k32) pwq(e26d,z)
+h27=lit[6784203327934035010] e27=add(e26,k40) pwq(e27,h27) e27a=add(e27,k8) pwq(e27a,k27) e27b=add(e27,k16) pwq(e27b,z) e27c=add(e27,k24) pwq(e27c,z) e27d=add(e27,k32) pwq(e27d,z)
+h28=lit[3929114272712712900] e28=add(e27,k40) pwq(e28,h28) e28a=add(e28,k8) pwq(e28a,k28) e28b=add(e28,k16) pwq(e28b,k27) e28c=add(e28,k24) pwq(e28c,z) e28d=add(e28,k32) pwq(e28d,z)
+h29=lit[6317974291308382735] e29=add(e28,k40) pwq(e29,h29) e29a=add(e29,k8) pwq(e29a,k29) e29b=add(e29,k16) pwq(e29b,z) e29c=add(e29,k24) pwq(e29c,z) e29d=add(e29,k32) pwq(e29d,z)
+h30=lit[362325525084265754] e30=add(e29,k40) pwq(e30,h30) e30a=add(e30,k8) pwq(e30a,k30) e30b=add(e30,k16) pwq(e30b,z) e30c=add(e30,k24) pwq(e30c,z) e30d=add(e30,k32) pwq(e30d,z)
+h31=lit[4470750297702371816] e31=add(e30,k40) pwq(e31,h31) e31a=add(e31,k8) pwq(e31a,k31) e31b=add(e31,k16) pwq(e31b,z) e31c=add(e31,k24) pwq(e31c,z) e31d=add(e31,k32) pwq(e31d,z)
+h32=lit[13550434854117039585] e32=add(e31,k40) pwq(e32,h32) e32a=add(e32,k8) pwq(e32a,k32) e32b=add(e32,k16) pwq(e32b,z) e32c=add(e32,k24) pwq(e32c,z) e32d=add(e32,k32) pwq(e32d,z)
+h33=lit[6398383447643712497] e33=add(e32,k40) pwq(e33,h33) e33a=add(e33,k8) pwq(e33a,k33) e33b=add(e33,k16) pwq(e33b,z) e33c=add(e33,k24) pwq(e33c,z) e33d=add(e33,k32) pwq(e33d,one)
+h34=lit[2567895090895469514] e34=add(e33,k40) pwq(e34,h34) e34a=add(e34,k8) pwq(e34a,k34) e34b=add(e34,k16) pwq(e34b,z) e34c=add(e34,k24) pwq(e34c,z) e34d=add(e34,k32) pwq(e34d,one)
+h35=lit[1235623857124429301] e35=add(e34,k40) pwq(e35,h35) e35a=add(e35,k8) pwq(e35a,k35) e35b=add(e35,k16) pwq(e35b,z) e35c=add(e35,k24) pwq(e35c,z) e35d=add(e35,k32) pwq(e35d,one)
+h36=lit[10868014778396853976] e36=add(e35,k40) pwq(e36,h36) e36a=add(e36,k8) pwq(e36a,k36) e36b=add(e36,k16) pwq(e36b,z) e36c=add(e36,k24) pwq(e36c,z) e36d=add(e36,k32) pwq(e36d,one)
+h37=lit[13586183362854417167] e37=add(e36,k40) pwq(e37,h37) e37a=add(e37,k8) pwq(e37a,k37) e37b=add(e37,k16) pwq(e37b,z) e37c=add(e37,k24) pwq(e37c,two) e37d=add(e37,k32) pwq(e37d,z)
+h38=lit[4242948002237567129] e38=add(e37,k40) pwq(e38,h38) e38a=add(e38,k8) pwq(e38a,k38) e38b=add(e38,k16) pwq(e38b,z) e38c=add(e38,k24) pwq(e38c,two) e38d=add(e38,k32) pwq(e38d,z)
+h39=lit[8362432629951786469] e39=add(e38,k40) pwq(e39,h39) e39a=add(e39,k8) pwq(e39a,k39) e39b=add(e39,k16) pwq(e39b,z) e39c=add(e39,k24) pwq(e39c,z) e39d=add(e39,k32) pwq(e39d,one)
+h40=lit[8717273531559313756] e40=add(e39,k40) pwq(e40,h40) e40a=add(e40,k8) pwq(e40a,k40) e40b=add(e40,k16) pwq(e40b,z) e40c=add(e40,k24) pwq(e40c,z) e40d=add(e40,k32) pwq(e40d,one)
+h41=lit[6860172195720241041] e41=add(e40,k40) pwq(e41,h41) e41a=add(e41,k8) pwq(e41a,k41) e41b=add(e41,k16) pwq(e41b,k35) e41c=add(e41,k24) pwq(e41c,z) e41d=add(e41,k32) pwq(e41d,z)
+ret(k41)
+lit[0]
+
+uuu:u
+z=lit[0] one=lit[1] k8=lit[8] k16=lit[16] k24=lit[24] k32=lit[32] k40=lit[40]
+cnt=prq(0) i=cell(z)
+loop
+  ix=load(i) mi=lt(ix,cnt) brf(mi)
+  off=mul(ix,k40) base=add(k8,off) ep=add(0,base) eh=prq(ep)
+  hit=eq(eh,1)
+  if(hit)
+    e8=add(ep,k8) tid=prq(e8) e16=add(ep,k16) sid=prq(e16)
+    e24=add(ep,k24) ak=prq(e24) e32=add(ep,k32) ar=prq(e32)
+    pwq(2,tid) o8=add(2,k8) pwq(o8,sid) o16=add(2,k16) pwq(o16,ak) o24=add(2,k24) pwq(o24,ar)
+    ret(one)
+  end
+  ni=add(ix,one) store(i,ni)
+end
+ret(z)
+lit[0]
+
+uuu:u
+z=lit[0] one=lit[1] k8=lit[8] k16=lit[16] k40=lit[40]
+cnt=prq(0)
+cur=cell(1) hops=cell(z)
+loop
+  hv=load(hops) mh=lt(hv,k8) brf(mh)
+  cv=load(cur) is_z=eq(cv,z) if(is_z) ret(z) end
+  is_hit=eq(cv,2) if(is_hit) ret(one) end
+  m1=sub(cv,one) ok=lt(m1,cnt) no_ok=not(ok) if(no_ok) ret(z) end
+  off=mul(m1,k40) base=add(k8,off) ep=add(0,base) sp=add(ep,k16) next_id=prq(sp)
+  store(cur,next_id) nh=add(hv,one) store(hops,nh)
+end
+ret(z)
+lit[0]
+
+uuuu:u
+z=lit[0] one=lit[1]
+is_some=eq(0,one)
+if(is_some) rv=icall(2,1) ret(rv) end
+ret(3)
+lit[0]
+
+uuuuu:u
+z=lit[0] one=lit[1]
+is_ok=eq(0,one)
+if(is_ok) icall(2,1,3,4) ret(one) end
+pwq(3,z) pwq(4,1) ret(z)
+lit[0]
+
+uu:u
+z=lit[0] one=lit[1] k255=lit[255]
+bad=lt(k255,0) if(bad) ret(z) end
+pwq(1,0) ret(one)
+lit[0]
+
+uu:u
+z=lit[0] one=lit[1] kmax=lit[4294967295]
+bad=lt(kmax,0) if(bad) ret(z) end
+pwq(1,0) ret(one)
+lit[0]
+
+uuu:u
+z=lit[0] one=lit[1] two=lit[2] k8=lit[8]
+i=cell(one)
+loop
+  ix=load(i) mi=lt(ix,1) brf(mi)
+  ioff=mul(ix,k8) ip=add(0,ioff) key=prq(ip)
+  j=cell(ix) done_j=cell(z)
+  loop
+    jx=load(j) dj=load(done_j) hpos=lt(z,jx) nd=eq(dj,z)
+    s1=sel(hpos,one,z) s2=sel(nd,one,z) ug=and(s1,s2) bg=eq(ug,one) brf(bg)
+    pm1=sub(jx,one) poff=mul(pm1,k8) pp=add(0,poff) pv=prq(pp)
+    ord=icall(2,pv,key)
+    is_gt=eq(ord,two)
+    if(is_gt)
+      joff=mul(jx,k8) jp=add(0,joff) pwq(jp,pv)
+      store(j,pm1)
+    else
+      store(done_j,one)
+    end
+  end
+  fj=load(j) foff=mul(fj,k8) fp=add(0,foff) pwq(fp,key)
+  ni=add(ix,one) store(i,ni)
+end
+ret(one)
+lit[0]
+
+uu:u
+z=lit[0] one=lit[1] k8=lit[8] k16=lit[16]
+bytes_sz=mul(1,k8) ptr=halloc(bytes_sz)
+pwq(0,ptr) p8=add(0,k8) pwq(p8,z) p16=add(0,k16) pwq(p16,1)
+ok=lt(z,ptr) sel(ok,one,z)
+
+uu:u
+z=lit[0] one=lit[1] two=lit[2] k8=lit[8] k16=lit[16]
+ptr=prq(0) p8=add(0,k8) ln=prq(p8) p16=add(0,k16) cap=prq(p16)
+full=eq(ln,cap)
+cp_cell=cell(ptr)
+if(full)
+  ncap=mul(cap,two) nbytes=mul(ncap,k8) np=halloc(nbytes)
+  ci=cell(z)
+  loop
+    cx=load(ci) mc=lt(cx,ln) brf(mc)
+    co=mul(cx,k8) sp=add(ptr,co) sv=prq(sp) dp=add(np,co) pwq(dp,sv)
+    ncx=add(cx,one) store(ci,ncx)
+  end
+  hfree(ptr)
+  pwq(0,np) pwq(p16,ncap) store(cp_cell,np)
+end
+wp=load(cp_cell) woff=mul(ln,k8) wd=add(wp,woff) pwq(wd,1)
+nln=add(ln,one) pwq(p8,nln)
+add(nln,z)
+
+uu:u
+z=lit[0] one=lit[1] k8=lit[8]
+ptr=prq(0) p8=add(0,k8) ln=prq(p8)
+emp=eq(ln,z) if(emp) ret(z) end
+nln=sub(ln,one) off=mul(nln,k8) ep=add(ptr,off) ev=prq(ep)
+pwq(1,ev) pwq(p8,nln) ret(one)
+lit[0]
+
+uuu:u
+z=lit[0] one=lit[1] k8=lit[8]
+ptr=prq(0) p8=add(0,k8) ln=prq(p8)
+oob=lt(1,ln) no=not(oob) if(no) ret(z) end
+off=mul(1,k8) ep=add(ptr,off) ev=prq(ep)
+pwq(2,ev) ret(one)
+lit[0]
+
+u:u
+z=lit[0] one=lit[1]
+ptr=prq(0) ok=lt(z,ptr) if(ok) hfree(ptr) end
+pwq(0,z) add(one,z)
+
+uu:u
+z=lit[0] one=lit[1] k8=lit[8] k16=lit[16]
+ptr=halloc(1)
+pwq(0,ptr) p8=add(0,k8) pwq(p8,z) p16=add(0,k16) pwq(p16,1)
+ok=lt(z,ptr) sel(ok,one,z)
+
+uuu:u
+z=lit[0] one=lit[1] two=lit[2] k8=lit[8] k16=lit[16]
+ptr=prq(0) p8=add(0,k8) ln=prq(p8) p16=add(0,k16) cap=prq(p16)
+need=add(ln,2)
+grow=lt(cap,need)
+cp_cell=cell(ptr)
+if(grow)
+  nc0=mul(cap,two) g_ok=lt(nc0,need) ncap=sel(g_ok,need,nc0)
+  np=halloc(ncap)
+  ci=cell(z)
+  loop
+    cx=load(ci) mc=lt(cx,ln) brf(mc)
+    sp=add(ptr,cx) sv=prb(sp) dp=add(np,cx) pwb(dp,sv)
+    ncx=add(cx,one) store(ci,ncx)
+  end
+  hfree(ptr)
+  pwq(0,np) pwq(p16,ncap) store(cp_cell,np)
+end
+wp=load(cp_cell)
+bi=cell(z)
+loop
+  bx=load(bi) mb=lt(bx,2) brf(mb)
+  sp2=add(1,bx) bv=prb(sp2) doff=add(ln,bx) dp2=add(wp,doff) pwb(dp2,bv)
+  nbx=add(bx,one) store(bi,nbx)
+end
+nln=add(ln,2) pwq(p8,nln)
+add(nln,z)
+
+uuu:u
+z=lit[0] one=lit[1] k8=lit[8]
+ptr=prq(0) p8=add(0,k8) ln=prq(p8)
+same=eq(ln,2) nsame=not(same) if(nsame) ret(z) end
+i=cell(z)
+loop
+  ix=load(i) mi=lt(ix,ln) brf(mi)
+  pa=add(ptr,ix) ba=prb(pa) pb=add(1,ix) bb=prb(pb)
+  neq=eq(ba,bb) nn=not(neq) if(nn) ret(z) end
+  ni=add(ix,one) store(i,ni)
+end
+ret(one)
+lit[0]
+
+u:u
+z=lit[0] one=lit[1]
+ptr=prq(0) ok=lt(z,ptr) if(ok) hfree(ptr) end
+pwq(0,z) add(one,z)
+
+uu:u
+z=lit[0] one=lit[1] k8=lit[8] k16=lit[16]
+cur=cell(0) depth=cell(z) root=cell(z)
+loop
+  cv=load(cur) dv=load(depth) ok_p=lt(z,cv) ok_d=lt(dv,k16)
+  sp=sel(ok_p,one,z) sd=sel(ok_d,one,z) ug=and(sp,sd) bg=eq(ug,one) brf(bg)
+  code=prq(cv) store(root,code)
+  sp8=add(cv,k8) nxt=prq(sp8) store(cur,nxt)
+  nd=add(dv,one) store(depth,nd)
+end
+rc=load(root) pwq(1,rc)
+load(depth)

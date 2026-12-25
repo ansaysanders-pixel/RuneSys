@@ -1,0 +1,7 @@
+mod app
+use offset_derive_hash_crate
+
+fn 0(){
+  u0=call(offset_derive_hash_crate.offset_derive_hash_demo)
+  ret(u0)
+}

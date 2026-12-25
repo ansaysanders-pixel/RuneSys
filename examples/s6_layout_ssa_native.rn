@@ -1,0 +1,119 @@
+r4 named cap[ffi] use[std/subsys6_layout_ssa.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9]
+k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k17=lit[17] k18=lit[18] k19=lit[19]
+k20=lit[20] k21=lit[21] k22=lit[22] k23=lit[23] k24=lit[24] k32=lit[32] k40=lit[40] k42=lit[42] k47=lit[47]
+k64=lit[64] k72=lit[72] k193=lit[193] k195=lit[195] k224=lit[224] k1024=lit[1024] k2020=lit[2020]
+err=cell(z)
+
+sz_b=mnew(k64) szp=mptr(sz_b)
+al_b=mnew(k64) alp=mptr(al_b)
+of_b=mnew(k64) ofp=mptr(of_b)
+mt_b=mnew(k64) mtp=mptr(mt_b)
+pwq(szp,one) sz1=add(szp,k8) pwq(sz1,four) sz2=add(szp,k16) pwq(sz2,one) sz3=add(szp,k24) pwq(sz3,k8)
+pwq(alp,one) al1=add(alp,k8) pwq(al1,four) al2=add(alp,k16) pwq(al2,one) al3=add(alp,k24) pwq(al3,k8)
+
+rc_sz=mcall(0,0,szp,alp,four,z,z,ofp,mtp)
+o0=prq(ofp) op1=add(ofp,k8) o1=prq(op1) op2=add(ofp,k16) o2=prq(op2) op3=add(ofp,k24) o3=prq(op3)
+mt8=add(mtp,k8) rc_al=prq(mt8)
+c1=eq(rc_sz,k24) q1=not(c1) if(q1) store(err,one) end
+c2=eq(rc_al,k8) q2=not(c2) if(q2) store(err,two) end
+c3=eq(o1,four) q3=not(c3) if(q3) store(err,three) end
+c4=eq(o2,k8) q4=not(c4) if(q4) store(err,four) end
+c5=eq(o3,k16) q5=not(c5) if(q5) store(err,five) end
+
+pk_sz=mcall(0,0,szp,alp,four,one,z,ofp,mtp)
+po1=prq(op1) po2=prq(op2) po3=prq(op3) pk_al=prq(mt8)
+c6=eq(pk_sz,k14) q6=not(c6) if(q6) store(err,k6) end
+c7=eq(pk_al,one) q7=not(c7) if(q7) store(err,k7) end
+c8=eq(po3,k6) q8=not(c8) if(q8) store(err,k8) end
+
+al_sz=mcall(0,0,szp,alp,four,two,k16,ofp,mtp)
+al_al=prq(mt8)
+c9=eq(al_sz,k32) q9=not(c9) if(q9) store(err,k9) end
+c10=eq(al_al,k16) q10=not(c10) if(q10) store(err,k10) end
+
+k512=lit[512]
+ar_b=mnew(k1024) arp=mptr(ar_b)
+mcall(0,1,arp,k512)
+mk=mcall(0,3,arp)
+p_a=mcall(0,2,arp,three,one)
+p_b=mcall(0,2,arp,k24,k16)
+rem16=and(p_b,k15)
+c11=eq(rem16,z) q11=not(c11) if(q11) store(err,k11) end
+k123=lit[123] k99999=lit[99999] k888888888=lit[888888888]
+pwb(p_b,k123) pb4=add(p_b,four) pwd(pb4,k99999) pb16=add(p_b,k16) pwq(pb16,k888888888)
+rb0=prb(p_b) rd4=prd(pb4) rq16=prq(pb16)
+c12=eq(rb0,k123) q12=not(c12) if(q12) store(err,k12) end
+c13=eq(rd4,k99999) q13=not(c13) if(q13) store(err,k13) end
+c14=eq(rq16,k888888888) q14=not(c14) if(q14) store(err,k14) end
+mcall(0,4,arp,mk)
+
+pb=mnew(k64) pp=mptr(pb)
+k65=lit[65] k66=lit[66] k67=lit[67] k68=lit[68]
+pwb(pp,k65) p_1=add(pp,one) pwb(p_1,k66) p_2=add(pp,two) pwb(p_2,k67) p_3=add(pp,three) pwb(p_3,k68)
+mcall(0,6,p_1,pp,four)
+v_p1=prb(p_1) v_p4=add(pp,four) vb4=prb(v_p4)
+c15=eq(v_p1,k65) q15=not(c15) if(q15) store(err,k15) end
+c16=eq(vb4,k68) q16=not(c16) if(q16) store(err,k16) end
+ua_ok=mcall(0,8,pp,k888888888)
+c17=eq(ua_ok,one) q17=not(c17) if(q17) store(err,k17) end
+
+qb=mnew(k64) qp=mptr(qb)
+pwq(qp,k10) qp8=add(qp,k8) pwq(qp8,k12) qp16=add(qp,k16) pwq(qp16,k20)
+qsum=mcall(0,9,qp,three)
+c18=eq(qsum,k42) q18=not(c18) if(q18) store(err,k18) end
+
+stb=mnew(k64) stp=mptr(stb)
+yr=mcall(0,10,stp)
+c19=lt(k2020,yr) q19=not(c19) if(q19) store(err,k19) end
+
+irb=mnew(k1024) irp=mptr(irb)
+i0=add(irp,z) pwq(i0,one) a0_0=add(i0,k8) pwq(a0_0,three)
+i1o=mul(one,k40) i1=add(irp,i1o) pwq(i1,one) a1_0=add(i1,k8) pwq(a1_0,four)
+i2o=mul(two,k40) i2=add(irp,i2o) pwq(i2,three) a2_0=add(i2,k8) pwq(a2_0,z) a2_1=add(i2,k16) pwq(a2_1,one)
+i3o=mul(three,k40) i3=add(irp,i3o) pwq(i3,two)
+i4o=mul(four,k40) i4=add(irp,i4o) pwq(i4,one) a4_0=add(i4,k8) pwq(a4_0,k8)
+i5o=mul(five,k40) i5=add(irp,i5o) pwq(i5,five) a5_0=add(i5,k8) pwq(a5_0,three) a5_1=add(i5,k16) pwq(a5_1,four)
+i6o=mul(k6,k40) i6=add(irp,i6o) pwq(i6,three) a6_0=add(i6,k8) pwq(a6_0,five) a6_1=add(i6,k16) pwq(a6_1,two) b6=add(i6,k24) pwq(b6,one)
+i7o=mul(k7,k40) i7=add(irp,i7o) pwq(i7,three) a7_0=add(i7,k8) pwq(a7_0,five) a7_1=add(i7,k16) pwq(a7_1,two) b7=add(i7,k24) pwq(b7,one)
+i8o=mul(k8,k40) i8=add(irp,i8o) pwq(i8,five) a8_0=add(i8,k8) pwq(a8_0,three) a8_1=add(i8,k16) pwq(a8_1,four)
+i9o=mul(k9,k40) i9=add(irp,i9o) pwq(i9,k7) a9_0=add(i9,k8) pwq(a9_0,three) a9_1=add(i9,k16) pwq(a9_1,three)
+i10o=mul(k10,k40) i10=add(irp,i10o) pwq(i10,k8) a10_0=add(i10,k8) pwq(a10_0,k7)
+
+ev_before=mcall(0,11,irp,k11,five)
+nsccp=mcall(0,12,irp,k11)
+nalg=mcall(0,13,irp,k11)
+nlicm=mcall(0,15,irp,k11)
+ncse=mcall(0,14,irp,k11)
+ndce=mcall(0,16,irp,k11)
+ev_after=mcall(0,11,irp,k11,five)
+c20=eq(ev_before,k47) q20=not(c20) if(q20) store(err,k20) end
+c21=eq(ev_after,k47) q21=not(c21) if(q21) store(err,k21) end
+p1_ok=lt(z,nsccp) p2_ok=lt(one,nalg) p3_ok=lt(z,nlicm) p4_ok=lt(z,ncse) p5_ok=lt(one,ndce)
+sp1=sel(p1_ok,one,z) sp2=sel(p2_ok,one,z) sp3=sel(p3_ok,one,z) sp4=sel(p4_ok,one,z) sp5=sel(p5_ok,one,z)
+u12=and(sp1,sp2) u34=and(sp3,sp4) u14=and(u12,u34) uall=and(u14,sp5)
+c22=eq(uall,one) q22=not(c22) if(q22) store(err,k22) end
+
+cb=mnew(k64) cp=mptr(cb)
+clen=mcall(0,17,irp,k11,cp)
+has_cl=lt(k10,clen) q23=not(has_cl) if(q23) store(err,k23) end
+last_i=sub(clen,one) last_p=add(cp,last_i) last_b=prb(last_p)
+c24=eq(last_b,k195) q24=not(c24) if(q24) store(err,k24) end
+found_shl=cell(z) si=cell(z)
+loop
+  sx=load(si) lim=sub(clen,three) ms=lt(sx,lim) brf(ms)
+  p_s0=add(cp,sx) b_s0=prb(p_s0) p_s1=add(p_s0,one) b_s1=prb(p_s1) p_s2=add(p_s0,two) b_s2=prb(p_s2) p_s3=add(p_s0,three) b_s3=prb(p_s3)
+  m0=eq(b_s0,k72) m1=eq(b_s1,k193) m2=eq(b_s2,k224) m3=eq(b_s3,three)
+  sm0=sel(m0,one,z) sm1=sel(m1,one,z) sm2=sel(m2,one,z) sm3=sel(m3,one,z)
+  sa=and(sm0,sm1) sb=and(sm2,sm3) sc=and(sa,sb) bsc=eq(sc,one)
+  if(bsc) store(found_shl,one) end
+  nsx=add(sx,one) store(si,nsx)
+end
+fs=load(found_shl) k25=lit[25]
+c25=eq(fs,one) q25=not(c25) if(q25) store(err,k25) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(sz_b) mfree(al_b) mfree(of_b) mfree(mt_b) mfree(ar_b) mfree(pb) mfree(qb) mfree(stb) mfree(irb) mfree(cb)
+ret(rv)
+lit[0]

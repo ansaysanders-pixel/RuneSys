@@ -1,0 +1,55 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+uu:u
+  z=lit[0] one=lit[1] modv=lit[65521] k16=lit[16]
+  ac=cell(one) bc=cell(z) ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    p=add(0,iv) bv=prb(p)
+    av=load(ac) a1=add(av,bv) a2=rem(a1,modv) store(ac,a2)
+    b0=load(bc) b1=add(b0,a2) b2=rem(b1,modv) store(bc,b2)
+    nx=add(iv,one) store(ic,nx)
+  end
+  af=load(ac) bf=load(bc)
+  bhi=shl(bf,k16) res=or(bhi,af)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] one=lit[1] k8=lit[8] k16=lit[16]
+  h=xcall(0) p=xcall(1,h,z,k16)
+  pwq(p,one) p1=add(p,k8) pwq(p1,z)
+  ret(p)
+  lit[0]
+u:u
+  z=lit[0] k8=lit[8] k16=lit[16] m16=lit[65535]
+  h=xcall(0) p=xcall(1,h,z,k16)
+  a=and(0,m16) b=shr(0,k16) b2=and(b,m16)
+  pwq(p,a) p1=add(p,k8) pwq(p1,b2)
+  ret(p)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k8=lit[8] modv=lit[65521]
+  p1=add(0,k8)
+  a0=prq(0) b0=prq(p1)
+  ac=cell(a0) bc=cell(b0) ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,2) brf(c)
+    bp=add(1,iv) bv=prb(bp)
+    av=load(ac) a1=add(av,bv) a2=rem(a1,modv) store(ac,a2)
+    bv0=load(bc) b1=add(bv0,a2) b2=rem(b1,modv) store(bc,b2)
+    nx=add(iv,one) store(ic,nx)
+  end
+  af=load(ac) bf=load(bc)
+  pwq(0,af) pwq(p1,bf)
+  ret(z)
+  lit[0]
+u:u
+  k8=lit[8] k16=lit[16]
+  p1=add(0,k8) a=prq(0) b=prq(p1)
+  bhi=shl(b,k16) res=or(bhi,a)
+  ret(res)
+  lit[0]
+u:u
+  r=call(4,0)
+  ret(r)
+  lit[0]
+:u lit[0]

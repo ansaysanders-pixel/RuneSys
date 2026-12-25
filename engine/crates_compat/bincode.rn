@@ -1,0 +1,60 @@
+r4 named cap[ffi]
+uu:u
+  k8=lit[8]
+  pwq(1,0)
+  ret(k8)
+  lit[0]
+u:u
+  v=prq(0)
+  ret(v)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k8=lit[8]
+  pwq(2,1)
+  dst=add(2,k8)
+  ci=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    sp=add(0,iv)
+    b=prb(sp)
+    dp=add(dst,iv)
+    pwb(dp,b)
+    ni=add(iv,k1)
+    store(ci,ni)
+  end
+  tot=add(1,k8)
+  ret(tot)
+  lit[0]
+u:u
+  n=prq(0)
+  ret(n)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k8=lit[8] k42=lit[42] k64=lit[64]
+  val=lit[1311768467463790320]
+  buf=mnew(k64)
+  bp=mptr(buf)
+  w1=call(0,val,bp)
+  v1=call(1,bp)
+  ok1=eq(w1,k8)
+  ok2=eq(v1,val)
+  msg=bytes[52756e65537973]
+  mp=sptr(msg) ml=len(msg)
+  w2=call(2,mp,ml,bp)
+  dl=call(3,bp)
+  e_tot=add(ml,k8)
+  ok3=eq(w2,e_tot)
+  ok4=eq(dl,ml)
+  p_first=add(bp,k8)
+  b0=prb(p_first)
+  kR=lit[82]
+  ok5=eq(b0,kR)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z) u5=sel(ok5,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(a1,a2) a4=and(a3,u5)
+  all_ok=eq(a4,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(buf)
+  ret(out)
+  lit[0]

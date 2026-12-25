@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@ordering_wrap_crate::ordering_ops_demo)
+  b=call(@ordering_wrap_crate::wrapping_saturating_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

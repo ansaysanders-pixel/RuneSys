@@ -1,0 +1,62 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k10=lit[10] k15=lit[15] c0=lit[48] ca=lit[87]
+  ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    ip=add(0,iv) bv=prb(ip)
+    hi=shr(bv,k4) lo=and(bv,k15)
+    h_lt=lt(hi,k10) h_d=add(hi,c0) h_a=add(hi,ca) hc=sel(h_lt,h_d,h_a)
+    l_lt=lt(lo,k10) l_d=add(lo,c0) l_a=add(lo,ca) lc=sel(l_lt,l_d,l_a)
+    o0=mul(iv,k2) op0=add(2,o0) pwb(op0,hc)
+    op1=add(op0,one) pwb(op1,lc)
+    nx=add(iv,one) store(ic,nx)
+  end
+  outlen=mul(1,k2)
+  ret(outlen)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k10=lit[10] k15=lit[15] c0=lit[48] cA=lit[55]
+  ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    ip=add(0,iv) bv=prb(ip)
+    hi=shr(bv,k4) lo=and(bv,k15)
+    h_lt=lt(hi,k10) h_d=add(hi,c0) h_a=add(hi,cA) hc=sel(h_lt,h_d,h_a)
+    l_lt=lt(lo,k10) l_d=add(lo,c0) l_a=add(lo,cA) lc=sel(l_lt,l_d,l_a)
+    o0=mul(iv,k2) op0=add(2,o0) pwb(op0,hc)
+    op1=add(op0,one) pwb(op1,lc)
+    nx=add(iv,one) store(ic,nx)
+  end
+  outlen=mul(1,k2)
+  ret(outlen)
+  lit[0]
+u:u
+  c0=lit[48] c9=lit[57] cA=lit[65] cF=lit[70] ca=lit[97] cf=lit[102] k10=lit[10] err=lit[255]
+  lt0=lt(0,c0) ge0=not(lt0) gt9=lt(c9,0) le9=not(gt9)
+  if(ge0) if(le9) r0=sub(0,c0) ret(r0) end end
+  ltA=lt(0,cA) geA=not(ltA) gtF=lt(cF,0) leF=not(gtF)
+  if(geA) if(leF) d1=sub(0,cA) r1=add(d1,k10) ret(r1) end end
+  lta=lt(0,ca) gea=not(lta) gtf=lt(cf,0) lef=not(gtf)
+  if(gea) if(lef) d2=sub(0,ca) r2=add(d2,k10) ret(r2) end end
+  ret(err)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k255=lit[255] bad=lit[18446744073709551615]
+  rem2=rem(1,k2) odd=eq(rem2,one)
+  if(odd) ret(bad) end
+  half=div(1,k2)
+  ic=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,half) brf(c)
+    s0=mul(iv,k2) p0=add(0,s0) p1=add(p0,one)
+    b0=prb(p0) b1=prb(p1)
+    n0=call(2,b0) e0=eq(n0,k255) if(e0) ret(bad) end
+    n1=call(2,b1) e1=eq(n1,k255) if(e1) ret(bad) end
+    hi=shl(n0,k4) val=or(hi,n1)
+    op=add(2,iv) pwb(op,val)
+    nx=add(iv,one) store(ic,nx)
+  end
+  ret(half)
+  lit[0]
+:u lit[0]

@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k700=lit[700]
+  l=lt(0,k700) ge=not(l)
+  r=sel(ge,one,z)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1]
+  ok=lt(z,0)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]

@@ -1,0 +1,8 @@
+[package]
+name = "dep_core_crate"
+edition = "2021"
+build = "build.rs"
+
+[features]
+default = ["fast"]
+fast = []

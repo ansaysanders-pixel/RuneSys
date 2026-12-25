@@ -1,0 +1,76 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+u:u
+  c0=lit[48] c9=lit[57] cA=lit[65] cF=lit[70] ca=lit[97] cf=lit[102] k10=lit[10] err=lit[255]
+  lt0=lt(0,c0) ge0=not(lt0) gt9=lt(c9,0) le9=not(gt9)
+  if(ge0) if(le9) r0=sub(0,c0) ret(r0) end end
+  ltA=lt(0,cA) geA=not(ltA) gtF=lt(cF,0) leF=not(gtF)
+  if(geA) if(leF) d1=sub(0,cA) r1=add(d1,k10) ret(r1) end end
+  lta=lt(0,ca) gea=not(lta) gtf=lt(cf,0) lef=not(gtf)
+  if(gea) if(lef) d2=sub(0,ca) r2=add(d2,k10) ret(r2) end end
+  ret(err)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k8=lit[8] k13=lit[13] k18=lit[18] k23=lit[23] k36=lit[36] k255=lit[255] cDash=lit[45]
+  oklen=eq(1,k36) badlen=not(oklen) if(badlen) ret(z) end
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,k36) brf(c)
+    d8=eq(iv,k8) d13=eq(iv,k13) d18=eq(iv,k18) d23=eq(iv,k23)
+    p=add(0,iv) ch=prb(p)
+    is_d=cell(z)
+    if(d8) store(is_d,one) end
+    if(d13) store(is_d,one) end
+    if(d18) store(is_d,one) end
+    if(d23) store(is_d,one) end
+    dv=load(is_d) atdash=eq(dv,one)
+    if(atdash)
+      eqd=eq(ch,cDash) notd=not(eqd) if(notd) ret(z) end
+      ni1=add(iv,one) store(ic,ni1)
+    else
+      p1=add(p,one) ch1=prb(p1)
+      n0=call(0,ch) e0=eq(n0,k255) if(e0) ret(z) end
+      n1=call(0,ch1) e1=eq(n1,k255) if(e1) ret(z) end
+      hi=shl(n0,k4) val=or(hi,n1)
+      ov=load(oc) op=add(2,ov) pwb(op,val)
+      no=add(ov,one) store(oc,no)
+      ni2=add(iv,k2) store(ic,ni2)
+    end
+  end
+  ret(one)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k6=lit[6] k8=lit[8] k10=lit[10] k15=lit[15] k16=lit[16] k36=lit[36] c0=lit[48] ca=lit[87] cDash=lit[45]
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,k16) brf(c)
+    d4=eq(iv,k4) d6=eq(iv,k6) d8=eq(iv,k8) d10=eq(iv,k10)
+    need=cell(z)
+    if(d4) store(need,one) end
+    if(d6) store(need,one) end
+    if(d8) store(need,one) end
+    if(d10) store(need,one) end
+    nv=load(need) addd=eq(nv,one)
+    if(addd)
+      ov0=load(oc) opd=add(1,ov0) pwb(opd,cDash)
+      no0=add(ov0,one) store(oc,no0)
+    end
+    ip=add(0,iv) bv=prb(ip)
+    hi=shr(bv,k4) lo=and(bv,k15)
+    hlt=lt(hi,k10) hd=add(hi,c0) ha=add(hi,ca) hc=sel(hlt,hd,ha)
+    llt=lt(lo,k10) ld=add(lo,c0) la=add(lo,ca) lc=sel(llt,ld,la)
+    ov1=load(oc) op0=add(1,ov1) pwb(op0,hc)
+    op1=add(op0,one) pwb(op1,lc)
+    no1=add(ov1,k2) store(oc,no1)
+    ni=add(iv,one) store(ic,ni)
+  end
+  ret(k36)
+  lit[0]
+u:u
+  k4=lit[4] k6=lit[6] k15=lit[15]
+  p6=add(0,k6) b6=prb(p6)
+  v=shr(b6,k4) r=and(v,k15) ret(r) lit[0]
+u:u
+  z=lit[0] one=lit[1] k8=lit[8]
+  lo=prq(0) p8=add(0,k8) hi=prq(p8)
+  c=or(lo,hi) isz=eq(c,z) r=sel(isz,one,z) ret(r) lit[0]
+:u lit[0]

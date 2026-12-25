@@ -1,0 +1,140 @@
+r4 named cap[ffi]
+uu:u
+  m32=lit[4294967295] k31=lit[31] k32=lit[32]
+  x=and(0,m32) s=and(1,k31) inv=sub(k32,s) invm=and(inv,k31)
+  lo=shl(x,s) hi=shr(x,invm) o=or(lo,hi)
+  and(o,m32)
+uu:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l8=lit[8] l16=lit[16] l24=lit[24]
+  a0=add(0,1) b0=prb(a0)
+  a1=add(a0,l1) b1=prb(a1)
+  a2=add(a0,l2) b2=prb(a2)
+  a3=add(a0,l3) b3=prb(a3)
+  s0=shl(b0,l24) s1=shl(b1,l16) s2=shl(b2,l8)
+  t0=or(s0,s1) t1=or(t0,s2)
+  or(t1,b3)
+uuu:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l7=lit[7] l8=lit[8] l9=lit[9]
+  l14=lit[14] l16=lit[16] l20=lit[20] l24=lit[24] l30=lit[30] l40=lit[40] l60=lit[60] l64=lit[64] l80=lit[80]
+  k128=lit[128] k255=lit[255] m32=lit[4294967295]
+  ih0=lit[1732584193] ih1=lit[4023233417] ih2=lit[2562383102] ih3=lit[271733878] ih4=lit[3285377520]
+  h0c=cell(ih0) h1c=cell(ih1) h2c=cell(ih2) h3c=cell(ih3) h4c=cell(ih4)
+  k0=lit[1518500249] k1=lit[1859775393] k2=lit[2400959708] k3=lit[3395469782]
+
+  need=add(1,l9) nrem=rem(need,l64)
+  pad0=sub(l64,nrem) isz=eq(nrem,l0) pad=sel(isz,l0,pad0)
+  tlen=add(need,pad)
+  buf=mnew(tlen) msetlen(buf,tlen)
+  ic=cell(l0)
+  loop
+    ii=load(ic) go=lt(ii,tlen) brf(go)
+    msetb(buf,ii,l0)
+    ni=add(ii,l1) store(ic,ni)
+  end
+  store(ic,l0)
+  loop
+    ci=load(ic) cgo=lt(ci,1) brf(cgo)
+    sp=add(0,ci) sb=prb(sp) msetb(buf,ci,sb)
+    nci=add(ci,l1) store(ic,nci)
+  end
+  msetb(buf,1,k128)
+  bits=mul(1,l8)
+  bi0=sub(tlen,l8)
+  store(ic,l0)
+  loop
+    li=load(ic) lgo=lt(li,l8) brf(lgo)
+    sh1=sub(l7,li) sh=mul(sh1,l8)
+    blv=shr(bits,sh) bvb=and(blv,k255)
+    pos=add(bi0,li) msetb(buf,pos,bvb)
+    nli=add(li,l1) store(ic,nli)
+  end
+
+  wcap=lit[320]
+  w=mnew(wcap) msetlen(w,wcap)
+  bc=cell(l0)
+  loop
+    boff=load(bc) bgo=lt(boff,tlen) brf(bgo)
+    store(ic,l0)
+    loop
+      wi=load(ic) wgo=lt(wi,l16) brf(wgo)
+      wo=mul(wi,l4) bo=add(boff,wo)
+      b0=mgetb(buf,bo)
+      bo1=add(bo,l1) b1=mgetb(buf,bo1)
+      bo2=add(bo,l2) b2=mgetb(buf,bo2)
+      bo3=add(bo,l3) b3=mgetb(buf,bo3)
+      v0=shl(b0,l24) v1=shl(b1,l16) v2=shl(b2,l8)
+      vt0=or(v0,v1) vt1=or(vt0,v2) word=or(vt1,b3)
+      msetd(w,wi,word)
+      nwi=add(wi,l1) store(ic,nwi)
+    end
+    store(ic,l16)
+    loop
+      ei=load(ic) ego=lt(ei,l80) brf(ego)
+      i3=sub(ei,l3) i8=sub(ei,l8) i14=sub(ei,l14) i16=sub(ei,l16)
+      w3=mgetd(w,i3) w8=mgetd(w,i8) w14=mgetd(w,i14) w16=mgetd(w,i16)
+      x1=xor(w3,w8) x2=xor(x1,w14) x3=xor(x2,w16)
+      rot=call(0,x3,l1)
+      msetd(w,ei,rot)
+      nei=add(ei,l1) store(ic,nei)
+    end
+
+    la0=load(h0c) lb0=load(h1c) lc0=load(h2c) ld0=load(h3c) le0=load(h4c)
+    a=cell(la0) b=cell(lb0) c=cell(lc0) d=cell(ld0) e=cell(le0)
+    store(ic,l0)
+    loop
+      ri=load(ic) rgo=lt(ri,l80) brf(rgo)
+      av=load(a) bv=load(b) cv=load(c) dv=load(d) ev=load(e)
+      fc=cell(l0) kc=cell(l0)
+      lt20=lt(ri,l20)
+      if(lt20)
+        bc1=and(bv,cv) nb=xor(bv,m32) nbd=and(nb,dv) fv0=or(bc1,nbd)
+        store(fc,fv0) store(kc,k0)
+      else
+        lt40=lt(ri,l40)
+        if(lt40)
+          xb1=xor(bv,cv) fv1=xor(xb1,dv)
+          store(fc,fv1) store(kc,k1)
+        else
+          lt60=lt(ri,l60)
+          if(lt60)
+            m1=and(bv,cv) m2=and(bv,dv) m3=and(cv,dv) mo1=or(m1,m2) fv2=or(mo1,m3)
+            store(fc,fv2) store(kc,k2)
+          else
+            xb2=xor(bv,cv) fv3=xor(xb2,dv)
+            store(fc,fv3) store(kc,k3)
+          end
+        end
+      end
+      ra=call(0,av,l5) fv=load(fc) kv=load(kc) wv=mgetd(w,ri)
+      t1=add(ra,fv) t2=add(t1,ev) t3=add(t2,kv) t4=add(t3,wv) tmp=and(t4,m32)
+      nbv=call(0,bv,l30)
+      store(e,dv) store(d,cv) store(c,nbv) store(b,av) store(a,tmp)
+      nri=add(ri,l1) store(ic,nri)
+    end
+    oh0=load(h0c) fa=load(a) nh0a=add(oh0,fa) nh0=and(nh0a,m32) store(h0c,nh0)
+    oh1=load(h1c) fb=load(b) nh1a=add(oh1,fb) nh1=and(nh1a,m32) store(h1c,nh1)
+    oh2=load(h2c) fc2=load(c) nh2a=add(oh2,fc2) nh2=and(nh2a,m32) store(h2c,nh2)
+    oh3=load(h3c) fd=load(d) nh3a=add(oh3,fd) nh3=and(nh3a,m32) store(h3c,nh3)
+    oh4=load(h4c) fe=load(e) nh4a=add(oh4,fe) nh4=and(nh4a,m32) store(h4c,nh4)
+    nboff=add(boff,l64) store(bc,nboff)
+  end
+
+  mfree(w) mfree(buf)
+  out_h=mnew(l20) msetlen(out_h,l20)
+  fh0=load(h0c) fh1=load(h1c) fh2=load(h2c) fh3=load(h3c) fh4=load(h4c)
+  msetd(out_h,l0,fh0) msetd(out_h,l1,fh1) msetd(out_h,l2,fh2) msetd(out_h,l3,fh3) msetd(out_h,l4,fh4)
+  store(ic,l0)
+  loop
+    oi=load(ic) ogo=lt(oi,l5) brf(ogo)
+    hv=mgetd(out_h,oi)
+    ob=mul(oi,l4)
+    o0=shr(hv,l24) o0b=and(o0,k255) p_0=add(2,ob) pwb(p_0,o0b)
+    o1=shr(hv,l16) o1b=and(o1,k255) ob1=add(ob,l1) p_1=add(2,ob1) pwb(p_1,o1b)
+    o2=shr(hv,l8) o2b=and(o2,k255) ob2=add(ob,l2) p_2=add(2,ob2) pwb(p_2,o2b)
+    o3b=and(hv,k255) ob3=add(ob,l3) p_3=add(2,ob3) pwb(p_3,o3b)
+    noi=add(oi,l1) store(ic,noi)
+  end
+  mfree(out_h)
+  ret(l20)
+  lit[0]
+:u lit[0]

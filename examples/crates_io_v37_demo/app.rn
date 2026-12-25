@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:heap_deque_cap_crate]
+:u
+  l97=lit[97] l10=lit[10] l42=lit[42] e1=lit[175] e2=lit[53] s1=lit[101] s2=lit[102]
+  r1=crate_call(heap_deque_cap_crate::test_heap_cap,l97)
+  ok1=eq(r1,e1)
+  r2=crate_call(heap_deque_cap_crate::test_deque_contig,l10)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:syn] use[crate:quote] use[crate:proc-macro2] use[crate:darling] use[crate:clap_builder] use[crate:clap_derive] use[crate:clap_lex] use[crate:tracing-core] use[crate:tracing-subscriber] use[crate:tracing-log]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l9=lit[9] l10=lit[10] l12=lit[12] l42=lit[42] l45=lit[45] l65=lit[65] l118=lit[118]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  sy=crate_call(syn::syn_is_ident_start,l65)
+  ok1=eq(sy,l1)
+
+  qt=crate_call(quote::quote_stream_capacity,l5)
+  ok2=eq(qt,l12)
+
+  pm=crate_call(proc-macro2::pm2_span_join,l3,l9)
+  ok3=eq(pm,l9)
+
+  dl=crate_call(darling::darling_field_count_ok,l4,l4)
+  ok4=eq(dl,l1)
+
+  cb=crate_call(clap_builder::clap_builder_next_arg_idx,l7)
+  ok5=eq(cb,l8)
+
+  cd=crate_call(clap_derive::clap_derive_attr_flags,l3,l4)
+  ok6=eq(cd,l7)
+
+  cl=crate_call(clap_lex::clap_lex_is_short_flag,l45,l118)
+  ok7=eq(cl,l1)
+
+  tc=crate_call(tracing-core::tracing_core_interest_code,l2,l3)
+  ok8=eq(tc,l2)
+
+  ts=crate_call(tracing-subscriber::tracing_sub_layer_mask,l2,l4)
+  ok9=eq(ts,l6)
+
+  tl=crate_call(tracing-log::tracing_log_to_level,l9)
+  ok10=eq(tl,l5)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

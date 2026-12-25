@@ -1,0 +1,44 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] k32=lit[32] km32=lit[4294967295]
+  is_z=eq(0,z)
+  if(is_z) ret(z) end
+  sh=sub(k32,0)
+  m0=shl(km32,sh)
+  m=and(m0,km32)
+  ret(m)
+  lit[0]
+uu:u
+  m=call(0,1)
+  net=and(0,m)
+  ret(net)
+  lit[0]
+uu:u
+  km32=lit[4294967295]
+  m=call(0,1)
+  inv=xor(m,km32)
+  bcast=or(0,inv)
+  ret(bcast)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1]
+  n1=call(1,0,1)
+  n2=call(1,2,1)
+  eqv=eq(n1,n2)
+  r=sel(eqv,k1,z)
+  ret(r)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k24=lit[24] k42=lit[42]
+  net_ip=lit[3232235776]
+  in_ip=lit[3232235818]
+  out_ip=lit[3232236033]
+  exp_bc=lit[3232236031]
+  bc=call(2,net_ip,k24) ok1=eq(bc,exp_bc)
+  c1=call(3,net_ip,k24,in_ip) ok2=eq(c1,k1)
+  c2=call(3,net_ip,k24,out_ip) ok3=eq(c2,z)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all_ok=eq(a2,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

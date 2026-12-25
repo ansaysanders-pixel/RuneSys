@@ -1,0 +1,115 @@
+r4 named cap[ffi] ext[rust:rs_indexmap_ordered_sum,rs_smallvec_inline_sum,rs_bitflags_combine,rs_crc32fast_hash,rs_sha1_digest_len,rs_md5_digest_len,rs_glob_pattern_match,rs_walkdir_count_dir,rs_once_cell_init_add,rs_hyper_uri_port,rn_wrap_const_MAGIC_SEED,rn_wrap_ItemBox_free,rn_wrap_ItemBox_get,rn_wrap_sum_u64_slice,rn_wrap_make_seq,rn_wrap_try_box,rn_wrap_checked_box]
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+ten=lit[10]
+eleven=lit[11]
+thirteen=lit[13]
+fifteen=lit[15]
+sixteen=lit[16]
+twenty=lit[20]
+twentyfour=lit[24]
+thirtytwo=lit[32]
+acc=cell(z)
+
+im=xcall(0,five,six)
+im_ok=eq(im,eleven)
+if(im_ok) s0=load(acc) a0=add(s0,three) store(acc,a0) end
+
+sv=xcall(1,two,three,four)
+sv_exp=lit[9]
+sv_ok=eq(sv,sv_exp)
+if(sv_ok) s1=load(acc) a1=add(s1,three) store(acc,a1) end
+
+bf=xcall(2,one,four)
+bf_ok=eq(bf,five)
+if(bf_ok) s2=load(acc) a2=add(s2,three) store(acc,a2) end
+
+msg=bytes[72756e65]
+mp=sptr(msg)
+cr=xcall(3,mp,four)
+cr_ok=lt(z,cr)
+if(cr_ok) s3=load(acc) a3=add(s3,three) store(acc,a3) end
+
+s1d=xcall(4,mp,four)
+s1_ok=eq(s1d,twenty)
+if(s1_ok) s4=load(acc) a4=add(s4,three) store(acc,a4) end
+
+md=xcall(5,mp,four)
+md_ok=eq(md,sixteen)
+if(md_ok) s5=load(acc) a5=add(s5,three) store(acc,a5) end
+
+pat=bytes[72752a]
+pp=sptr(pat)
+gl=xcall(6,pp,three,mp,four)
+gl_ok=eq(gl,one)
+if(gl_ok) s6=load(acc) a6=add(s6,three) store(acc,a6) end
+
+dp=bytes[2e]
+dptr=sptr(dp)
+wd=xcall(7,dptr,one)
+wd_ok=lt(z,wd)
+if(wd_ok) s7=load(acc) a7=add(s7,three) store(acc,a7) end
+
+oc=xcall(8,five)
+oc_ok=eq(oc,fifteen)
+if(oc_ok) s8=load(acc) a8=add(s8,three) store(acc,a8) end
+
+uri=bytes[687474703a2f2f6c6f63616c686f73743a383038302f]
+up=sptr(uri)
+ulen=lit[22]
+hy=xcall(9,up,ulen)
+hy_exp=lit[8080]
+hy_ok=eq(hy,hy_exp)
+if(hy_ok) s9=load(acc) a9=add(s9,three) store(acc,a9) end
+
+ms=xcall(10)
+ms_ok=eq(ms,seven)
+if(ms_ok) s10=load(acc) a10=add(s10,two) store(acc,a10) end
+
+arr=mnew(twentyfour)
+msetlen(arr,twentyfour)
+mwq(arr,z,three)
+mwq(arr,eight,five)
+mwq(arr,sixteen,seven)
+ap=mptr(arr)
+sl_sum=xcall(13,ap,three)
+sl_ok=eq(sl_sum,fifteen)
+if(sl_ok) s11=load(acc) a11=add(s11,two) store(acc,a11) end
+mfree(arr)
+
+obuf=mnew(thirtytwo)
+msetlen(obuf,thirtytwo)
+op=mptr(obuf)
+seq_n=xcall(14,four,op,four)
+seq_ok=eq(seq_n,four)
+if(seq_ok) s12=load(acc) a12=add(s12,two) store(acc,a12) end
+mfree(obuf)
+
+b1=xcall(15,eleven)
+g1=xcall(12,b1)
+g1_ok=eq(g1,eleven)
+f1=xcall(11,b1)
+f1_ok=eq(f1,one)
+if(g1_ok) s13=load(acc) a13=add(s13,two) store(acc,a13) end
+
+b2=xcall(16,thirteen)
+g2=xcall(12,b2)
+g2_ok=eq(g2,thirteen)
+f2=xcall(11,b2)
+f2_ok=eq(f2,one)
+if(g2_ok) s14=load(acc) a14=add(s14,two) store(acc,a14) end
+if(f1_ok)
+  if(f2_ok)
+    s15=load(acc) a15=add(s15,two) store(acc,a15)
+  end
+end
+
+load(acc)

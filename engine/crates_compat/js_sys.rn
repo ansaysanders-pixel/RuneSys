@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] lim=lit[9007199254740992]
+  ok=lt(0,lim)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] lim=lit[4294967296]
+  ok=lt(0,lim)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]

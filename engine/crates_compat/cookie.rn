@@ -1,0 +1,75 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] k61=lit[61] k59=lit[59]
+  ci=cell(z) cres=cell(z) cdone=cell(z)
+  loop
+    iv=load(ci) dv=load(cdone)
+    iok=lt(iv,1) dz=eq(dv,z)
+    ui=sel(iok,k1,z) ud=sel(dz,k1,z) ugo=and(ui,ud) go=eq(ugo,k1)
+    brf(go)
+    p=add(0,iv) b=prb(p)
+    is_eq=eq(b,k61) is_sc=eq(b,k59)
+    if(is_eq)
+      store(cres,iv) store(cdone,k1)
+    end
+    if(is_sc)
+      store(cdone,k1)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cres)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k59=lit[59]
+  nlen=call(0,0,1)
+  nz=eq(nlen,z)
+  if(nz) ret(z) end
+  st=add(nlen,k1)
+  ci=cell(st) ccnt=cell(z) cdone=cell(z)
+  loop
+    iv=load(ci) dv=load(cdone)
+    iok=lt(iv,1) dz=eq(dv,z)
+    ui=sel(iok,k1,z) ud=sel(dz,k1,z) ugo=and(ui,ud) go=eq(ugo,k1)
+    brf(go)
+    p=add(0,iv) b=prb(p)
+    is_sc=eq(b,k59)
+    if(is_sc)
+      store(cdone,k1)
+    else
+      cv=load(ccnt) ncv=add(cv,k1) store(ccnt,ncv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k59=lit[59]
+  emp=eq(1,z)
+  if(emp) ret(z) end
+  ci=cell(z) ccnt=cell(k1)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    p=add(0,iv) b=prb(p)
+    is_sc=eq(b,k59)
+    if(is_sc)
+      cv=load(ccnt) ncv=add(cv,k1) store(ccnt,ncv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k3=lit[3] k6=lit[6] k7=lit[7] k42=lit[42]
+  hdr=bytes[73657373696f6e3d6162633132333b20506174683d2f3b20487474704f6e6c79]
+  hp=sptr(hdr) hl=len(hdr)
+  nl=call(0,hp,hl) ok1=eq(nl,k7)
+  vl=call(1,hp,hl) ok2=eq(vl,k6)
+  pc=call(2,hp,hl) ok3=eq(pc,k3)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

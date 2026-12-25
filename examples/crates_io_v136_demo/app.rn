@@ -1,0 +1,7 @@
+mod app
+use matches_utf8_rawptr_crate
+
+fn 0(){
+  u0=call(matches_utf8_rawptr_crate.matches_utf8_rawptr_demo)
+  ret(u0)
+}

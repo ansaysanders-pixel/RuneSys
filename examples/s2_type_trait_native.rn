@@ -1,0 +1,104 @@
+r4 named cap[ffi] use[std/subsys2_type_trait.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9]
+k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k17=lit[17] k18=lit[18] k19=lit[19]
+k20=lit[20] k21=lit[21] k22=lit[22] k23=lit[23] k24=lit[24] k25=lit[25] k26=lit[26] k42=lit[42] k64=lit[64]
+k200=lit[200] k4096=lit[4096] k8192=lit[8192]
+err=cell(z)
+
+hb=mnew(k8192) h=mptr(hb)
+mcall(0,0,h,k200)
+a=mcall(0,1,h)
+tu64=mcall(0,2,h,two)
+tbool=mcall(0,2,h,five)
+f_aa=mcall(0,3,h,one,a,a)
+c_var=mcall(0,1,h)
+f_u64_c=mcall(0,3,h,one,tu64,c_var)
+u1=mcall(0,6,h,f_aa,f_u64_c)
+cr=mcall(0,4,h,c_var)
+ar=mcall(0,4,h,a)
+b1=eq(u1,one) n1=not(b1) if(n1) store(err,one) end
+b2=eq(ar,tu64) n2=not(b2) if(n2) store(err,two) end
+b3=eq(cr,tu64) n3=not(b3) if(n3) store(err,three) end
+
+id_v=mcall(0,1,h)
+id_fn=mcall(0,3,h,one,id_v,id_v)
+id_u64=mcall(0,7,h,id_fn,id_v,tu64)
+id_bool=mcall(0,7,h,id_fn,id_v,tbool)
+exp_u=mcall(0,3,h,one,tu64,tu64)
+exp_b=mcall(0,3,h,one,tbool,tbool)
+iu_ok=mcall(0,6,h,id_u64,exp_u)
+ib_ok=mcall(0,6,h,id_bool,exp_b)
+b4=eq(iu_ok,one) n4=not(b4) if(n4) store(err,four) end
+b5=eq(ib_ok,one) n5=not(b5) if(n5) store(err,five) end
+
+bad_m=mcall(0,6,h,tu64,tbool)
+b6=eq(bad_m,z) n6=not(b6) if(n6) store(err,k6) end
+
+ov=mcall(0,1,h)
+ofn=mcall(0,3,h,one,ov,tu64)
+bad_o=mcall(0,6,h,ov,ofn)
+b7=eq(bad_o,z) n7=not(b7) if(n7) store(err,k7) end
+mfree(hb)
+
+tb=mnew(k8192) t=mptr(tb)
+mcall(0,8,t)
+tr_eq=lit[10] tr_ord=lit[11] tr_iter=lit[12] tr_into=lit[13] tr_ext=lit[14]
+ty_vec=lit[101] ty_it=lit[102] ty_elem=lit[103] ty_for=lit[104]
+nm_iter=lit[501] nm_item=lit[502]
+rt1=mcall(0,9,t,tr_eq,z,one)
+rt2=mcall(0,9,t,tr_ord,tr_eq,one)
+rt3=mcall(0,9,t,tr_iter,z,one)
+rt4=mcall(0,9,t,tr_into,z,one)
+rt5=mcall(0,9,t,tr_ext,z,z)
+rt_cyc=mcall(0,9,t,tr_eq,tr_ord,one)
+b8=eq(rt1,one) n8=not(b8) if(n8) store(err,k8) end
+b9=eq(rt2,one) n9=not(b9) if(n9) store(err,k9) end
+b10=eq(rt3,one) n10=not(b10) if(n10) store(err,k10) end
+b11=eq(rt4,one) n11=not(b11) if(n11) store(err,k11) end
+b12=eq(rt5,one) n12=not(b12) if(n12) store(err,k12) end
+b13=eq(rt_cyc,five) n13=not(b13) if(n13) store(err,k13) end
+
+ri_miss=mcall(0,10,t,tr_ord,ty_vec,one,one)
+b14=eq(ri_miss,four) n14=not(b14) if(n14) store(err,k14) end
+ri_orph=mcall(0,10,t,tr_ext,ty_for,z,two)
+b15=eq(ri_orph,two) n15=not(b15) if(n15) store(err,k15) end
+ri_eq=mcall(0,10,t,tr_eq,ty_vec,one,three)
+ri_ord=mcall(0,10,t,tr_ord,ty_vec,one,four)
+ri_dup=mcall(0,10,t,tr_eq,ty_vec,one,five)
+b16=eq(ri_eq,one) n16=not(b16) if(n16) store(err,k16) end
+b17=eq(ri_ord,one) n17=not(b17) if(n17) store(err,k17) end
+b18=eq(ri_dup,three) n18=not(b18) if(n18) store(err,k18) end
+
+mcall(0,10,t,tr_into,ty_vec,one,k6)
+mcall(0,10,t,tr_iter,ty_it,one,k7)
+mcall(0,11,t,tr_into,ty_vec,nm_iter,ty_it)
+mcall(0,11,t,tr_iter,ty_it,nm_item,ty_elem)
+proj=mcall(0,13,t,tr_into,nm_iter,tr_iter,nm_item,ty_vec)
+bd_ok=mcall(0,14,t,tr_ord,ty_vec)
+bd_no=mcall(0,14,t,tr_ord,ty_for)
+b19=eq(proj,ty_elem) n19=not(b19) if(n19) store(err,k19) end
+b20=eq(bd_ok,one) n20=not(b20) if(n20) store(err,k20) end
+b21=eq(bd_no,z) n21=not(b21) if(n21) store(err,k21) end
+mfree(tb)
+
+hr_ok=mcall(0,15,one,z,two)
+hr_bad=mcall(0,15,one,one,two)
+b22=eq(hr_ok,one) n22=not(b22) if(n22) store(err,k22) end
+b23=eq(hr_bad,z) n23=not(b23) if(n23) store(err,k23) end
+
+mb=mnew(k4096) m=mptr(mb)
+mcall(0,16,m,k64)
+id1=mcall(0,17,m,one,two,three,k8)
+id2=mcall(0,17,m,one,two,three,k8)
+id3=mcall(0,17,m,one,five,three,k8)
+mcall(0,19,m,two,two,three,three)
+cnt=mcall(0,18,m)
+b24=eq(id1,id2) n24=not(b24) if(n24) store(err,k24) end
+b25=eq(id1,id3) if(b25) store(err,k25) end
+b26=eq(cnt,k6) n26=not(b26) if(n26) store(err,k26) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(mb)
+ret(rv)
+lit[0]

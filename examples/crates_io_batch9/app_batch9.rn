@@ -1,0 +1,65 @@
+r4 named cap[ffi] use[crate:postcard] use[crate:ciborium] use[crate:ipnet] use[crate:mime] use[crate:textwrap] use[crate:similar] use[crate:form_urlencoded] use[crate:curve25519-dalek]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l11=lit[11] l15=lit[15] l17=lit[17] l23=lit[23] l24=lit[24] l42=lit[42] l64=lit[64] l128=lit[128]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  buf=mnew(l64) bp=mptr(buf)
+  k300=lit[300]
+  pn=crate_call(postcard::encode_varint,k300,bp)
+  pd=crate_call(postcard::decode_varint,bp,pn)
+  ok1=eq(pd,k300)
+
+  k1000=lit[1000]
+  cn=crate_call(ciborium::encode_uint,k1000,bp)
+  cd=crate_call(ciborium::decode_uint,bp)
+  ok2=eq(cd,k1000)
+
+  net_ip=lit[3232235776]
+  in_ip=lit[3232235818]
+  inc=crate_call(ipnet::contains,net_ip,l24,in_ip)
+  ok3=eq(inc,l1)
+
+  ms=bytes[6170706c69636174696f6e2f6a736f6e3b20636861727365743d7574662d38]
+  mp=sptr(ms) ml=len(ms)
+  mtl=crate_call(mime::type_len,mp,ml)
+  ok4=eq(mtl,l11)
+
+  tws=bytes[68656c6c6f20776f726c642066726f6d2072756e65737973]
+  twp=sptr(tws) twl=len(tws)
+  twn=crate_call(textwrap::fill,twp,twl,bp,l11)
+  twlc=crate_call(textwrap::line_count,bp,twn)
+  ok5=eq(twlc,l3)
+
+  sa=bytes[6b697474656e] sap=sptr(sa)
+  sb=bytes[73697474696e67] sbp=sptr(sb)
+  sops=crate_call(similar::diff_ops,sap,l6,sbp,l7)
+  ok6=eq(sops,l5)
+
+  fus=bytes[68656c6c6f20776f726c6426613d312b32]
+  fup=sptr(fus)
+  fun=crate_call(form_urlencoded::encode,fup,l17,bp)
+  ok7=eq(fun,l23)
+
+  fa=mnew(l128) fap=mptr(fa)
+  fb=mnew(l128) fbp=mptr(fb)
+  fo=mnew(l128) fop=mptr(fo)
+  z1=crate_call(curve25519-dalek::fe_zero,fap)
+  z2=crate_call(curve25519-dalek::fe_zero,fbp)
+  o15=mul(l15,l8) fa15=add(fap,o15) k1024=lit[1024]
+  pwq(fa15,k1024) pwq(fbp,k1024)
+  zm=crate_call(curve25519-dalek::fe_mul,fap,fbp,fop)
+  k608=lit[608]
+  feq=crate_call(curve25519-dalek::fe_eq_u64,fop,k608)
+  ok8=eq(feq,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  rf=sel(ok8,r6,s8)
+
+  mfree(fo) mfree(fb) mfree(fa) mfree(buf)
+  ret(rf) lit[0]

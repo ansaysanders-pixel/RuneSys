@@ -1,0 +1,6 @@
+r4 named cap[ffi] use[crate:slice_match_tuple_crate]
+:u
+  s=bytes[6131623263336434]
+  sp=sptr(s) sl=len(s)
+  r=crate_call(slice_match_tuple_crate::verify_v8_frontend,sp,sl)
+  ret(r) lit[0]

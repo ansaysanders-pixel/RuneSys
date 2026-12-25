@@ -1,0 +1,78 @@
+r4 named cap[ffi] use[engine/crates_compat/adler2.r4.rn] use[engine/crates_compat/crc32fast.r4.rn] use[engine/crates_compat/hex.r4.rn] use[engine/crates_compat/base64.r4.rn] use[engine/crates_compat/semver.r4.rn]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k9=lit[9] k10=lit[10] k42=lit[42] sz=lit[128]
+  wiki=bytes[57696b697065646961]
+  wp=sptr(wiki) wl=len(wiki)
+  a_wiki=mcall(0,0,wp,wl)
+  exp_wiki=lit[300286872]
+  ok1=eq(a_wiki,exp_wiki)
+
+  p1=bytes[000102] p2=bytes[030405]
+  ah=mcall(0,1)
+  p1p=sptr(p1) p1l=len(p1) p2p=sptr(p2) p2l=len(p2)
+  mcall(0,3,ah,p1p,p1l) mcall(0,3,ah,p2p,p2l)
+  a_st=mcall(0,4,ah)
+  exp_st=lit[2686992]
+  ok2=eq(a_st,exp_st)
+
+  digits=bytes[313233343536373839]
+  dp=sptr(digits) dl=len(digits)
+  c_all=mcall(1,0,dp,dl)
+  exp_crc=lit[3421780262]
+  ok3=eq(c_all,exp_crc)
+
+  d_a=bytes[31323334] d_b=bytes[3536373839]
+  ch=mcall(1,1)
+  dap=sptr(d_a) dal=len(d_a) dbp=sptr(d_b) dbl=len(d_b)
+  mcall(1,3,ch,dap,dal) mcall(1,3,ch,dbp,dbl)
+  c_st=mcall(1,4,ch)
+  ok4=eq(c_st,exp_crc)
+
+  hello=bytes[48656c6c6f]
+  hp=sptr(hello) hl=len(hello)
+  hex_out=mnew(sz) hop=mptr(hex_out)
+  hex_dec=mnew(sz) hdp=mptr(hex_dec)
+  hlen=mcall(2,0,hp,hl,hop)
+  hb0=prb(hop) hop9=add(hop,k9) hb9=prb(hop9)
+  dlen=mcall(2,3,hop,hlen,hdp)
+  db0=prb(hdp)
+  c52=lit[52] c102=lit[102] c72=lit[72]
+  ok5a=eq(hlen,k10) ok5b=eq(hb0,c52) ok5c=eq(hb9,c102) ok5d=eq(dlen,k5) ok5e=eq(db0,c72)
+
+  foo=bytes[666f6f] fo=bytes[666f]
+  fp=sptr(foo) fl=len(foo) fop=sptr(fo) fol=len(fo)
+  b64_o=mnew(sz) b64p=mptr(b64_o)
+  b64_d=mnew(sz) b64dp=mptr(b64_d)
+  bl1=mcall(3,4,fp,fl,b64p)
+  bc0=prb(b64p) b64p3=add(b64p,k3) bc3=prb(b64p3)
+  bdl=mcall(3,5,b64p,bl1,b64dp)
+  bdb0=prb(b64dp)
+  bl2=mcall(3,4,fop,fol,b64p)
+  bpad=prb(b64p3)
+  c90=lit[90] c118=lit[118] c61=lit[61]
+  ok6a=eq(bl1,k4) ok6b=eq(bc0,c90) ok6c=eq(bc3,c118) ok6d=eq(bdl,k3) ok6e=eq(bdb0,c102) ok6f=eq(bl2,k4) ok6g=eq(bpad,c61)
+
+  v_req=bytes[312e322e33] v_ok=bytes[312e332e30] v_big=bytes[322e302e30] v_bad=bytes[312e30312e3030]
+  vr_b=mnew(sz) vrp=mptr(vr_b)
+  vo_b=mnew(sz) vop=mptr(vo_b)
+  vb_b=mnew(sz) vbp=mptr(vb_b)
+  vx_b=mnew(sz) vxp=mptr(vx_b)
+  vr_s=sptr(v_req) vr_l=len(v_req)
+  vo_s=sptr(v_ok) vo_l=len(v_ok)
+  vb_s=sptr(v_big) vb_l=len(v_big)
+  vx_s=sptr(v_bad) vx_l=len(v_bad)
+  sp1=mcall(4,0,vr_s,vr_l,vrp)
+  sp2=mcall(4,0,vo_s,vo_l,vop)
+  sp3=mcall(4,0,vb_s,vb_l,vbp)
+  sp_bad=mcall(4,0,vx_s,vx_l,vxp)
+  mc_yes=mcall(4,2,vrp,vop)
+  mc_no=mcall(4,2,vrp,vbp)
+  ok7a=eq(sp1,one) ok7b=eq(sp2,one) ok7c=eq(sp3,one) ok7d=eq(sp_bad,z) ok7e=eq(mc_yes,one) ok7f=eq(mc_no,z)
+
+  r0=sel(ok1,k42,one) r1=sel(ok2,r0,one) r2=sel(ok3,r1,one) r3=sel(ok4,r2,one)
+  r4=sel(ok5a,r3,one) r5=sel(ok5b,r4,one) r6=sel(ok5c,r5,one) r7=sel(ok5d,r6,one) r8=sel(ok5e,r7,one)
+  r9=sel(ok6a,r8,one) r10=sel(ok6b,r9,one) r11=sel(ok6c,r10,one) r12=sel(ok6d,r11,one) r13=sel(ok6e,r12,one) r14=sel(ok6f,r13,one) r15=sel(ok6g,r14,one)
+  r16=sel(ok7a,r15,one) r17=sel(ok7b,r16,one) r18=sel(ok7c,r17,one) r19=sel(ok7d,r18,one) r20=sel(ok7e,r19,one) r21=sel(ok7f,r20,one)
+  mfree(hex_out) mfree(hex_dec) mfree(b64_o) mfree(b64_d) mfree(vr_b) mfree(vo_b) mfree(vb_b) mfree(vx_b)
+  ret(r21)
+  lit[0]

@@ -1,0 +1,147 @@
+r4 named cap[ffi] use[crate:sha2] use[crate:hmac] use[crate:chacha20] use[crate:serde_json] use[crate:regex] use[crate:http] use[crate:url] use[crate:flate2] use[crate:rand] use[crate:num-bigint]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l6=lit[6] l7=lit[7] l9=lit[9]
+  l12=lit[12] l25=lit[25] l32=lit[32] l33=lit[33] l37=lit[37] l42=lit[42]
+  l64=lit[64] l65=lit[65] l99=lit[99] l100=lit[100] l128=lit[128] l200=lit[200] l256=lit[256]
+  ca=lit[97] cb=lit[98] cc=lit[99] ck=lit[107] ce=lit[101] cy=lit[121]
+
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105]
+  s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  inb=mnew(l64) outb=mnew(l64)
+  msetlen(inb,l3) msetb(inb,l0,ca) msetb(inb,l1,cb) msetb(inb,l2,cc)
+  msetlen(outb,l64)
+  _sh=crate_call(sha2::Sha256::digest,inb,outb)
+  d0=crate_call(sha2::read_be32,outb,l0)
+  exp_sha=lit[3128432319]
+  ok1=eq(d0,exp_sha) bad1=not(ok1)
+  if(bad1) mfree(inb) mfree(outb) ret(s1) end
+
+  msgb=mnew(l128) mac=mnew(l64)
+  msetlen(inb,l3) msetb(inb,l0,ck) msetb(inb,l1,ce) msetb(inb,l2,cy)
+  hm=bytes[54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67]
+  hl=len(hm) msetlen(msgb,hl) msetlen(mac,l64)
+  ic=cell(l0)
+  loop
+    ii=load(ic) go=lt(ii,hl) brf(go)
+    ch=get(hm,ii) msetb(msgb,ii,ch)
+    ni=add(ii,l1) store(ic,ni)
+  end
+  _hm=crate_call(hmac::HmacSha256::mac,inb,msgb,mac)
+  m0=crate_call(hmac::read_be32,mac,l0)
+  exp_hm=lit[4156326900]
+  ok2=eq(m0,exp_hm) bad2=not(ok2)
+  if(bad2) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s2) end
+
+  key=mnew(l32) nonce=mnew(l12) ct=mnew(l64) pt=mnew(l64)
+  msetlen(key,l32) msetlen(nonce,l12) msetlen(ct,hl) msetlen(pt,hl)
+  store(ic,l0)
+  loop
+    ki=load(ic) kgo=lt(ki,l32) brf(kgo)
+    msetb(key,ki,ki)
+    ki1=add(ki,l1) store(ic,ki1)
+  end
+  n0=lit[150994944] n1=lit[1241513984]
+  msetd(nonce,l0,n0) msetd(nonce,l1,n1) msetd(nonce,l2,l0)
+  _enc=crate_call(chacha20::ChaCha20::apply_keystream,key,l1,nonce,msgb,hl,ct)
+  _dec=crate_call(chacha20::ChaCha20::apply_keystream,key,l1,nonce,ct,hl,pt)
+  b0_o=mgetb(msgb,l0) b0_d=mgetb(pt,l0)
+  b1_o=mgetb(msgb,l9) b1_d=mgetb(pt,l9)
+  c0_o=mgetb(ct,l0)
+  eqc1=eq(b0_o,b0_d) eqc2=eq(b1_o,b1_d) same_ct=eq(b0_o,c0_o)
+  bad3a=not(eqc1) bad3b=not(eqc2)
+  mfree(key) mfree(nonce) mfree(ct) mfree(pt)
+  if(bad3a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s3) end
+  if(bad3b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s3) end
+  if(same_ct) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s3) end
+
+  doc=bytes[7b226e616d65223a2272756e65222c22766572223a34327d]
+  kver=bytes[766572] kname=bytes[6e616d65]
+  jok=crate_call(serde_json::is_valid,doc)
+  jver=crate_call(serde_json::get_u64,doc,kver,l99)
+  jout=mnew(l64) jsl=crate_call(serde_json::get_str,doc,kname,jout)
+  eqj1=eq(jver,l42) eqj2=eq(jsl,l4)
+  bad4a=not(jok) bad4b=not(eqj1) bad4c=not(eqj2)
+  mfree(jout)
+  if(bad4a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s4) end
+  if(bad4b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s4) end
+  if(bad4c) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s4) end
+
+  txt=bytes[68656c6c6f2072756e657379732032303236]
+  pate=bytes[65] patr=bytes[72756e65]
+  rcnt=crate_call(regex::Regex::count,pate,txt)
+  rpos=crate_call(regex::Regex::find,patr,txt)
+  eqr1=eq(rcnt,l2) eqr2=eq(rpos,l6)
+  bad5a=not(eqr1) bad5b=not(eqr2)
+  if(bad5a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s5) end
+  if(bad5b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s5) end
+
+  resp=bytes[485454502f312e3120323030204f4b0d0a5365727665723a2052756e650d0a0d0a4869]
+  hn=bytes[536572766572]
+  hst=crate_call(http::Response::status,resp)
+  hbo=crate_call(http::Response::body_offset,resp)
+  hhv=crate_call(http::Response::header_value,resp,hn)
+  eqh1=eq(hst,l200) eqh2=eq(hbo,l33) eqh3=eq(hhv,l25)
+  bad6a=not(eqh1) bad6b=not(eqh2) bad6c=not(eqh3)
+  if(bad6a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s6) end
+  if(bad6b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s6) end
+  if(bad6c) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s6) end
+
+  us=bytes[6120622663]
+  uenc=mnew(l64)
+  ul=crate_call(url::encode,us,uenc)
+  uc1=mgetb(uenc,l1)
+  equ1=eq(ul,l9) equ2=eq(uc1,l37)
+  bad7a=not(equ1) bad7b=not(equ2)
+  mfree(uenc)
+  if(bad7a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s7) end
+  if(bad7b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s7) end
+
+  lz_src=mnew(l128) lz_dst=mnew(l256) lz_out=mnew(l128)
+  msetlen(lz_src,l128) msetlen(lz_dst,l256) msetlen(lz_out,l128)
+  store(ic,l0)
+  loop
+    li=load(ic) lgo=lt(li,l128) brf(lgo)
+    lv=rem(li,l7) lch=add(lv,l65) msetb(lz_src,li,lch)
+    li1=add(li,l1) store(ic,li1)
+  end
+  clen=crate_call(flate2::compress,lz_src,lz_dst)
+  msetlen(lz_dst,clen)
+  dlen=crate_call(flate2::decompress,lz_dst,lz_out)
+  eq_dl=eq(dlen,l128)
+  lza=mgetb(lz_src,l99) lzb=mgetb(lz_out,l99)
+  eq_lb=eq(lza,lzb)
+  bad8a=not(eq_dl) bad8b=not(eq_lb)
+  mfree(lz_src) mfree(lz_dst) mfree(lz_out)
+  if(bad8a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s8) end
+  if(bad8b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s8) end
+
+  rng=mnew(l64)
+  _rs=crate_call(rand::SeedableRng::seed_from_u64,rng,l1)
+  rn1=crate_call(rand::Rng::next_u32,rng)
+  exp_rn=lit[48271]
+  rn2=crate_call(rand::Rng::gen_range,rng,l100)
+  eqrn1=eq(rn1,exp_rn) ltrn2=lt(rn2,l100)
+  bad9a=not(eqrn1) bad9b=not(ltrn2)
+  mfree(rng)
+  if(bad9a) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s9) end
+  if(bad9b) mfree(inb) mfree(outb) mfree(msgb) mfree(mac) ret(s9) end
+
+  ba=mnew(l64) bb=mnew(l64) bsum=mnew(l64) bprod=mnew(l64)
+  v1=lit[1000000000] v2=lit[234567890] exp_sum=lit[1234567890]
+  m1=lit[12345] m2=lit[67890] exp_prod=lit[838102050]
+  la=crate_call(num-bigint::BigUint::from_u64,ba,v1) lb=crate_call(num-bigint::BigUint::from_u64,bb,v2)
+  lsum=crate_call(num-bigint::BigUint::add,ba,la,bb,lb,bsum)
+  got_sum=crate_call(num-bigint::BigUint::to_u64,bsum,lsum)
+  la2=crate_call(num-bigint::BigUint::from_u64,ba,m1) lb2=crate_call(num-bigint::BigUint::from_u64,bb,m2)
+  lprod=crate_call(num-bigint::BigUint::mul,ba,la2,bb,lb2,bprod)
+  got_prod=crate_call(num-bigint::BigUint::to_u64,bprod,lprod)
+  eqb1=eq(got_sum,exp_sum) eqb2=eq(got_prod,exp_prod)
+  bad10a=not(eqb1) bad10b=not(eqb2)
+  mfree(ba) mfree(bb) mfree(bsum) mfree(bprod)
+  mfree(inb) mfree(outb) mfree(msgb) mfree(mac)
+  if(bad10a) ret(s10) end
+  if(bad10b) ret(s10) end
+
+  ret(l42)
+  lit[0]

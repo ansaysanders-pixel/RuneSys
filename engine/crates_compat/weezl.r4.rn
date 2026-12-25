@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[1] lit[2] lit[12] cell2 loop load4 lt53 brf6 shl15 lt07 if8 ret5 end add51 store49 end ret3 lit[0] u:u lit[1] shl10 sub21 ret3 lit[0] :u lit[300] lit[9] lit[511] lit[0] lit[1] lit[42] call00 call16 eq61 eq72 sel843 sel943 and(10)(11) eq(12)4 sel(13)54 ret(14) lit[0]

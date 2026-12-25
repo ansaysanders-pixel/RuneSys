@@ -1,0 +1,13 @@
+r4 named cap[ffi]
+uu:u
+  r=mul(0,1)
+  ret(r)
+  lit[0]
+uu:u
+  lt1=lt(0,1)
+  d1=sub(1,0)
+  d2=sub(0,1)
+  d=sel(lt1,d1,d2)
+  r=mul(d,d)
+  ret(r)
+  lit[0]

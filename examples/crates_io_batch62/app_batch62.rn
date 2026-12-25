@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+:u
+  k20=lit[20] k130=lit[130] k19=lit[19] k8=lit[8] k2=lit[2] k15=lit[15]
+  k65527=lit[65527] one=lit[1] k53=lit[53] k5=lit[5] k100=lit[100]
+  k1000=lit[1000] k4=lit[4] k16=lit[16] k1024=lit[1024] k7=lit[7] k10=lit[10] k3=lit[3]
+  a0=call(@sha1_smol::sha1s_digest_len,k20)
+  a1=call(@sha1_smol::sha1s_block_cnt,k130)
+  b0=call(@sharded_slab::sslab_shard_idx,k19,k8)
+  b1=call(@sharded_slab::sslab_slot_ok,k2,k8)
+  c0=call(@signal_hook_registry::sigreg_is_sigint,k2)
+  c1=call(@signal_hook_registry::sigreg_sig_valid,k15)
+  d0=call(@simd_adler32::adler_mod_base,k65527)
+  d1=call(@simd_adler32::adler_is_init,one)
+  e0=call(@simple_dns::sdns_is_a_rec,one)
+  e1=call(@simple_dns::sdns_port_ok,k53)
+  f0=call(@skrifa::skrifa_glyph_ok,k5,k100)
+  f1=call(@skrifa::skrifa_units_ok,k1000)
+  g0=call(@smol::smol_is_ready,one)
+  g1=call(@smol::smol_tasks_ok,k4,k16)
+  h0=call(@snow::snow_is_handshake,one)
+  h1=call(@snow::snow_msg_len_ok,k1024)
+  i0=call(@spin::spin_is_locked,one)
+  i1=call(@spin::spin_backoff_next,k7)
+  j0=call(@sqlx::sqlx_pool_ok,k4,k10)
+  j1=call(@sqlx::sqlx_rows_pos,k3)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

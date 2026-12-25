@@ -1,0 +1,7 @@
+mod app
+use adler2_native_crate
+
+fn 0(){
+  u0=call(adler2_native_crate.adler2_native_demo)
+  ret(u0)
+}

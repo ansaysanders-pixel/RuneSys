@@ -1,0 +1,56 @@
+r4 named cap[ffi] use[crate:unicase] use[crate:cookie] use[crate:globset] use[crate:ghash] use[crate:hash32] use[crate:base16ct] use[crate:twox-hash] use[crate:idna]
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l10=lit[10] l12=lit[12] l16=lit[16] l42=lit[42] l64=lit[64]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  u_a=bytes[48656c6c6f] uap=sptr(u_a)
+  u_b=bytes[68454c4c4f] ubp=sptr(u_b)
+  ok1=crate_call(unicase::eq_ignore_ascii_case,uap,l5,ubp,l5)
+
+  ck=bytes[73657373696f6e3d6162633132333b20506174683d2f3b20487474704f6e6c79]
+  ckp=sptr(ck) ckl=len(ck)
+  ckn=crate_call(cookie::name_len,ckp,ckl)
+  ok2=eq(ckn,l7)
+
+  gp1=bytes[7372632f2a2e7273] gp1p=sptr(gp1) gp1l=len(gp1)
+  gp2=bytes[2a2e746f6d6c] gp2p=sptr(gp2) gp2l=len(gp2)
+  gt1=bytes[7372632f6d61696e2e7273] gt1p=sptr(gt1) gt1l=len(gt1)
+  ok3=crate_call(globset::is_match_any,gp1p,gp1l,gp2p,gp2l,gt1p,gt1l)
+
+  xh=lit[254693958867133330] xl=lit[17521468452017208952]
+  hh=lit[7415541639366192187] hl=lit[9821500150939659054]
+  ezh=lit[6786580794395615880]
+  gob=mnew(l16) gop=mptr(gob)
+  gz=crate_call(ghash::gf128_mul,xh,xl,hh,hl,gop,l0)
+  rzh=prq(gop)
+  ok4=eq(rzh,ezh)
+
+  hs=bytes[68656c6c6f] hsp=sptr(hs)
+  e_mm3=lit[613153351]
+  hm3=crate_call(hash32::murmur3_32,hsp,l5,l0)
+  ok5=eq(hm3,e_mm3)
+
+  b16s=bytes[666f6f626172] b16p=sptr(b16s)
+  b16b=mnew(l64) b16op=mptr(b16b)
+  b16n=crate_call(base16ct::encode,b16p,l6,b16op)
+  ok6=eq(b16n,l12)
+
+  e_xxh=lit[4211111929]
+  xx=crate_call(twox-hash::xxh32,hsp,l5,l0)
+  ok7=eq(xx,e_xxh)
+
+  ids=bytes[6dc3bc6e6368656e] idp=sptr(ids)
+  idbc=crate_call(idna::count_ascii,idp,l8)
+  ok8=eq(idbc,l6)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  rf=sel(ok8,r6,s8)
+
+  mfree(b16b) mfree(gob)
+  ret(rf) lit[0]

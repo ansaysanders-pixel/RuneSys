@@ -1,0 +1,37 @@
+struct[C:Color:r:8,g:8,b:8,a:8]
+---BODY---
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+sz=ssize(Color)
+c1=mnew(sz)
+msetlen(c1,sz)
+p1=mptr(c1)
+sset(Color,r,p1,two)
+sset(Color,g,p1,three)
+sset(Color,b,p1,four)
+sset(Color,a,p1,five)
+c2=mnew(sz)
+msetlen(c2,sz)
+p2=mptr(c2)
+cl=call(0,p1,p2)
+sm=call(1,p2)
+mfree(c1)
+mfree(c2)
+hyg_sum3!(s1,two,three,four)
+hyg_sum3!(s2,s1,five,five)
+sm_exp=lit[14]
+sm_ok=eq(sm,sm_exp)
+cl_ok=eq(cl,one)
+ans_val=lit[23]
+ret_v=add(s2,ans_val)
+if(sm_ok)
+  if(cl_ok)
+    ret(ret_v)
+  end
+end
+lit[0]

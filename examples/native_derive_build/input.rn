@@ -1,0 +1,33 @@
+build_cfg[BONUS=10]
+derive[Eq,Hash,Default:Point:x:8,y:8]
+---BODY---
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+sz=ssize(Point)
+buf=mnew(sz)
+msetlen(buf,sz)
+ptr=mptr(buf)
+sset(Point,x,ptr,two)
+sset(Point,y,ptr,three)
+px=sget(Point,x,ptr)
+py=sget(Point,y,ptr)
+eq_ok=call(0,px,py,two,three)
+h=call(1,px,py)
+d=call(2)
+mfree(buf)
+bonus=const(BONUS)
+base=lit[31]
+s1=add(base,eq_ok)
+s2=add(s1,bonus)
+h_exp=lit[61]
+h_ok=eq(h,h_exp)
+d_ok=eq(d,z)
+if(h_ok)
+  if(d_ok)
+    ret(s2)
+  end
+end
+lit[0]

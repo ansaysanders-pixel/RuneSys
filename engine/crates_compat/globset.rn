@@ -1,0 +1,88 @@
+r4 named cap[ffi]
+uuuu:u
+  z=lit[0] k1=lit[1] k42=lit[42] k63=lit[63]
+  kerr=lit[18446744073709551615]
+  cpi=cell(z) cti=cell(z) cstar=cell(kerr) cmt=cell(z) cdone=cell(z)
+  loop
+    dv=load(cdone) dz=eq(dv,z) brf(dz)
+    ti=load(cti) t_in=lt(ti,3)
+    if(t_in)
+      pi=load(cpi) p_in=lt(pi,1)
+      if(p_in)
+        pp=add(0,pi) pb=prb(pp)
+        tp=add(2,ti) tb=prb(tp)
+        is_q=eq(pb,k63) is_eq=eq(pb,tb)
+        u1=sel(is_q,k1,z) u2=sel(is_eq,k1,z) um=or(u1,u2) mch=eq(um,k1)
+        if(mch)
+          npi=add(pi,k1) nti=add(ti,k1)
+          store(cpi,npi) store(cti,nti)
+        else
+          is_st=eq(pb,k42)
+          if(is_st)
+            store(cstar,pi)
+            store(cmt,ti)
+            npi2=add(pi,k1) store(cpi,npi2)
+          else
+            sv=load(cstar) es=eq(sv,kerr) has_s=not(es)
+            if(has_s)
+              npi3=add(sv,k1) store(cpi,npi3)
+              mv=load(cmt) nmv=add(mv,k1)
+              store(cmt,nmv) store(cti,nmv)
+            else
+              store(cdone,k1)
+            end
+          end
+        end
+      else
+        sv2=load(cstar) es2=eq(sv2,kerr) has_s2=not(es2)
+        if(has_s2)
+          npi4=add(sv2,k1) store(cpi,npi4)
+          mv2=load(cmt) nmv2=add(mv2,k1)
+          store(cmt,nmv2) store(cti,nmv2)
+        else
+          store(cdone,k1)
+        end
+      end
+    else
+      store(cdone,k1)
+    end
+  end
+  f_ti=load(cti)
+  t_end=eq(f_ti,3)
+  if(t_end)
+    cp2=cell(z)
+    pi0=load(cpi) store(cp2,pi0)
+    loop
+      pv=load(cp2) pin=lt(pv,1) brf(pin)
+      pp2=add(0,pv) pb2=prb(pp2)
+      is_st2=eq(pb2,k42) not_st2=not(is_st2)
+      if(not_st2) ret(z) end
+      npv=add(pv,k1) store(cp2,npv)
+    end
+    ret(k1)
+  end
+  ret(z)
+  lit[0]
+uuuuuu:u
+  z=lit[0] k1=lit[1]
+  m1=call(0,0,1,4,5) b1=eq(m1,k1)
+  m2=call(0,2,3,4,5) b2=eq(m2,k1)
+  u1=sel(b1,k1,z) u2=sel(b2,k1,z)
+  res=or(u1,u2)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k42=lit[42]
+  pat1=bytes[7372632f2a2e7273] p1=sptr(pat1) l1=len(pat1)
+  pat2=bytes[2a2e746f6d6c] p2=sptr(pat2) l2=len(pat2)
+  txt1=bytes[7372632f6d61696e2e7273] t1=sptr(txt1) tl1=len(txt1)
+  txt2=bytes[436172676f2e746f6d6c] t2=sptr(txt2) tl2=len(txt2)
+  txt3=bytes[524541444d452e6d64] t3=sptr(txt3) tl3=len(txt3)
+  r1=call(1,p1,l1,p2,l2,t1,tl1) ok1=eq(r1,k1)
+  r2=call(1,p1,l1,p2,l2,t2,tl2) ok2=eq(r2,k1)
+  r3=call(1,p1,l1,p2,l2,t3,tl3) ok3=eq(r3,z)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,49 @@
+r4 named cap[ffi] use[crate:serde_yaml] use[crate:json-patch] use[crate:jiff] use[crate:time] use[crate:web-time] use[crate:sha2] use[crate:hmac] use[crate:chacha20] use[crate:argon2] use[crate:scrypt]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l7=lit[7] l8=lit[8] l10=lit[10] l16=lit[16] l29=lit[29] l38=lit[38] l42=lit[42]
+  l2024=lit[2024] l3723=lit[3723] l8192=lit[8192] l16384=lit[16384] l305419896=lit[305419896] l2014458966=lit[2014458966] l878082066=lit[878082066]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  sy_b=bytes[2d2d2d0a613a20310a623a2032] sy_p=sptr(sy_b) sy_l=len(sy_b)
+  sy=crate_call(serde_yaml::is_yaml_doc_sep,sy_p,sy_l)
+  ok1=eq(sy,l1)
+
+  jp_b=bytes[5b7b7d2c7b7d5d] jp_p=sptr(jp_b) jp_l=len(jp_b)
+  jp=crate_call(json-patch::count_patch_ops,jp_p,jp_l)
+  ok2=eq(jp,l2)
+
+  jf=crate_call(jiff::days_in_month_jiff,l2024,l2)
+  ok3=eq(jf,l29)
+
+  tm=crate_call(time::hms_to_secs,l1,l2,l3)
+  ok4=eq(tm,l3723)
+
+  wt=crate_call(web-time::saturating_dur_sub,l10,l3)
+  ok5=eq(wt,l7)
+
+  sh=crate_call(sha2::sha256_rotr,l305419896,l8)
+  ok6=eq(sh,l2014458966)
+
+  hm=crate_call(hmac::hmac_ipad_byte,l16)
+  ok7=eq(hm,l38)
+
+  cc=crate_call(chacha20::chacha_rotl32,l305419896,l8)
+  ok8=eq(cc,l878082066)
+
+  ar=crate_call(argon2::argon2_block_bytes,l8)
+  ok9=eq(ar,l8192)
+
+  sc=crate_call(scrypt::scrypt_mem_bytes,l16,l8)
+  ok10=eq(sc,l16384)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

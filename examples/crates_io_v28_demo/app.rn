@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:heap_deque_pow_crate]
+:u
+  l42=lit[42] k115=lit[115] k146=lit[146]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(heap_deque_pow_crate::deque_heap_append_v28_test)
+  ok1=eq(r1,k115)
+
+  r2=crate_call(heap_deque_pow_crate::strict_pow_v28_test)
+  ok2=eq(r2,k146)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

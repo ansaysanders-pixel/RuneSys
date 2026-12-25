@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[crate:html5ever] use[crate:markup5ever] use[crate:ego-tree] use[crate:selectors] use[crate:markdown] use[crate:xmltree] use[crate:plist] use[crate:serde_urlencoded] use[crate:serde_json] use[crate:toml_datetime]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l10=lit[10] l42=lit[42] l104=lit[104] l66051=lit[66051]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  h5_b=bytes[3c6469763e3c703e3c2f703e3c2f6469763e] h5_p=sptr(h5_b) h5_l=len(h5_b)
+  h5=crate_call(html5ever::count_html_open_tags,h5_p,h5_l)
+  ok1=eq(h5,l2)
+
+  m5=crate_call(markup5ever::ns_id_from_byte,l104)
+  ok2=eq(m5,l1)
+
+  eg=crate_call(ego-tree::tree_node_children,l5)
+  ok3=eq(eg,l4)
+
+  sl=crate_call(selectors::selector_specificity,l1,l2,l3)
+  ok4=eq(sl,l66051)
+
+  md_b=bytes[232323204869] md_p=sptr(md_b) md_l=len(md_b)
+  md=crate_call(markdown::heading_level,md_p,md_l)
+  ok5=eq(md,l3)
+
+  xt_b=bytes[3c6120783d22312220793d2232222f3e] xt_p=sptr(xt_b) xt_l=len(xt_b)
+  xt=crate_call(xmltree::count_xml_attrs,xt_p,xt_l)
+  ok6=eq(xt,l2)
+
+  pl_b=bytes[62706c6973743030] pl_p=sptr(pl_b) pl_l=len(pl_b)
+  pl=crate_call(plist::is_bplist_magic,pl_p,pl_l)
+  ok7=eq(pl,l1)
+
+  su_b=bytes[613d3126623d3226633d33] su_p=sptr(su_b) su_l=len(su_b)
+  su=crate_call(serde_urlencoded::count_query_pairs,su_p,su_l)
+  ok8=eq(su,l3)
+
+  sj_b=bytes[7b2261223a312c2262223a327d] sj_p=sptr(sj_b) sj_l=len(sj_b)
+  sj=crate_call(serde_json::is_json_object,sj_p,sj_l)
+  ok9=eq(sj,l1)
+
+  td=crate_call(toml_datetime::is_iso_date_len,l10)
+  ok10=eq(td,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

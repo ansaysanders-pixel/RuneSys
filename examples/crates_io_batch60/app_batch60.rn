@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:regex,crate:regex_automata,crate:ring,crate:rusqlite,crate:russh,crate:resvg,crate:ropey,crate:rfd,crate:rquickjs,crate:redox_syscall]
+:u
+  l42=lit[42] exp=lit[58] bad=lit[160]
+  k0=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k22=lit[22] k32=lit[32] k42=lit[42] k2048=lit[2048]
+  r1=crate_call(regex::regex_is_meta,k42)
+  r2=crate_call(regex_automata::rauto_is_match_state,k3)
+  r3=crate_call(ring::ring_sha256_len_ok,k32)
+  r4=crate_call(rusqlite::rusql_is_ok,k0)
+  r5=crate_call(russh::russh_is_ssh_port,k22)
+  r6=crate_call(resvg::resvg_rgba_bytes,k3,k4)
+  r7=crate_call(ropey::ropey_chunk_cnt,k2048)
+  r8=crate_call(rfd::rfd_is_ok_btn,k1)
+  r9=crate_call(rquickjs::rquickjs_is_int_tag,k0)
+  r10=crate_call(redox_syscall::redoxsys_is_err,k2)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

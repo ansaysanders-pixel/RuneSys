@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k7=lit[7]
+  k10=lit[10] k16=lit[16] k32=lit[32] k65=lit[65] k100=lit[100] k256=lit[256]
+  a0=call(@crypto_common::ccom_block_size_ok,k16)
+  a1=call(@crypto_common::ccom_key_len_ok,k32)
+  b0=call(@crypto_primes::cprime_is_odd,k7)
+  b1=call(@crypto_primes::cprime_bits_ok,k256)
+  c0=call(@cssparser_macros::cssm_ident_ok,k4)
+  c1=call(@cssparser_macros::cssm_case_eq,k65,k65)
+  d0=call(@ctor::ctor_priority_ok,k100)
+  d1=call(@ctor::ctor_registered,one)
+  e0=call(@ctor_proc_macro::cpm_attr_ok,k2)
+  e1=call(@ctor_proc_macro::cpm_arity_zero,z)
+  f0=call(@ctutils::ctu_ct_eq,k5,k5)
+  f1=call(@ctutils::ctu_ct_select,one,k3,k7)
+  g0=call(@curve25519_dalek_derive::cdd_backend_ok,one)
+  g1=call(@curve25519_dalek_derive::cdd_scalar_bytes_ok,k32)
+  h0=call(@darling_core::dcore_field_ok,k4)
+  h1=call(@darling_core::dcore_span_ok,k2,k10)
+  i0=call(@darling_macro::dmac_derive_ok,k3)
+  i1=call(@darling_macro::dmac_attrs_ok,k5)
+  j0=call(@dart_sys::dart_handle_ok,one)
+  j1=call(@dart_sys::dart_port_valid,k10)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

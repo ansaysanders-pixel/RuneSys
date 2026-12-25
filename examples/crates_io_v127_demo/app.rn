@@ -1,0 +1,7 @@
+mod app
+use subslice_cmp_crate
+
+fn 0(){
+  u0=call(subslice_cmp_crate.subslice_cmp_demo)
+  ret(u0)
+}

@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[crate:dirs] use[crate:etcetera] use[crate:shellexpand] use[crate:ignore] use[crate:nu-ansi-term] use[crate:colored] use[crate:console] use[crate:indicatif] use[crate:filetime] use[crate:mime_guess]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l5=lit[5] l10=lit[10] l24=lit[24] l25=lit[25] l32=lit[32] l42=lit[42] l100=lit[100]
+  ft_exp=lit[116444736000000000]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  d_b=bytes[433a5c5573657273] d_p=sptr(d_b) d_l=len(d_b)
+  dr=crate_call(dirs::is_abs_path,d_p,d_l)
+  ok1=eq(dr,l1)
+
+  et=crate_call(etcetera::xdg_dir_len,l10,l5)
+  ok2=eq(et,l24)
+
+  sh_b=bytes[24484f4d452f2455534552] sh_p=sptr(sh_b) sh_l=len(sh_b)
+  sh=crate_call(shellexpand::count_dollar_vars,sh_p,sh_l)
+  ok3=eq(sh,l2)
+
+  ig_b=bytes[2320636f6d6d656e74] ig_p=sptr(ig_b) ig_l=len(ig_b)
+  ig=crate_call(ignore::is_comment_line,ig_p,ig_l)
+  ok4=eq(ig,l1)
+
+  na=crate_call(nu-ansi-term::sgr_fg_code,l2)
+  ok5=eq(na,l32)
+
+  cl=crate_call(colored::style_mask,l1,l0,l1)
+  ok6=eq(cl,l5)
+
+  cs_b=bytes[1b5b33316d68691b5b306d] cs_p=sptr(cs_b) cs_l=len(cs_b)
+  cs=crate_call(console::strip_ansi_len,cs_p,cs_l)
+  ok7=eq(cs,l2)
+
+  ind=crate_call(indicatif::progress_pct,l25,l100)
+  ok8=eq(ind,l25)
+
+  ft=crate_call(filetime::unix_to_filetime,l0)
+  ok9=eq(ft,ft_exp)
+
+  mg_b=bytes[747874] mg_p=sptr(mg_b) mg_l=len(mg_b)
+  mg=crate_call(mime_guess::is_text_ext,mg_p,mg_l)
+  ok10=eq(mg,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,278 @@
+r4 named cap[cli,fs.r,fs.w,ffi] ext[kernel32.dll:CreateProcessA,WaitForSingleObject,CloseHandle]
+mx:u
+z=lit[0]
+o=lit[1]
+ln=len(1)
+i=cell(z)
+loop
+  iv=load(i)
+  ok=lt(iv,ln)
+  brf(ok)
+  b=get(1,iv)
+  mpush(0,b)
+  inext=add(iv,o)
+  store(i,inext)
+end
+ret(z)
+lit[0]
+
+m:u
+z=lit[0]
+o=lit[1]
+cap104=lit[104]
+cap24=lit[24]
+inf=lit[4294967295]
+si=mnew(cap104)
+msetlen(si,cap104)
+i=cell(z)
+loop
+  iv=load(i)
+  ok=lt(iv,cap104)
+  brf(ok)
+  mset(si,iv,z)
+  inext=add(iv,o)
+  store(i,inext)
+end
+mwd(si,z,cap104)
+pi=mnew(cap24)
+msetlen(pi,cap24)
+mwq(pi,z,z)
+eight=lit[8]
+sixteen=lit[16]
+mwq(pi,eight,z)
+mwq(pi,sixteen,z)
+sip=mptr(si)
+pip=mptr(pi)
+cp=mptr(0)
+okp=xcall(0,z,cp,z,z,z,z,z,z,sip,pip)
+hp=mrq(pi,z)
+ht=mrq(pi,eight)
+w=xcall(1,hp,inf)
+c1=xcall(2,hp)
+c2=xcall(2,ht)
+mfree(si)
+mfree(pi)
+ret(okp)
+lit[0]
+
+mxx:u
+z=lit[0]
+o=lit[1]
+d0=lit[48]
+d9=lit[57]
+slen=len(1)
+klen=len(2)
+pos=cell(z)
+found=cell(z)
+loop
+  pv=load(pos)
+  fv=load(found)
+  f0=eq(fv,z)
+  endp=add(pv,klen)
+  ltx=lt(endp,slen)
+  f0u=sel(f0,o,z)
+  ltu=sel(ltx,o,z)
+  cu=and(f0u,ltu)
+  cnd=eq(cu,o)
+  brf(cnd)
+  j=cell(z)
+  all_m=cell(o)
+  loop
+    jv=load(j)
+    jok=lt(jv,klen)
+    brf(jok)
+    si_idx=add(pv,jv)
+    sb=get(1,si_idx)
+    kb=get(2,jv)
+    meq=eq(sb,kb)
+    if(meq)
+    else
+      store(all_m,z)
+    end
+    jn=add(jv,o)
+    store(j,jn)
+  end
+  am=load(all_m)
+  am_ok=eq(am,o)
+  if(am_ok)
+    store(found,o)
+    store(pos,endp)
+  else
+    pn=add(pv,o)
+    store(pos,pn)
+  end
+end
+done=cell(z)
+loop
+  dv=load(pos)
+  dn=load(done)
+  d0c=eq(dn,z)
+  dlt=lt(dv,slen)
+  d0u=sel(d0c,o,z)
+  dlu=sel(dlt,o,z)
+  du=and(d0u,dlu)
+  dc=eq(du,o)
+  brf(dc)
+  ch=get(1,dv)
+  lt0=lt(ch,d0)
+  ge0=not(lt0)
+  gt9=lt(d9,ch)
+  le9=not(gt9)
+  gu=sel(ge0,o,z)
+  lu=sel(le9,o,z)
+  igu=and(gu,lu)
+  ig=eq(igu,o)
+  if(ig)
+    mpush(0,ch)
+    dvn=add(dv,o)
+    store(pos,dvn)
+  else
+    store(done,o)
+  end
+end
+load(found)
+
+:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+nine=lit[9]
+ten=lit[10]
+cap8k=lit[8192]
+cap1k=lit[1024]
+
+build_p=argv(z)
+app_p=argv(o)
+out_p=argv(two)
+
+cmd1=mnew(cap1k)
+msetlen(cmd1,z)
+s_pre=bytes[72756e65632e657865206275696c6420]
+r0=call(0,cmd1,s_pre)
+r1=call(0,cmd1,build_p)
+s_post=bytes[202d6f206275696c645c7031325f6275696c645f7363726970742e657865202d2d616c6c6f772d6361703d636c692c66732e722c66732e772c666669]
+r2=call(0,cmd1,s_post)
+mpush(cmd1,z)
+ok_c1=call(1,cmd1)
+mfree(cmd1)
+
+cmd2=mnew(cap1k)
+msetlen(cmd2,z)
+s_run=bytes[6275696c645c7031325f6275696c645f7363726970742e657865206275696c645c7031325f6275696c645f6366672e747874]
+r3=call(0,cmd2,s_run)
+mpush(cmd2,z)
+ok_c2=call(1,cmd2)
+mfree(cmd2)
+
+cfg_p=bytes[6275696c645c7031325f6275696c645f6366672e747874]
+cfg_src=fsr(cfg_p)
+app_src=fsr(app_p)
+alen=len(app_src)
+
+out=mnew(cap8k)
+msetlen(out,z)
+o_hdr=bytes[7234206e616d6564206361705b6666695d20636f6e73745b4255494c445f534545443d]
+w0=call(0,out,o_hdr)
+k_seed=bytes[4255494c445f534545443d]
+fs1=call(2,out,cfg_src,k_seed)
+o_m1=bytes[5d20636f6e73745b4255494c445f5645523d]
+w1=call(0,out,o_m1)
+k_ver=bytes[4255494c445f5645523d]
+fs2=call(2,out,cfg_src,k_ver)
+o_m2=bytes[5d207374727563745b433a566563323a783a382c793a385d0a757575753a75207a3d6c69745b305d206f3d6c69745b315d2065313d657128302c32292065323d657128312c33292075313d73656c2865312c6f2c7a292075323d73656c2865322c6f2c7a2920616e642875312c7532290a75753a75206b3d6c69745b33315d20683d6d756c28302c6b2920786f7228682c31290a3a75206c69745b305d0a]
+w2=call(0,out,o_m2)
+
+c_dash=lit[45]
+c_B=lit[66]
+c_O=lit[79]
+c_D=lit[68]
+c_Y=lit[89]
+pb=cell(z)
+fm=cell(z)
+loop
+  pm=load(pb)
+  fv=load(fm)
+  f0=eq(fv,z)
+  p10=add(pm,ten)
+  ltm=lt(p10,alen)
+  f0u=sel(f0,o,z)
+  lmu=sel(ltm,o,z)
+  cmu=and(f0u,lmu)
+  cm=eq(cmu,o)
+  brf(cm)
+  pm1=add(pm,o)
+  pm2=add(pm,two)
+  pm3=add(pm,three)
+  pm4=add(pm,four)
+  pm5=add(pm,five)
+  pm6=add(pm,six)
+  pm7=add(pm,seven)
+  pm8=add(pm,eight)
+  pm9=add(pm,nine)
+  k0=get(app_src,pm)
+  k1=get(app_src,pm1)
+  k2=get(app_src,pm2)
+  k3=get(app_src,pm3)
+  k4=get(app_src,pm4)
+  k5=get(app_src,pm5)
+  k6=get(app_src,pm6)
+  k7=get(app_src,pm7)
+  k8=get(app_src,pm8)
+  k9=get(app_src,pm9)
+  nb0=eq(k0,c_dash)
+  nb1=eq(k1,c_dash)
+  nb2=eq(k2,c_dash)
+  nb3=eq(k3,c_B)
+  nb4=eq(k4,c_O)
+  nb5=eq(k5,c_D)
+  nb6=eq(k6,c_Y)
+  nb7=eq(k7,c_dash)
+  nb8=eq(k8,c_dash)
+  nb9=eq(k9,c_dash)
+  n0=sel(nb0,o,z)
+  n1=sel(nb1,o,z)
+  n2=sel(nb2,o,z)
+  n3=sel(nb3,o,z)
+  n4=sel(nb4,o,z)
+  n5=sel(nb5,o,z)
+  n6=sel(nb6,o,z)
+  n7=sel(nb7,o,z)
+  n8=sel(nb8,o,z)
+  n9=sel(nb9,o,z)
+  g0=and(n0,n1)
+  g1=and(n2,n3)
+  g2=and(n4,n5)
+  g3=and(n6,n7)
+  g4=and(n8,n9)
+  ga=and(g0,g1)
+  gb=and(g2,g3)
+  gab=and(ga,gb)
+  gall_u=and(gab,g4)
+  gall=eq(gall_u,o)
+  if(gall)
+    store(fm,o)
+    store(pb,p10)
+  else
+    store(pb,pm1)
+  end
+end
+loop
+  pr=load(pb)
+  okr=lt(pr,alen)
+  brf(okr)
+  br=get(app_src,pr)
+  mpush(out,br)
+  prn=add(pr,o)
+  store(pb,prn)
+end
+olen=mlen(out)
+osl=mslice(out,z,olen)
+okw=fsw(out_p,osl)
+mfree(out)
+sub(o,okw)

@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+u:u
+  k8=lit[8] one=lit[1] z=lit[0]
+  ok=lt(0,k8)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1]
+  iz=eq(0,z) ok=not(iz)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+:u
+  lit[0]

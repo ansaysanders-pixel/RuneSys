@@ -1,0 +1,16 @@
+[package]
+name = "rust_static_web_db"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "net", "time"] }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1", "json"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "derive"] }
+
+[rust-bridge]
+presets = ["axum", "sqlx_sqlite"]
+auto_wrap = "plain_rust"
+auto_repr_c = true
+bindings = "examples/rust_static_web_db/deps/web_db_rs.rn"
+cargo_lock = "../../interop/rust-native/Cargo.lock"

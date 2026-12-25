@@ -1,0 +1,80 @@
+r4 named cap[ffi]
+u:u
+  k26=lit[26] k52=lit[52] k62=lit[62] k45=lit[45] k95=lit[95] k65=lit[65] k71=lit[71] k4=lit[4]
+  lt26=lt(0,k26)
+  if(lt26) r1=add(0,k65) ret(r1) end
+  lt52=lt(0,k52)
+  if(lt52) r2=add(0,k71) ret(r2) end
+  lt62=lt(0,k62)
+  if(lt62) r3=sub(0,k4) ret(r3) end
+  is62=eq(0,k62)
+  res=sel(is62,k45,k95)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k6=lit[6] k8=lit[8] k10=lit[10] k12=lit[12] k16=lit[16] k18=lit[18] k63=lit[63]
+  ci=cell(z) co=cell(z)
+  loop
+    iv=load(ci) i3=add(iv,k3)
+    gt=lt(1,i3) ok=not(gt) brf(ok)
+    p0=add(0,iv) b0=prb(p0)
+    i1=add(iv,k1) p1=add(0,i1) b1=prb(p1)
+    i2=add(iv,k2) p2=add(0,i2) b2=prb(p2)
+    s0=shl(b0,k16) s1=shl(b1,k8) oa=or(s0,s1) w=or(oa,b2)
+    g0=shr(w,k18) i0m=and(g0,k63) c0=call(0,i0m)
+    g1=shr(w,k12) i1m=and(g1,k63) c1=call(0,i1m)
+    g2=shr(w,k6) i2m=and(g2,k63) c2=call(0,i2m)
+    i3m=and(w,k63) c3=call(0,i3m)
+    ov=load(co)
+    d0=add(2,ov) pwb(d0,c0)
+    d1=add(d0,k1) pwb(d1,c1)
+    d2=add(d0,k2) pwb(d2,c2)
+    d3=add(d0,k3) pwb(d3,c3)
+    nov=add(ov,k4) store(co,nov)
+    store(ci,i3)
+  end
+  iv_end=load(ci)
+  rem=sub(1,iv_end)
+  is1=eq(rem,k1)
+  if(is1)
+    iv1=load(ci) p0a=add(0,iv1) b0a=prb(p0a)
+    q0=shr(b0a,k2) c0a=call(0,q0)
+    q1a=and(b0a,k3) q1=shl(q1a,k4) c1a=call(0,q1)
+    ov1=load(co) da0=add(2,ov1) pwb(da0,c0a) da1=add(da0,k1) pwb(da1,c1a)
+    nov1=add(ov1,k2) store(co,nov1)
+  end
+  is2=eq(rem,k2)
+  if(is2)
+    iv2=load(ci) p0b=add(0,iv2) b0b=prb(p0b)
+    iv2p=add(iv2,k1) p1b=add(0,iv2p) b1b=prb(p1b)
+    sb0=shl(b0b,k8) wb=or(sb0,b1b)
+    t0=shr(wb,k10) m0=and(t0,k63) e0=call(0,m0)
+    t1=shr(wb,k4) m1=and(t1,k63) e1=call(0,m1)
+    t2=shl(wb,k2) m2=and(t2,k63) e2=call(0,m2)
+    ov2=load(co) db0=add(2,ov2) pwb(db0,e0) db1=add(db0,k1) pwb(db1,e1) db2=add(db0,k2) pwb(db2,e2)
+    nov2=add(ov2,k3) store(co,nov2)
+  end
+  res=load(co)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k6=lit[6] k8=lit[8] k42=lit[42] k64=lit[64]
+  src=bytes[666f6f626172] sp=sptr(src)
+  exp=bytes[5a6d3976596d4679] ep=sptr(exp)
+  ob=mnew(k64) op=mptr(ob)
+  n=call(1,sp,k6,op) ok1=eq(n,k8)
+  cm=cell(k1) ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,k8) brf(iok)
+    p1=add(op,iv) b1=prb(p1)
+    p2=add(ep,iv) b2=prb(p2)
+    eb=eq(b1,b2) ne=not(eb)
+    if(ne) store(cm,z) end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  mv=load(cm) ok2=eq(mv,k1)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  mfree(ob)
+  ret(out)
+  lit[0]

@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[0] lit[1] lit[65521] lit[16] cell3 cell2 cell2 loop load8 lt91 brf(10) add09 prb(11) load6 add(13)(12) rem(14)4 store6(15) load7 add(17)(15) rem(18)4 store7(19) add93 store8(21) end load6 load7 shl(24)5 or(25)(23) ret(26) lit[0] :u bytes[57696b697065646961] sptr0 len0 call012 lit[300286872] eq34 lit[42] lit[1] sel567 ret8 lit[0]

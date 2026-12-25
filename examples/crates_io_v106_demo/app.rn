@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@fs_perms_filetype_crate::fs_perms_filetype_demo)
+  ret(out)
+  lit[0]

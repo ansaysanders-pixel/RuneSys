@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[0] lit[1] lit[2] lit[3] lit[5] lit[6] lit[12] lit[99] lit[58] lit[114] lit[108] lit[101] lt81 not(14) if(15) ret2 end prb0 eq(16)9 not(17) if(18) ret2 end add06 prb(19) eq(20)(10) not(21) if(22) ret2 end add07 prb(23) eq(24)(11) if(25) add08 prb(26) eq(27)9 if(28) ret3 end eq(27)(12) if(29) ret4 end eq(27)(13) if(30) ret5 end end ret2 lit[0]

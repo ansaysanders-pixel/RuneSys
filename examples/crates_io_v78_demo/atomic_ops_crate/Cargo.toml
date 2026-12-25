@@ -1,0 +1,8 @@
+[package]
+name = "atomic_ops_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "atomic_ops_crate"
+path = "src/lib.rs"

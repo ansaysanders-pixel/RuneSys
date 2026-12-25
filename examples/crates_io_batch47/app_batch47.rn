@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:cpufeatures,crate:concurrent_queue,crate:cmake,crate:cmov,crate:cfg_aliases,crate:ciborium_io,crate:ciborium_ll,crate:const_random,crate:content_inspector,crate:codespan_reporting]
+:u
+  l42=lit[42] exp=lit[78] bad=lit[147]
+  k0=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k9=lit[9] k10=lit[10] k16=lit[16] k25=lit[25] k32=lit[32] k50=lit[50] k160=lit[160]
+  r1=crate_call(cpufeatures::cpufeat_has_avx2,k3)
+  r2=crate_call(concurrent_queue::cqueue_remaining,k4,k16)
+  r3=crate_call(cmake::cmake_jobs_clamp,k0)
+  r4=crate_call(cmov::cmov_select_u64,k1,k9)
+  r5=crate_call(cfg_aliases::cfgalias_match_pair,k1,k1)
+  r6=crate_call(ciborium_io::cborio_chunk_size,k50,k32)
+  r7=crate_call(ciborium_ll::cborll_major_type,k160)
+  r8=crate_call(const_random::crand_nonzero,k0)
+  r9=crate_call(content_inspector::cinspect_is_binary,k2)
+  r10=crate_call(codespan_reporting::cspan_len,k10,k25)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

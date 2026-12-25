@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@controlflow_thenwith_crate::controlflow_demo)
+  b=call(@controlflow_thenwith_crate::ordering_then_with_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

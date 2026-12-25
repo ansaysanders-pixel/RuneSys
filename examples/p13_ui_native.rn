@@ -1,0 +1,37 @@
+r4 named cap[ffi] use[std/ui_kit.rn] ext[user32.dll:GetDC,ReleaseDC] ext[gdi32.dll:CreateCompatibleDC,CreateCompatibleBitmap,SelectObject,SetPixel,GetPixel,DeleteObject,DeleteDC]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k10=lit[10] k20=lit[20] k40=lit[40] k80=lit[80] k120=lit[120] k200=lit[200] sz=lit[256]
+  tree=mnew(sz) tp=mptr(tree)
+  c_pri=mcall(0,3,one)
+  c_acc=mcall(0,3,k2)
+  mcall(0,0,tp,k10,z,k200,k40,c_pri)
+  n1=add(tp,k40)
+  mcall(0,0,n1,k10,z,k120,k40,c_acc)
+  n2=add(n1,k40)
+  mcall(0,0,n2,k10,z,k200,k20,c_pri)
+  tot_h=mcall(0,1,tp,k3,k10,k8)
+  k134=lit[134] lay_ok=eq(tot_h,k134)
+  k65=lit[65]
+  hit_in=mcall(0,2,n1,k20,k65)
+  hit_out=mcall(0,2,n1,k200,k65)
+  hit_ok1=eq(hit_in,one) hit_ok2=eq(hit_out,z)
+  sdc=xcall(0,z)
+  hdc=xcall(2,sdc)
+  hbmp=xcall(3,sdc,k80,k80)
+  old=xcall(4,hdc,hbmp)
+  c_rgb=lit[255]
+  xcall(5,hdc,k10,k10,c_rgb)
+  px=xcall(6,hdc,k10,k10)
+  xcall(4,hdc,old)
+  xcall(7,hbmp)
+  xcall(8,hdc)
+  xcall(1,z,sdc)
+  gdi_ok=eq(px,c_rgb)
+  k42=lit[42]
+  r0=sel(lay_ok,k42,one)
+  r1=sel(hit_ok1,r0,one)
+  r2=sel(hit_ok2,r1,one)
+  r3=sel(gdi_ok,r2,one)
+  mfree(tree)
+  ret(r3)
+  lit[0]

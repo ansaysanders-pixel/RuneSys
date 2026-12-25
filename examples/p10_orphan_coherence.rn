@@ -1,0 +1,6 @@
+r4 named cap[ffi] crate[app] rec[8] rec[8]
+foreign_trait[ExtTrait:1] trait[LocalTrait:1]
+foreign_type[ExtTy]
+u:u add(0,0)
+impl[ExtTrait:0:0] impl[LocalTrait:1:0]
+:u a=lit[10] b=lit[11] x=tcall(ExtTrait,0,0,a) y=tcall(LocalTrait,0,1,b) add(x,y)

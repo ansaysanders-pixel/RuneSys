@@ -1,0 +1,1 @@
+r4 cap[ffi] uuu:u lit[16] lit[32] shl04 shl13 or56 or72 ret8 lit[0] uu:u lit[0] lit[1] lit[2] lt01 if5 ret2 end eq01 if6 ret3 end ret4 lit[0] :u lit[0] lit[1] lit[2] lit[3] lit[42] call0123 call0130 call156 call155 call165 eq70 eq81 eq92 sel(10)10 sel(11)10 sel(12)10 and(13)(14) and(16)(15) eq(17)1 sel(18)41 ret(19) lit[0]

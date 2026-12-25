@@ -1,0 +1,20 @@
+r4 named cap[ffi]
+uu:u
+a=mul(0,1)
+b=add(a,0)
+c=add(b,1)
+mul(c,c)
+
+uu:u
+d=add(0,0)
+add(d,1)
+
+u:u
+x=mul(0,0)
+y=add(x,0)
+z=lit[7]
+add(y,z)
+
+u:u
+t2=add(0,0)
+add(t2,0)

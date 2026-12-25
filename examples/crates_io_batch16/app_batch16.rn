@@ -1,0 +1,66 @@
+r4 named cap[ffi] use[crate:adler] use[crate:bit-set] use[crate:arraydeque] use[crate:convert_case] use[crate:str_indices] use[crate:litemap] use[crate:num-conv] use[crate:powerfmt] use[crate:deranged] use[crate:pct-str]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l5=lit[5] l6=lit[6] l10=lit[10] l11=lit[11] l15=lit[15] l20=lit[20] l42=lit[42] l64=lit[64] l70=lit[70] l99=lit[99] l100=lit[100] l520=lit[520] l536=lit[536] l999=lit[999]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  sw=bytes[57696b697065646961] swp=sptr(sw) swl=len(sw)
+  ah=crate_call(adler::adler32_hash,swp,swl)
+  aexp=lit[300286872]
+  ok1=eq(ah,aexp)
+
+  bbuf=mnew(l64) bp=mptr(bbuf)
+  bd0=crate_call(bit-set::bs_init,bp)
+  bd1=crate_call(bit-set::bs_insert,bp,l5)
+  bd2=crate_call(bit-set::bs_insert,bp,l70)
+  bh=crate_call(bit-set::bs_contains,bp,l70)
+  ok2=eq(bh,l1)
+  mfree(bbuf)
+
+  qbuf=mnew(l536) qp=mptr(qbuf)
+  qd0=crate_call(arraydeque::adq_init,qp)
+  qd1=crate_call(arraydeque::adq_push_back,qp,l20)
+  qd2=crate_call(arraydeque::adq_push_front,qp,l10)
+  qv=crate_call(arraydeque::adq_pop_front,qp)
+  ok3=eq(qv,l10)
+  mfree(qbuf)
+
+  sc=bytes[68656c6c6f576f726c64] scp=sptr(sc) scl=len(sc)
+  sn=crate_call(convert_case::to_snake_len,scp,scl)
+  ok4=eq(sn,l11)
+
+  si=bytes[61e4b8ad62] sip=sptr(si) sil=len(si)
+  nc=crate_call(str_indices::count_chars,sip,sil)
+  ok5=eq(nc,l3)
+
+  lbuf=mnew(l520) lp=mptr(lbuf)
+  ld0=crate_call(litemap::lm_init,lp)
+  ld1=crate_call(litemap::lm_insert,lp,l10,l100)
+  lv=crate_call(litemap::lm_get,lp,l10)
+  ok6=eq(lv,l100)
+  mfree(lbuf)
+
+  kx=lit[305419896] ke8=lit[120]
+  t8=crate_call(num-conv::truncate_u8,kx)
+  ok7=eq(t8,ke8)
+
+  pw=crate_call(powerfmt::pad_width,l999,l6)
+  ok8=eq(pw,l6)
+
+  dc=crate_call(deranged::ranged_clamp,l99,l10,l20)
+  ok9=eq(dc,l20)
+
+  spct=bytes[68656c6c6f253230776f726c64] spctp=sptr(spct) spctl=len(spct)
+  dl=crate_call(pct-str::decoded_len,spctp,spctl)
+  ok10=eq(dl,l11)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

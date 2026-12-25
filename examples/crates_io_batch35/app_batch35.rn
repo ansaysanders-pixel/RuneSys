@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:native-tls] use[crate:tokio-native-tls] use[crate:rustls-native-certs] use[crate:sync_wrapper] use[crate:parking_lot] use[crate:rayon] use[crate:rayon-core] use[crate:dashmap] use[crate:arc-swap] use[crate:flume]
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l4=lit[4] l5=lit[5] l9=lit[9] l10=lit[10] l11=lit[11] l12=lit[12] l16=lit[16] l20=lit[20] l32=lit[32] l37=lit[37] l42=lit[42] l77=lit[77] l100=lit[100] l105=lit[105] l110=lit[110] l120=lit[120] l771=lit[771]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  nt=crate_call(native-tls::native_tls_is_tls12_version,l771)
+  ok1=eq(nt,l1)
+
+  tn=crate_call(tokio-native-tls::tokio_ntls_record_len,l100)
+  ok2=eq(tn,l105)
+
+  nc=crate_call(rustls-native-certs::native_certs_valid_count,l120,l10)
+  ok3=eq(nc,l110)
+
+  sw=crate_call(sync_wrapper::sync_wrap_into_inner,l77)
+  ok4=eq(sw,l77)
+
+  pl=crate_call(parking_lot::parking_lot_try_acquire,l0)
+  ok5=eq(pl,l1)
+
+  ry=crate_call(rayon::rayon_chunk_count,l100,l32)
+  ok6=eq(ry,l4)
+
+  rc=crate_call(rayon-core::rayon_core_worker_idx,l11,l4)
+  ok7=eq(rc,l3)
+
+  dm=crate_call(dashmap::dashmap_shard_index,l37,l16)
+  ok8=eq(dm,l5)
+
+  asv=crate_call(arc-swap::arc_swap_next_gen,l9)
+  ok9=eq(asv,l10)
+
+  fl=crate_call(flume::flume_remaining_cap,l32,l12)
+  ok10=eq(fl,l20)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,8 @@
+[package]
+name = "json_parser_native_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "json_parser_native_crate"
+path = "src/lib.rs"

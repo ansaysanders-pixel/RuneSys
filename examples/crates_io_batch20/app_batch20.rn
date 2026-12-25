@@ -1,0 +1,51 @@
+r4 named cap[ffi] use[crate:arrayref] use[crate:byteorder-lite] use[crate:cesu8] use[crate:email_address] use[crate:encode_unicode] use[crate:futf] use[crate:hashlink] use[crate:path-dedot] use[crate:precomputed-hash] use[crate:weezl]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l9=lit[9] l10=lit[10] l42=lit[42]
+  l140=lit[140] l300=lit[300] l307=lit[307] l1700=lit[1700] l55296=lit[55296] l128512=lit[128512] l16909060=lit[16909060]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  ab=bytes[0a141e2832] abp=sptr(ab)
+  ar=crate_call(arrayref::array_sum4,abp,l1)
+  ok1=eq(ar,l140)
+
+  bb=bytes[01020304] bbp=sptr(bb)
+  bo=crate_call(byteorder-lite::read_u32_be,bbp)
+  ok2=eq(bo,l16909060)
+
+  ce=crate_call(cesu8::cesu8_encoded_len,l128512)
+  ok3=eq(ce,l6)
+
+  em=bytes[6140622e63] emp=sptr(em) eml=len(em)
+  ea=crate_call(email_address::is_valid_email,emp,eml)
+  ok4=eq(ea,l1)
+
+  eu=crate_call(encode_unicode::utf8_char_len,l128512)
+  ok5=eq(eu,l4)
+
+  fu=crate_call(futf::is_surrogate,l55296)
+  ok6=eq(fu,l1)
+
+  hl=crate_call(hashlink::hashlink_mix,l3,l7)
+  ok7=eq(hl,l1700)
+
+  pd=bytes[612f622f2e2e2f632f2e] pdp=sptr(pd) pdl=len(pd)
+  dd=crate_call(path-dedot::dedot_depth,pdp,pdl)
+  ok8=eq(dd,l2)
+
+  ph=crate_call(precomputed-hash::combine_prehash,l10,l5)
+  ok9=eq(ph,l307)
+
+  wz=crate_call(weezl::lzw_code_bits,l300)
+  ok10=eq(wz,l9)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

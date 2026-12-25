@@ -1,0 +1,7 @@
+mod app
+use constfn_assoc_at_crate
+
+fn 0(){
+  u0=call(constfn_assoc_at_crate.constfn_assoc_at_demo)
+  ret(u0)
+}

@@ -1,0 +1,4 @@
+[package]
+name = "fs_perms_filetype_crate"
+version = "0.1.0"
+edition = "2021"

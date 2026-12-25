@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:btree_split_ascii_crate]
+:u
+  l42=lit[42] k74=lit[74] k85=lit[85]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(btree_split_ascii_crate::btree_split_v30_test)
+  ok1=eq(r1,k74)
+
+  r2=crate_call(btree_split_ascii_crate::ascii_v30_test)
+  ok2=eq(r2,k85)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

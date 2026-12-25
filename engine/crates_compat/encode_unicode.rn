@@ -1,0 +1,29 @@
+r4 named cap[ffi]
+u:u
+  k128=lit[128] k2048=lit[2048] k65536=lit[65536]
+  k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4]
+  c1=lt(0,k128)
+  if(c1) ret(k1) end
+  c2=lt(0,k2048)
+  if(c2) ret(k2) end
+  c3=lt(0,k65536)
+  if(c3) ret(k3) end
+  ret(k4)
+  lit[0]
+u:u
+  k65536=lit[65536] k1=lit[1] k2=lit[2]
+  bmp=lt(0,k65536)
+  res=sel(bmp,k1,k2)
+  ret(res)
+  lit[0]
+:u
+  k65=lit[65] k128512=lit[128512]
+  k0=lit[0] k1=lit[1] k2=lit[2] k4=lit[4] k42=lit[42]
+  u8a=call(0,k65) u8b=call(0,k128512)
+  u16a=call(1,k65) u16b=call(1,k128512)
+  ok1=eq(u8a,k1) ok2=eq(u8b,k4) ok3=eq(u16a,k1) ok4=eq(u16b,k2)
+  s1=sel(ok1,k1,k0) s2=sel(ok2,k1,k0) s3=sel(ok3,k1,k0) s4=sel(ok4,k1,k0)
+  a12=and(s1,s2) a34=and(s3,s4) all=and(a12,a34) ok=eq(all,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,25 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0]
+  one=lit[1]
+  c33=lit[33]
+  ok=lt(0,c33)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0]
+  one=lit[1]
+  c129=lit[129]
+  ok=lt(0,c129)
+  r=sel(ok,one,z)
+  ret(r)
+  lit[0]
+:u
+  p4=lit[24]
+  r1=call(0,p4)
+  p6=lit[64]
+  r2=call(1,p6)
+  sum=add(r1,r2)
+  ret(sum)
+  lit[0]

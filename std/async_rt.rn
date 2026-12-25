@@ -1,0 +1,1 @@
+r4 cap[ffi] uu:u lit[8] lit[16] lit[1] add02 aload5 mul62 add03 add87 pwq91 add64 astore5(11) mfence ret(11) lit[0] u:u lit[0] lit[8] lit[16] lit[1] add01 add02 loop aload5 aload6 lt78 brf9 add74 acas57(10) eq(11)7 if(12) mul72 add03 add(14)(13) prq(15) ret(16) end end ret1 lit[0] u:u lit[0] lit[8] prq0 prq3 icall40 add32 prq6 lt17 if8 icall70 end ret5 lit[0]

@@ -1,0 +1,7 @@
+mod app
+use hof_sha256_native_crate
+
+fn 0(){
+  u0=call(hof_sha256_native_crate.hof_sha256_native_demo)
+  ret(u0)
+}

@@ -1,0 +1,15 @@
+[package]
+name = "rust_static_eco"
+entry = "src/main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+rayon = "=1.12.0"
+regex = "=1.13.2"
+
+[rust-bridge]
+presets = ["serde_json", "regex", "rayon"]
+bindings = "examples/rust_static_eco/deps/rust_eco.rn"
+cargo_lock = "../../interop/crates_eco/Cargo.lock"

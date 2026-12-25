@@ -1,0 +1,4 @@
+[package]
+name = "hashset_bsearch_crate"
+version = "0.1.0"
+edition = "2021"

@@ -1,0 +1,47 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3]
+  k1000=lit[1000] k1m=lit[1000000] k1g=lit[1000000000]
+  lt1=lt(0,k1000)
+  if(lt1) ret(z) end
+  lt2=lt(0,k1m)
+  if(lt2) ret(k1) end
+  lt3=lt(0,k1g)
+  if(lt3) ret(k2) end
+  ret(k3)
+  lit[0]
+
+u:u
+  k1000=lit[1000] k1m=lit[1000000] k1g=lit[1000000000]
+  lt1=lt(0,k1000)
+  if(lt1) ret(0) end
+  lt2=lt(0,k1m)
+  if(lt2)
+    r1=div(0,k1000)
+    ret(r1)
+  end
+  lt3=lt(0,k1g)
+  if(lt3)
+    r2=div(0,k1m)
+    ret(r2)
+  end
+  r3=div(0,k1g)
+  ret(r3)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k2=lit[2] k5=lit[5] k42=lit[42] k2500=lit[2500] k5m=lit[5000000]
+  i1=call(0,k2500)
+  w1=call(1,k2500)
+  i2=call(0,k5m)
+  w2=call(1,k5m)
+  c0=eq(i1,k1)
+  c1=eq(w1,k2)
+  c2=eq(i2,k2)
+  c3=eq(w2,k5)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0) u3=sel(c3,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2) a2=and(a1,u3)
+  ok=eq(a2,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,8 @@
+r4 named cap[ffi] use[crate:fnv_crc_crate]
+:u
+  sample=bytes[000102030405]
+  sp=sptr(sample)
+  sl=len(sample)
+  res=crate_call(fnv_crc_crate::verify_digest,sp,sl)
+  ret(res)
+  lit[0]

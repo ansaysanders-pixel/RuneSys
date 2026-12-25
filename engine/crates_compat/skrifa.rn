@@ -1,0 +1,16 @@
+r4 named cap[ffi]
+uu:u
+  one=lit[1] z=lit[0]
+  ok=lt(0,1)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+u:u
+  k15=lit[15] k16385=lit[16385] one=lit[1] z=lit[0]
+  ge16=lt(k15,0) le_max=lt(0,k16385)
+  u1=sel(ge16,one,z) u2=sel(le_max,one,z)
+  out=and(u1,u2)
+  ret(out)
+  lit[0]
+:u
+  lit[0]

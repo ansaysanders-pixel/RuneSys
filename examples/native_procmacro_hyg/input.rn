@@ -1,0 +1,44 @@
+struct[C:Rect:w:8,h:8]
+---BODY---
+:u
+z=lit[0]
+one=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+ten=lit[10]
+sz=ssize(Rect)
+r1=mnew(sz)
+msetlen(r1,sz)
+p1=mptr(r1)
+sset(Rect,w,p1,three)
+sset(Rect,h,p1,four)
+r2=mnew(sz)
+msetlen(r2,sz)
+p2=mptr(r2)
+cl_ok=call(3,p1,p2)
+cl_b=eq(cl_ok,one)
+rw=sget(Rect,w,p2)
+rh=sget(Rect,h,p2)
+eq_ok=call(0,rw,rh,three,four)
+hv=call(1,rw,rh)
+dv=call(2)
+mfree(r1)
+mfree(r2)
+hyg_add(s1,ten,ten)
+hyg_add(s2,s1,ten)
+base=lit[10]
+t1=add(s2,base)
+t2=add(t1,eq_ok)
+t3=add(t2,one)
+h_exp=lit[89]
+h_ok=eq(hv,h_exp)
+d_ok=eq(dv,z)
+if(cl_b)
+  if(h_ok)
+    if(d_ok)
+      ret(t3)
+    end
+  end
+end
+lit[0]

@@ -1,0 +1,17 @@
+r4 named cap[ffi]
+uu:u
+  one=lit[1] z=lit[0]
+  lt_min=lt(0,1)
+  ok=not(lt_min)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+uu:u
+  one=lit[1] z=lit[0]
+  lt_min=lt(0,1)
+  ok=not(lt_min)
+  out=sel(ok,one,z)
+  ret(out)
+  lit[0]
+:u
+  lit[0]

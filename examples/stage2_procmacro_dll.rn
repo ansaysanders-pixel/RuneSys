@@ -1,0 +1,50 @@
+r4 named cap[ffi] exp[pm_expand_derive:0,pm_abi_version:1]
+uuuu:u
+z=lit[0] one=lit[1] k6=lit[6] k32=lit[32] k115=lit[115] k116=lit[116] k123=lit[123]
+pre=bytes[696d706c2053657269616c697a6520666f7220] pp=sptr(pre) pl=len(pre)
+i=cell(z)
+loop
+  ix=load(i) more=lt(ix,pl) brf(more)
+  sp=add(pp,ix) b=prb(sp) dp=add(2,ix) pwb(dp,b)
+  ni=add(ix,one) store(i,ni)
+end
+op=cell(pl)
+j=cell(z) found=cell(z)
+loop
+  jx=load(j) dv=load(found) nd=eq(dv,z) mj=lt(jx,1)
+  s1=sel(nd,one,z) s2=sel(mj,one,z) ug=and(s1,s2) bg=eq(ug,one) brf(bg)
+  e6=add(jx,k6) ok6=lt(e6,1)
+  if(ok6)
+    k5=lit[5] p0=add(0,jx) c0=prb(p0) p1=add(p0,one) c1=prb(p1) p5=add(p0,k5) c5=prb(p5)
+    m0=eq(c0,k115) m1=eq(c1,k116) m5=eq(c5,k116)
+    sm0=sel(m0,one,z) sm1=sel(m1,one,z) sm5=sel(m5,one,z) ua=and(sm0,sm1) ub=and(ua,sm5) bb=eq(ub,one)
+    if(bb)
+      store(found,one)
+      q=cell(e6)
+      loop
+        qx=load(q) mq=lt(qx,1) brf(mq)
+        qp=add(0,qx) qc=prb(qp) is_sp=eq(qc,k32)
+        if(is_sp) nq=add(qx,one) store(q,nq) else store(q,1) end
+      end
+      lq=add(e6,one)
+      r=cell(lq) dnm=cell(z)
+      loop
+        rx=load(r) dr=load(dnm) ndr=eq(dr,z) mr=lt(rx,1)
+        sr1=sel(ndr,one,z) sr2=sel(mr,one,z) ugr=and(sr1,sr2) bgr=eq(ugr,one) brf(bgr)
+        rp=add(0,rx) rc=prb(rp)
+        is_sp2=eq(rc,k32) is_lb=eq(rc,k123)
+        ss2=sel(is_sp2,one,z) slb=sel(is_lb,one,z) ustop=or(ss2,slb) bstop=eq(ustop,one)
+        if(bstop) store(dnm,one)
+        else
+          co=load(op) rm=lt(co,3) if(rm) dp2=add(2,co) pwb(dp2,rc) nco=add(co,one) store(op,nco) end
+          nr=add(rx,one) store(r,nr)
+        end
+      end
+    end
+  end
+  nj=add(jx,one) store(j,nj)
+end
+load(op)
+
+:u
+lit[1]

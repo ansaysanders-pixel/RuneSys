@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:annotate-snippets] use[crate:ansi_colours] use[crate:anstyle-wincon] use[crate:ash] use[crate:aligned] use[crate:aligned-vec] use[crate:accesskit] use[crate:anes] use[crate:as-slice] use[crate:alloca]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l7=lit[7] l8=lit[8] l9=lit[9] l10=lit[10] l12=lit[12] l16=lit[16] l17=lit[17] l20=lit[20] l23=lit[23] l32=lit[32] l42=lit[42] l100=lit[100] l104=lit[104] l106=lit[106] l128=lit[128] l1003=lit[1003]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  as1=crate_call(annotate-snippets::annotate_span_width,l5,l17)
+  ok1=eq(as1,l12)
+
+  ac=crate_call(ansi_colours::ansi_rgb_to_cube_idx,l2,l3)
+  ok2=eq(ac,l106)
+
+  wc=crate_call(anstyle-wincon::wincon_attr_combine,l7,l16)
+  ok3=eq(wc,l23)
+
+  vk=crate_call(ash::vk_make_api_version,l1,l3)
+  ok4=eq(vk,l1003)
+
+  al=crate_call(aligned::aligned_pad_size,l20,l16)
+  ok5=eq(al,l32)
+
+  av=crate_call(aligned-vec::avec_byte_len,l8,l4)
+  ok6=eq(av,l32)
+
+  ak=crate_call(accesskit::accesskit_next_node_id,l9)
+  ok7=eq(ak,l10)
+
+  an=crate_call(anes::anes_csi_param_count,l2,l3)
+  ok8=eq(an,l5)
+
+  sl=crate_call(as-slice::as_slice_end_offset,l100,l4)
+  ok9=eq(sl,l104)
+
+  ao=crate_call(alloca::alloca_frame_bytes,l16,l8)
+  ok10=eq(ao,l128)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

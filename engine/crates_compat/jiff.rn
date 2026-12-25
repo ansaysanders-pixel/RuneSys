@@ -1,0 +1,41 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k4=lit[4] k100=lit[100] k400=lit[400]
+  r4=rem(0,k4) d4=eq(r4,z)
+  r100=rem(0,k100) d100=eq(r100,z) n100=not(d100)
+  r400=rem(0,k400) d400=eq(r400,z)
+  u4=sel(d4,one,z) u100=sel(n100,one,z) u400=sel(d400,one,z)
+  a=and(u4,u100)
+  res=or(a,u400)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k4=lit[4] k6=lit[6] k9=lit[9] k11=lit[11]
+  k28=lit[28] k29=lit[29] k30=lit[30] k31=lit[31]
+  is2=eq(1,k2)
+  if(is2)
+    lp=call(0,0)
+    islp=eq(lp,one)
+    feb=sel(islp,k29,k28)
+    ret(feb)
+  end
+  i4=eq(1,k4) i6=eq(1,k6) i9=eq(1,k9) i11=eq(1,k11)
+  u4=sel(i4,one,z) u6=sel(i6,one,z) u9=sel(i9,one,z) u11=sel(i11,one,z)
+  o1=or(u4,u6) o2=or(u9,u11) o3=or(o1,o2)
+  is30=eq(o3,one)
+  res=sel(is30,k30,k31)
+  ret(res)
+  lit[0]
+:u
+  y1=lit[2024] y2=lit[2100] m2=lit[2] m4=lit[4]
+  r0=call(0,y1)
+  r1=call(0,y2)
+  r2=call(1,y1,m2)
+  r3=call(1,y1,m4)
+  z=lit[0] one=lit[1] k29=lit[29] k30=lit[30] k42=lit[42]
+  ok0=eq(r0,one) ok1=eq(r1,z) ok2=eq(r2,k29) ok3=eq(r3,k30)
+  u0=sel(ok0,one,z) u1=sel(ok1,one,z) u2=sel(ok2,one,z) u3=sel(ok3,one,z)
+  a0=and(u0,u1) a1=and(u2,u3) both=and(a0,a1) ok=eq(both,one)
+  res=sel(ok,k42,one)
+  ret(res)
+  lit[0]

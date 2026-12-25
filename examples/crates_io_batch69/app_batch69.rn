@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7]
+  k8=lit[8] k10=lit[10] k12=lit[12] k16=lit[16] k20=lit[20] k32=lit[32] k40=lit[40] k50=lit[50]
+  a0=call(@accesskit_atspi_common::aac_role_ok,k40)
+  a1=call(@accesskit_atspi_common::aac_state_has,k6,k2)
+  b0=call(@accesskit_consumer::ac_tree_valid,one)
+  b1=call(@accesskit_consumer::ac_node_count_ok,k3,k10)
+  c0=call(@accesskit_macos::am_nsrole_ok,k12)
+  c1=call(@accesskit_macos::am_frame_area,k3,k4)
+  d0=call(@accesskit_unix::au_dbus_ok,one)
+  d1=call(@accesskit_unix::au_event_mask,k2,k4)
+  e0=call(@accesskit_windows::aw_hwnd_ok,k16)
+  e1=call(@accesskit_windows::aw_uia_pattern_ok,k5,k20)
+  f0=call(@android_log_sys::alog_prio_ok,k6)
+  f1=call(@android_log_sys::alog_is_error,k7,k5)
+  g0=call(@android_system_properties::asp_key_len_ok,k32)
+  g1=call(@android_system_properties::asp_val_len_ok,k50)
+  h0=call(@arg_enum_proc_macro::aepm_variants_ok,k4)
+  h1=call(@arg_enum_proc_macro::aepm_match_idx,k2,k8)
+  i0=call(@ashpd::ashpd_portal_ver_ok,k2)
+  i1=call(@ashpd::ashpd_response_ok,z)
+  j0=call(@asn1_rs_derive::ard_tag_ok,k16)
+  j1=call(@asn1_rs_derive::ard_fields_ok,k3)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k16=lit[16]
+  k32=lit[32] k64=lit[64] k80=lit[80] k128=lit[128] k1728=lit[1728]
+  a0=call(@fallible_streaming_iterator::fsi_step_ok,k8)
+  a1=call(@fallible_streaming_iterator::fsi_depth_ok,k4)
+  b0=call(@fax::fax_width_ok,k1728)
+  b1=call(@fax::fax_mode_ok,k2)
+  c0=call(@ff::ff_limbs_ok,k4)
+  c1=call(@ff::ff_bit_ok,k128)
+  d0=call(@fiat_crypto::fc_curve_ok,k3)
+  d1=call(@fiat_crypto::fc_limb_bits_ok,k64)
+  e0=call(@field_offset::fo_align_ok,k16,k8)
+  e1=call(@field_offset::fo_off_ok,k32)
+  f0=call(@filedescriptor::fd_valid,k3)
+  f1=call(@filedescriptor::fd_mode_ok,k2)
+  g0=call(@flutter_rust_bridge_codegen::frbc_lang_ok,k2)
+  g1=call(@flutter_rust_bridge_codegen::frbc_depth_ok,k8)
+  h0=call(@flutter_rust_bridge_macros::frbm_attr_ok,k4)
+  h1=call(@flutter_rust_bridge_macros::frbm_arity_ok,k3)
+  i0=call(@flutter_rust_bridge::frb_wire_ok,k2)
+  i1=call(@flutter_rust_bridge::frb_port_valid,k64)
+  j0=call(@fontconfig_parser::fcp_tag_ok,k8)
+  j1=call(@fontconfig_parser::fcp_weight_ok,k80)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

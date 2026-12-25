@@ -1,0 +1,62 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k61=lit[61] k10=lit[10] k35=lit[35]
+  ci=cell(z) cc=cell(z) csol=cell(one) ccom=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    sol=load(csol)
+    is_sol=eq(sol,one)
+    if(is_sol)
+      ish=eq(b,k35)
+      if(ish) store(ccom,one) else store(ccom,z) end
+      store(csol,z)
+    end
+    isnl=eq(b,k10)
+    if(isnl)
+      store(csol,one)
+      store(ccom,z)
+    else
+      cm=load(ccom)
+      notc=eq(cm,z)
+      iseq=eq(b,k61)
+      u1=sel(notc,one,z) u2=sel(iseq,one,z)
+      hit_u=and(u1,u2) hit=eq(hit_u,one)
+      if(hit)
+        cur=load(cc) nc=add(cur,one) store(cc,nc)
+      end
+    end
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cc)
+  ret(out)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k61=lit[61]
+  ci=cell(z) cf=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    iseq=eq(b,k61)
+    if(iseq) store(cf,one) end
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cf)
+  ret(out)
+  lit[0]
+:u
+  s=bytes[413d310a23423d320a433d33] sp=sptr(s) sl=len(s)
+  np=call(0,sp,sl)
+  he=call(1,sp,sl)
+  k2=lit[2] one=lit[1] z=lit[0]
+  ok1=eq(np,k2) ok2=eq(he,one)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z)
+  a=and(u1,u2) all=eq(a,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

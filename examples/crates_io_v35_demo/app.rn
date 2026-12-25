@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:vec_reserve_neg_crate]
+:u
+  l25=lit[25] l17=lit[17] l42=lit[42] e1=lit[96] e2=lit[67] s1=lit[101] s2=lit[102]
+  r1=crate_call(vec_reserve_neg_crate::test_vec_reserve,l25)
+  ok1=eq(r1,e1)
+  r2=crate_call(vec_reserve_neg_crate::test_strict_neg,l17)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

@@ -1,0 +1,10 @@
+r4 named cap[ffi] use[crate:hash_heap_vec_crate]
+:u
+  l10=lit[10] l100=lit[100] l42=lit[42] e1=lit[77] e2=lit[562] s1=lit[101] s2=lit[102]
+  r1=crate_call(hash_heap_vec_crate::test_heap_into_vecs,l10)
+  ok1=eq(r1,e1)
+  r2=crate_call(hash_heap_vec_crate::test_hash_reserve,l100)
+  ok2=eq(r2,e2)
+  res0=sel(ok1,l42,s1)
+  res=sel(ok2,res0,s2)
+  ret(res) lit[0]

@@ -1,0 +1,8 @@
+[package]
+name = "hof_sha256_native_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "hof_sha256_native_crate"
+path = "src/lib.rs"

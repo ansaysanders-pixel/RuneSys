@@ -1,0 +1,5 @@
+r4 named cap[ffi] use[crate:derive_trait_crate]
+:u
+  res=crate_call(derive_trait_crate::verify_v6_frontend)
+  ret(res)
+  lit[0]

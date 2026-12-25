@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] k2=lit[2] k9=lit[9]
+  l1=lt(0,k2) ge2=not(l1) lt9=lt(0,k9)
+  u1=sel(ge2,one,z) u2=sel(lt9,one,z)
+  r=and(u1,u2)
+  ret(r)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k65=lit[65] k91=lit[91] k97=lit[97] k123=lit[123]
+  l1=lt(0,k65) g1=not(l1) l2=lt(0,k91) u1=sel(g1,one,z) u2=sel(l2,one,z) up=and(u1,u2)
+  l3=lt(0,k97) g3=not(l3) l4=lt(0,k123) u3=sel(g3,one,z) u4=sel(l4,one,z) lo=and(u3,u4)
+  r=or(up,lo)
+  ret(r)
+  lit[0]

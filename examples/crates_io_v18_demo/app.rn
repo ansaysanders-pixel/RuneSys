@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:vec_str_bits_crate]
+:u
+  l42=lit[42] k171=lit[171] k150=lit[150]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(vec_str_bits_crate::vec_str_mut_test)
+  ok1=eq(r1,k171)
+
+  r2=crate_call(vec_str_bits_crate::bits_cmp_test)
+  ok2=eq(r2,k150)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

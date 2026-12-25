@@ -1,0 +1,88 @@
+r4 named cap[ffi]
+uuuu:u
+  l0=lit[0] l1=lit[1] errv=lit[18446744073709551615]
+  same=eq(1,3)
+  diff=cell(l0)
+  if(same)
+    ic=cell(l0)
+    loop
+      i=load(ic) go=lt(i,1) brf(go)
+      pa=add(0,i) ba=prb(pa)
+      pb=add(2,i) bb=prb(pb)
+      eqb=eq(ba,bb) neq=not(eqb)
+      inc=sel(neq,l1,l0)
+      cur=load(diff) nxt=add(cur,inc) store(diff,nxt)
+      ni=add(i,l1) store(ic,ni)
+    end
+  end
+  res=load(diff)
+  sel(same,res,errv)
+uuuu:u
+  l0=lit[0] l1=lit[1] l8=lit[8]
+  cols=add(3,l1)
+  bytes_row=mul(cols,l8)
+  prev=mnew(bytes_row) msetlen(prev,bytes_row) pp=mptr(prev)
+  curr=mnew(bytes_row) msetlen(curr,bytes_row) cp=mptr(curr)
+  jc=cell(l0)
+  loop
+    j=load(jc) jgo=lt(j,cols) brf(jgo)
+    off=mul(j,l8) addr=add(pp,off) pwq(addr,j)
+    nj=add(j,l1) store(jc,nj)
+  end
+  ic=cell(l0)
+  loop
+    i=load(ic) igo=lt(i,1) brf(igo)
+    ip1=add(i,l1) pwq(cp,ip1)
+    pa=add(0,i) ca=prb(pa)
+    store(jc,l0)
+    loop
+      j2=load(jc) jgo2=lt(j2,3) brf(jgo2)
+      pb=add(2,j2) cb=prb(pb)
+      ceq=eq(ca,cb) cost=sel(ceq,l0,l1)
+      jp1=add(j2,l1)
+      oj=mul(j2,l8) ojp1=mul(jp1,l8)
+      p_jp1=add(pp,ojp1) del0=prq(p_jp1) del=add(del0,l1)
+      c_j=add(cp,oj) ins0=prq(c_j) ins=add(ins0,l1)
+      p_j=add(pp,oj) sub0=prq(p_j) subc=add(sub0,cost)
+      m1lt=lt(del,ins) m1=sel(m1lt,del,ins)
+      m2lt=lt(m1,subc) m2=sel(m2lt,m1,subc)
+      c_jp1=add(cp,ojp1) pwq(c_jp1,m2)
+      nj2=add(j2,l1) store(jc,nj2)
+    end
+    store(jc,l0)
+    loop
+      j3=load(jc) jgo3=lt(j3,cols) brf(jgo3)
+      oj3=mul(j3,l8)
+      srca=add(cp,oj3) dsta=add(pp,oj3)
+      val=prq(srca) pwq(dsta,val)
+      nj3=add(j3,l1) store(jc,nj3)
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  foff=mul(3,l8) faddr=add(pp,foff) ans=prq(faddr)
+  mfree(prev) mfree(curr)
+  ret(ans) lit[0]
+uuuu:u
+  l0=lit[0] k10000=lit[10000]
+  d=call(1,0,1,2,3)
+  gtv=lt(3,1) ml=sel(gtv,1,3)
+  isz=eq(ml,l0)
+  rem_len=sub(ml,d)
+  num=mul(rem_len,k10000)
+  safe_ml=sel(isz,k10000,ml)
+  q=div(num,safe_ml)
+  sel(isz,k10000,q)
+:u
+  s1=bytes[6b697474656e]
+  s2=bytes[73697474696e67]
+  h1=bytes[6b61726f6c696e]
+  h2=bytes[6b61746872696e]
+  p1=sptr(s1) n1=len(s1) p2=sptr(s2) n2=len(s2)
+  q1=sptr(h1) m1=len(h1) q2=sptr(h2) m2=len(h2)
+  d1=call(1,p1,n1,p2,n2)
+  d2=call(0,q1,m1,q2,m2)
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] k42=lit[42]
+  o1=eq(d1,l3) o2=eq(d2,l3)
+  t1=sel(o1,l1,l0) t2=sel(o2,l1,l0)
+  tot=add(t1,t2) ok=eq(tot,l2)
+  sel(ok,k42,tot)

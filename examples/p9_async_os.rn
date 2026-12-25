@@ -1,0 +1,47 @@
+r4 named cap[ffi] ext[kernel32.dll:CreateEventA,SetEvent,WaitForSingleObject,CloseHandle,Sleep,GetTickCount64]
+u:u
+  o0=lit[0] o8=lit[8] o16=lit[16] o24=lit[24] ms=lit[10] two=lit[2] one=lit[1]
+  xcall(4,ms)
+  p_ev=add(0,o0) h=prq(p_ev)
+  p_in=add(0,o8) v=prq(p_in)
+  res=mul(v,two)
+  p_out=add(0,o16) pwq(p_out,res)
+  p_flg=add(0,o24) pwq(p_flg,one)
+  xcall(1,h)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] one=lit[1] sz=lit[64] o8=lit[8] o16=lit[16] o24=lit[24]
+  val=lit[21] ms=lit[15] wait_ms=lit[5000] k42=lit[42]
+  t0=xcall(5)
+  xcall(4,ms)
+  t1=xcall(5)
+  tok=lt(t1,t0) if(tok) ret(one) end
+  ev=xcall(0,z,one,z,z)
+  ev0=eq(ev,z) if(ev0) ret(one) end
+  frame=mnew(sz)
+  fp=mptr(frame)
+  pwq(fp,ev)
+  p_in=add(fp,o8) pwq(p_in,val)
+  p_out=add(fp,o16) pwq(p_out,z)
+  p_flg=add(fp,o24) pwq(p_flg,z)
+  th=tspawnos(0,fp)
+  wr=xcall(2,ev,wait_ms)
+  wbad=eq(wr,z) wnot=not(wbad) if(wnot) ret(one) end
+  jres=tjoin(th)
+  xcall(3,ev)
+  rval=prq(p_out)
+  wflg=prq(p_flg)
+  mfree(frame)
+  fbad=eq(wflg,one) fnot=not(fbad) if(fnot) ret(one) end
+  jok=eq(jres,rval) jnot=not(jok) if(jnot) ret(one) end
+  cp=iocpnew
+  cp0=eq(cp,z) if(cp0) ret(one) end
+  pk=iocppost(cp,z,rval)
+  pk0=eq(pk,z) if(pk0) ret(one) end
+  got=iocppoll(cp,wait_ms)
+  cl=iocpclose(cp)
+  cl0=eq(cl,z) if(cl0) ret(one) end
+  ok=eq(got,k42) oknot=not(ok) if(oknot) ret(one) end
+  ret(got)
+  lit[0]

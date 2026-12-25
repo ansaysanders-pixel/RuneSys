@@ -1,0 +1,56 @@
+r4 named cap[ffi]
+uuu:u
+  z=lit[0] one=lit[1] k3=lit[3] k7=lit[7]
+  ci=cell(z) cacc=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,2)
+    brf(ok)
+    bpos=add(1,iv)
+    by=shr(bpos,k3)
+    bi=and(bpos,k7)
+    sh=sub(k7,bi)
+    bp=add(0,by) bv=prb(bp)
+    t=shr(bv,sh) bit=and(t,one)
+    acc=load(cacc)
+    a1=shl(acc,one) a2=or(a1,bit)
+    store(cacc,a2)
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cacc)
+  ret(out)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k3=lit[3] k7=lit[7]
+  ci=cell(z) cacc=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,2)
+    brf(ok)
+    bpos=add(1,iv)
+    by=shr(bpos,k3)
+    bi=and(bpos,k7)
+    bp=add(0,by) bv=prb(bp)
+    t=shr(bv,bi) bit=and(t,one)
+    sbit=shl(bit,iv)
+    acc=load(cacc)
+    a2=or(acc,sbit)
+    store(cacc,a2)
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cacc)
+  ret(out)
+  lit[0]
+:u
+  s=bytes[a53c] sp=sptr(s)
+  k0=lit[0] k4=lit[4] k8=lit[8] k10=lit[10] k5=lit[5] one=lit[1] z=lit[0]
+  r1=call(0,sp,k0,k4)
+  r2=call(0,sp,k4,k4)
+  r3=call(1,sp,k0,k4)
+  ok1=eq(r1,k10) ok2=eq(r2,k5) ok3=eq(r3,k5)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z) u3=sel(ok3,one,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

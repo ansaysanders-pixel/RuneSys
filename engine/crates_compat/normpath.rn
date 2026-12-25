@@ -1,0 +1,60 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k47=lit[47]
+  ci=cell(z) cl=cell(z) cprev=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    iss=eq(b,k47)
+    pv=load(cprev)
+    pws=eq(pv,one)
+    u1=sel(iss,one,z) u2=sel(pws,one,z)
+    dup_u=and(u1,u2) dup=eq(dup_u,one)
+    keep=not(dup)
+    if(keep)
+      cur=load(cl) nc=add(cur,one) store(cl,nc)
+    end
+    sv=sel(iss,one,z)
+    store(cprev,sv)
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cl)
+  ret(out)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k46=lit[46]
+  ci=cell(z) cf=cell(z) cprev=cell(z)
+  loop
+    iv=load(ci)
+    ok=lt(iv,1)
+    brf(ok)
+    bp=add(0,iv) b=prb(bp)
+    isd=eq(b,k46)
+    pv=load(cprev)
+    pwd=eq(pv,one)
+    u1=sel(isd,one,z) u2=sel(pwd,one,z)
+    dd_u=and(u1,u2) dd=eq(dd_u,one)
+    if(dd) store(cf,one) end
+    sv=sel(isd,one,z)
+    store(cprev,sv)
+    ni=add(iv,one) store(ci,ni)
+  end
+  out=load(cf)
+  ret(out)
+  lit[0]
+:u
+  s1=bytes[612f2f2f622f63] p1=sptr(s1) l1=len(s1)
+  s2=bytes[612f2e2e2f62] p2=sptr(s2) l2=len(s2)
+  nl=call(0,p1,l1)
+  hp1=call(1,p1,l1)
+  hp2=call(1,p2,l2)
+  k5=lit[5] one=lit[1] z=lit[0]
+  ok1=eq(nl,k5) ok2=eq(hp1,z) ok3=eq(hp2,one)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z) u3=sel(ok3,one,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

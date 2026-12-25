@@ -1,0 +1,19 @@
+[package]
+name = "rust_static_async_opaque"
+entry = "main.rn"
+capabilities = "ffi"
+
+[rust-crates]
+tokio = { version = "1", features = ["rt", "macros"] }
+bincode = "1"
+dashmap = "6"
+parking_lot = "0.12"
+num-bigint = "0.4"
+uuid = "1"
+toml = "0.8"
+
+[rust-bridge]
+presets = ["bincode", "dashmap", "parking_lot", "num_bigint", "uuid", "toml"]
+auto_wrap = "plain_rust"
+auto_wrap_opaque = ["ScoreBag"]
+bindings = "examples/rust_static_async_opaque/deps/async_opaque_rs.rn"

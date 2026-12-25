@@ -1,0 +1,19 @@
+r4 named cap[ffi] use[crate:is_terminal,crate:io_lifetimes,crate:inventory,crate:inout,crate:imgref,crate:include_dir,crate:instant,crate:identity_hash,crate:iroh,crate:ipconfig]
+:u
+  l42=lit[42] exp=lit[34] bad=lit[153]
+  k1=lit[1] k3=lit[3] k4=lit[4] k5=lit[5] k7=lit[7] k16=lit[16] k24=lit[24] k32=lit[32] k64=lit[64] k245=lit[245] k250=lit[250]
+  r1=crate_call(is_terminal::isterm_is_std_fd,k1)
+  r2=crate_call(io_lifetimes::iolife_raw_fd_valid,k3)
+  r3=crate_call(inventory::inv_node_count_ok,k5)
+  r4=crate_call(inout::inout_block_chunks,k64,k16)
+  r5=crate_call(imgref::imgref_total_pixels,k3,k4)
+  r6=crate_call(include_dir::incdir_has_entries,k3)
+  r7=crate_call(instant::inst_elapsed,k250,k245)
+  r8=crate_call(identity_hash::idhash_finish,k7)
+  r9=crate_call(iroh::iroh_node_id_len_ok,k32)
+  r10=crate_call(ipconfig::ipcfg_is_ipv4_prefix,k24)
+  s1=add(r1,r2) s2=add(s1,r3) s3=add(s2,r4) s4=add(s3,r5) s5=add(s4,r6)
+  s6=add(s5,r7) s7=add(s6,r8) s8=add(s7,r9) tot=add(s8,r10)
+  ok=eq(tot,exp)
+  res=sel(ok,l42,bad)
+  ret(res) lit[0]

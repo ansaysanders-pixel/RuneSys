@@ -1,0 +1,54 @@
+r4 named cap[ffi] use[crate:num-iter] use[crate:bitstream-io] use[crate:simplecss] use[crate:svgtypes] use[crate:xmlwriter] use[crate:dotenvy] use[crate:getopts] use[crate:pico-args] use[crate:normpath] use[crate:same-file]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l10=lit[10] l12=lit[12] l18=lit[18] l20=lit[20] l42=lit[42]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  ni=crate_call(num-iter::range_step_sum,l0,l10,l3)
+  ok1=eq(ni,l18)
+
+  bs=bytes[a53c] bsp=sptr(bs)
+  br=crate_call(bitstream-io::read_bits_be,bsp,l0,l4)
+  ok2=eq(br,l10)
+
+  cs=bytes[617b633a313b643a327d627b653a337d] csp=sptr(cs) csl=len(cs)
+  cd=crate_call(simplecss::count_decls,csp,csl)
+  ok3=eq(cd,l3)
+
+  sv=bytes[4d302030204c3130203130205a] svp=sptr(sv) svl=len(sv)
+  sc=crate_call(svgtypes::count_path_cmds,svp,svl)
+  ok4=eq(sc,l3)
+
+  xs=bytes[613c622663] xsp=sptr(xs) xsl=len(xs)
+  xl=crate_call(xmlwriter::escaped_len,xsp,xsl)
+  ok5=eq(xl,l12)
+
+  ds=bytes[413d310a23423d320a433d33] dsp=sptr(ds) dsl=len(ds)
+  dp=crate_call(dotenvy::count_env_pairs,dsp,dsl)
+  ok6=eq(dp,l2)
+
+  gs=bytes[2d2d68656c70] gsp=sptr(gs) gsl=len(gs)
+  gl=crate_call(getopts::is_long_opt,gsp,gsl)
+  ok7=eq(gl,l1)
+
+  ps=bytes[2d2d6f75743d612e657865] psp=sptr(ps) psl=len(ps)
+  pe=crate_call(pico-args::find_eq_pos,psp,psl)
+  ok8=eq(pe,l5)
+
+  ns=bytes[612f2f2f622f63] nsp=sptr(ns) nsl=len(ns)
+  nl=crate_call(normpath::norm_len,nsp,nsl)
+  ok9=eq(nl,l5)
+
+  sf=crate_call(same-file::same_id,l10,l20,l10,l20)
+  ok10=eq(sf,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,41 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] k128=lit[128]
+  ci=cell(z) cres=cell(k1)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    p=add(0,iv) b=prb(p)
+    is_a=lt(b,k128) na=not(is_a)
+    if(na) store(cres,z) end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cres)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k128=lit[128]
+  ci=cell(z) ccnt=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,1) brf(iok)
+    p=add(0,iv) b=prb(p)
+    is_a=lt(b,k128)
+    if(is_a)
+      cv=load(ccnt) ncv=add(cv,k1) store(ccnt,ncv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k6=lit[6] k8=lit[8] k10=lit[10] k42=lit[42]
+  s1=bytes[6578616d706c652e696f] p1=sptr(s1)
+  s2=bytes[6dc3bc6e6368656e] p2=sptr(s2)
+  r1=call(0,p1,k10) ok1=eq(r1,k1)
+  r2=call(0,p2,k8) ok2=eq(r2,z)
+  bc=call(1,p2,k8) ok3=eq(bc,k6)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

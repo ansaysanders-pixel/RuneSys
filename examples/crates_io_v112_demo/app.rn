@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@compiler_core_m1_crate::compiler_core_m1_demo)
+  ret(out)
+  lit[0]

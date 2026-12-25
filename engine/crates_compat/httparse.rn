@@ -1,0 +1,90 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4]
+  k71=lit[71] k80=lit[80] k68=lit[68] k79=lit[79] k85=lit[85]
+  lt2=lt(1,k2)
+  if(lt2) ret(z) end
+  b0=prb(0)
+  p01=add(0,k1)
+  b1=prb(p01)
+  isg=eq(b0,k71)
+  if(isg) ret(k1) end
+  isp=eq(b0,k80)
+  if(isp)
+    iso=eq(b1,k79)
+    if(iso) ret(k2) end
+    isu=eq(b1,k85)
+    if(isu) ret(k3) end
+  end
+  isd=eq(b0,k68)
+  if(isd) ret(k4) end
+  ret(z)
+  lit[0]
+
+uu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k10=lit[10] k13=lit[13]
+  ci=cell(z)
+  ccnt=cell(z)
+  cfirst=cell(k1)
+  cdone=cell(z)
+  loop
+    dv=load(cdone)
+    dz=eq(dv,z)
+    iv=load(ci)
+    ip1=add(iv,k1)
+    ok=lt(ip1,1)
+    u1=sel(dz,k1,z) u2=sel(ok,k1,z)
+    ugo=and(u1,u2) go=eq(ugo,k1)
+    brf(go)
+    pa=add(0,iv)
+    pb=add(0,ip1)
+    ba=prb(pa)
+    bb=prb(pb)
+    c1=eq(ba,k13) c2=eq(bb,k10)
+    ua=sel(c1,k1,z) ub=sel(c2,k1,z)
+    um=and(ua,ub) crlf=eq(um,k1)
+    if(crlf)
+      ip3=add(iv,k2)
+      has2=lt(ip3,1)
+      if(has2)
+        p2=add(0,ip3)
+        b2=prb(p2)
+        endh=eq(b2,k13)
+        if(endh)
+          store(cdone,k1)
+        end
+      end
+      fv=load(cfirst)
+      isf=eq(fv,k1)
+      if(isf)
+        store(cfirst,z)
+      else
+        cv=load(ccnt)
+        nc=add(cv,k1)
+        store(ccnt,nc)
+      end
+      ni2=add(iv,k2)
+      store(ci,ni2)
+    else
+      ni1=add(iv,k1)
+      store(ci,ni1)
+    end
+  end
+  res=load(ccnt)
+  ret(res)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k2=lit[2] k42=lit[42]
+  req=bytes[474554202f20485454502f312e310d0a486f73743a20610d0a4163636570743a20620d0a0d0a]
+  rp=sptr(req) rl=len(req)
+  m=call(0,rp,rl)
+  hc=call(1,rp,rl)
+  c0=eq(m,k1)
+  c1=eq(hc,k2)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0)
+  a0=and(u0,u1)
+  ok=eq(a0,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

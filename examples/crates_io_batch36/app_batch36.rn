@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:futures] use[crate:futures-util] use[crate:futures-core] use[crate:futures-channel] use[crate:futures-io] use[crate:crossbeam-channel] use[crate:crossbeam-deque] use[crate:crossbeam-epoch] use[crate:crossbeam-queue] use[crate:crossbeam-utils]
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l10=lit[10] l12=lit[12] l14=lit[14] l16=lit[16] l30=lit[30] l42=lit[42] l64=lit[64] l65=lit[65] l128=lit[128] l256=lit[256]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  ft=crate_call(futures::futures_both_ready,l1,l1)
+  ok1=eq(ft,l1)
+
+  fu=crate_call(futures-util::futures_util_combine_len,l12,l30)
+  ok2=eq(fu,l42)
+
+  fc=crate_call(futures-core::futures_core_is_pending,l0)
+  ok3=eq(fc,l1)
+
+  fh=crate_call(futures-channel::futures_chan_total_buf,l8,l4)
+  ok4=eq(fh,l12)
+
+  fi=crate_call(futures-io::futures_io_min_read,l64,l256)
+  ok5=eq(fi,l64)
+
+  cc=crate_call(crossbeam-channel::cb_chan_remaining,l16,l6)
+  ok6=eq(cc,l10)
+
+  cd=crate_call(crossbeam-deque::cb_deque_steal_half,l14)
+  ok7=eq(cd,l7)
+
+  ce=crate_call(crossbeam-epoch::cb_epoch_advance,l4)
+  ok8=eq(ce,l5)
+
+  cq=crate_call(crossbeam-queue::cb_queue_seg_count,l65)
+  ok9=eq(cq,l3)
+
+  cu=crate_call(crossbeam-utils::cb_cache_padded_align,l65)
+  ok10=eq(cu,l128)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,35 @@
+r4 named cap[ffi]
+uuuu:u
+  k32=lit[32]
+  re=add(0,2)
+  im=add(1,3)
+  sh=shl(re,k32) packed=or(sh,im)
+  ret(packed)
+  lit[0]
+uuuu:u
+  k32=lit[32]
+  ac=mul(0,2) bd=mul(1,3) re=sub(ac,bd)
+  ad=mul(0,3) bc=mul(1,2) im=add(ad,bc)
+  sh=shl(re,k32) packed=or(sh,im)
+  ret(packed)
+  lit[0]
+uu:u
+  a2=mul(0,0) b2=mul(1,1) res=add(a2,b2)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k7=lit[7] k11=lit[11] k25=lit[25] k32=lit[32] k42=lit[42]
+  km32=lit[4294967295]
+  p1=call(0,k3,k4,k2,k1)
+  r1=shr(p1,k32) i1=and(p1,km32)
+  ok1=eq(r1,k5) ok2=eq(i1,k5)
+  p2=call(1,k3,k2,k4,k1)
+  r2=shr(p2,k32) i2=and(p2,km32)
+  k10=lit[10]
+  ok3=eq(r2,k10) ok4=eq(i2,k11)
+  ns=call(2,k3,k4) ok5=eq(ns,k25)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z) u5=sel(ok5,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(a1,a2) a4=and(a3,u5) all=eq(a4,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,5 @@
+r4 named cap[ffi]
+:u
+  out=call(@mpsc_channel_crate::mpsc_demo)
+  ret(out)
+  lit[0]

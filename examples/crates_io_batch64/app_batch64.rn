@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+:u
+  k18761=lit[18761] k256=lit[256] k136=lit[136] k32=lit[32] k2=lit[2] one=lit[1]
+  k255=lit[255] k4=lit[4] k16=lit[16] k64=lit[64] k1024=lit[1024] k61=lit[61]
+  k6=lit[6] k65536=lit[65536] k5=lit[5] k100=lit[100] k65=lit[65] k230=lit[230]
+  a0=call(@tiff::tiff_is_le_magic,k18761)
+  a1=call(@tiff::tiff_tag_valid,k256)
+  b0=call(@tiny_keccak::keccak_rate_ok,k136)
+  b1=call(@tiny_keccak::keccak_out_len_ok,k32)
+  c0=call(@tiny_skia::tskia_pixmap_bytes,k2,one)
+  c1=call(@tiny_skia::tskia_alpha_ok,k255)
+  d0=call(@tokio::tokio_is_multi,k4)
+  d1=call(@tokio::tokio_workers_ok,k4,k16)
+  e0=call(@tokio_websockets::tws_is_text_op,one)
+  e1=call(@tokio_websockets::tws_frame_len_ok,k64,k1024)
+  f0=call(@toml_parser::tparse_is_eq,k61)
+  f1=call(@toml_parser::tparse_depth_ok,k16)
+  g0=call(@triomphe::triomphe_is_unique,one)
+  g1=call(@triomphe::triomphe_arc_inc,k6)
+  h0=call(@ttf_parser::ttfp_is_sfnt,k65536)
+  h1=call(@ttf_parser::ttfp_glyph_valid,k5,k100)
+  i0=call(@typenum::tnum_is_pow2,k16)
+  i1=call(@typenum::tnum_add_u,k4,k6)
+  j0=call(@unicode_normalization::unorm_is_ascii,k65)
+  j1=call(@unicode_normalization::unorm_ccc_ok,k230)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

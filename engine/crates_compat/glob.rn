@@ -1,0 +1,135 @@
+r4 named cap[ffi]
+uuuu:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] k42=lit[42] k63=lit[63] k91=lit[91] k93=lit[93] k45=lit[45] k33=lit[33]
+  none=lit[18446744073709551615]
+  pi=cell(l0) ti=cell(l0) star_p=cell(none) star_t=cell(l0) okc=cell(l1)
+  loop
+    t=load(ti) tgo=lt(t,3) brf(tgo)
+    p=load(pi)
+    pin=lt(p,1)
+    matched=cell(l0)
+    if(pin)
+      pa=add(0,p) pc=prb(pa)
+      ta=add(2,t) tc=prb(ta)
+      is_star=eq(pc,k42)
+      if(is_star)
+        store(star_p,p)
+        store(star_t,t)
+        np=add(p,l1) store(pi,np)
+        store(matched,l1)
+      else
+        is_q=eq(pc,k63)
+        is_eq=eq(pc,tc)
+        b1=sel(is_q,l1,l0) b2=sel(is_eq,l1,l0) bo=or(b1,b2) mq=eq(bo,l1)
+        if(mq)
+          np2=add(p,l1) store(pi,np2)
+          nt2=add(t,l1) store(ti,nt2)
+          store(matched,l1)
+        else
+          is_lb=eq(pc,k91)
+          if(is_lb)
+            kp=cell(l0)
+            pstart=add(p,l1) store(kp,pstart)
+            neg=cell(l0)
+            pchk=load(kp) in1=lt(pchk,1)
+            if(in1)
+              ca=add(0,pchk) cb=prb(ca)
+              is_bang=eq(cb,k33)
+              if(is_bang)
+                store(neg,l1)
+                nkp=add(pchk,l1) store(kp,nkp)
+              end
+            end
+            hit=cell(l0)
+            closed=cell(l0)
+            loop
+              k=load(kp)
+              cl0=load(closed) notcl=eq(cl0,l0)
+              kin=lt(k,1)
+              kb1=sel(notcl,l1,l0) kb2=sel(kin,l1,l0) kba=and(kb1,kb2) kgo=eq(kba,l1)
+              brf(kgo)
+              ka=add(0,k) kc=prb(ka)
+              is_rb=eq(kc,k93)
+              if(is_rb)
+                store(closed,l1)
+                nka=add(k,l1) store(kp,nka)
+              else
+                k1=add(k,l1) k2=add(k,l2)
+                has_rng=lt(k2,1)
+                did_rng=cell(l0)
+                if(has_rng)
+                  da=add(0,k1) dc=prb(da)
+                  is_dash=eq(dc,k45)
+                  if(is_dash)
+                    ea=add(0,k2) ec=prb(ea)
+                    ge_lo0=lt(tc,kc) ge_lo=not(ge_lo0)
+                    le_hi0=lt(ec,tc) le_hi=not(le_hi0)
+                    rb1=sel(ge_lo,l1,l0) rb2=sel(le_hi,l1,l0) rba=and(rb1,rb2) inr=eq(rba,l1)
+                    if(inr) store(hit,l1) end
+                    k3=add(k,l3) store(kp,k3)
+                    store(did_rng,l1)
+                  end
+                end
+                dr=load(did_rng) ndr=eq(dr,l0)
+                if(ndr)
+                  eqk=eq(tc,kc)
+                  if(eqk) store(hit,l1) end
+                  nk=add(k,l1) store(kp,nk)
+                end
+              end
+            end
+            hv=load(hit) nv=load(neg)
+            xv=xor(hv,nv)
+            clv=load(closed)
+            b_x=and(xv,clv) cmatch=eq(b_x,l1)
+            if(cmatch)
+              npi=load(kp) store(pi,npi)
+              nt3=add(t,l1) store(ti,nt3)
+              store(matched,l1)
+            end
+          end
+        end
+      end
+    end
+    mv=load(matched) unm=eq(mv,l0)
+    if(unm)
+      spv=load(star_p)
+      nos=eq(spv,none)
+      if(nos)
+        store(okc,l0)
+        store(ti,3)
+      else
+        np3=add(spv,l1) store(pi,np3)
+        stv=load(star_t) nst=add(stv,l1) store(star_t,nst) store(ti,nst)
+      end
+    end
+  end
+  loop
+    pf=load(pi) pgo=lt(pf,1) brf(pgo)
+    pfa=add(0,pf) pfc=prb(pfa)
+    is_st=eq(pfc,k42) brf(is_st)
+    npf=add(pf,l1) store(pi,npf)
+  end
+  pfin=load(pi) pend=eq(pfin,1)
+  okv=load(okc) ok1=eq(okv,l1)
+  f1=sel(pend,l1,l0) f2=sel(ok1,l1,l0)
+  and(f1,f2)
+:u
+  p1=bytes[2a2e7273] t1=bytes[6c69622e7273]
+  p2=bytes[612a623f63] t2=bytes[61787878627963]
+  p3=bytes[66696c655b302d395d2e747874] t3=bytes[66696c65372e747874]
+  t4=bytes[66696c65782e747874]
+  a1=sptr(p1) al1=len(p1) b1=sptr(t1) bl1=len(t1)
+  a2=sptr(p2) al2=len(p2) b2=sptr(t2) bl2=len(t2)
+  a3=sptr(p3) al3=len(p3) b3=sptr(t3) bl3=len(t3)
+  b4=sptr(t4) bl4=len(t4)
+  r1=call(0,a1,al1,b1,bl1)
+  r2=call(0,a2,al2,b2,bl2)
+  r3=call(0,a3,al3,b3,bl3)
+  r4=call(0,a3,al3,b4,bl4)
+  l0=lit[0] l1=lit[1] l4=lit[4] k42=lit[42]
+  o1=eq(r1,l1) o2=eq(r2,l1) o3=eq(r3,l1) o4=eq(r4,l0)
+  u1=sel(o1,l1,l0) u2=sel(o2,l1,l0) u3=sel(o3,l1,l0) u4=sel(o4,l1,l0)
+  s0=add(u1,u2) s1=add(u3,u4) tot=add(s0,s1)
+  ok=eq(tot,l4)
+  sel(ok,k42,tot)

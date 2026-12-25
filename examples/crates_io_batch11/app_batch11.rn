@@ -1,0 +1,54 @@
+r4 named cap[ffi] use[crate:bstr] use[crate:bytes] use[crate:num-integer] use[crate:num-rational] use[crate:atoi] use[crate:der] use[crate:rand_xorshift] use[crate:rand_pcg]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l5=lit[5] l6=lit[6] l7=lit[7] l12=lit[12] l16=lit[16] l18=lit[18] l19=lit[19] l32=lit[32] l42=lit[42]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  hay=bytes[68656c6c6f2072756e6573797320776f726c64] hp=sptr(hay)
+  ndl=bytes[72756e65737973] np=sptr(ndl)
+  bpos=crate_call(bstr::find_subslice,hp,l19,np,l7)
+  ok1=eq(bpos,l6)
+
+  buf=mnew(l16) bp=mptr(buf)
+  vbe=lit[305419896]
+  uz=crate_call(bytes::put_u32_be,bp,vbe)
+  rbe=crate_call(bytes::get_u32_be,bp)
+  ok2=eq(rbe,vbe)
+
+  g=crate_call(num-integer::gcd,l12,l18)
+  ok3=eq(g,l6)
+
+  rp=crate_call(num-rational::add_packed,l1,l2,l1,l3)
+  rn=shr(rp,l32)
+  ok4=eq(rn,l5)
+
+  ds=bytes[313233343536] dp=sptr(ds)
+  e_atoi=lit[123456]
+  av=crate_call(atoi::parse,dp,l6)
+  ok5=eq(av,e_atoi)
+
+  k1000=lit[1000]
+  dn=crate_call(der::encode_len,k1000,bp)
+  dv=crate_call(der::decode_len,bp)
+  ok6=eq(dv,k1000)
+
+  seed=lit[123456789]
+  e_xs=lit[132100702508589007]
+  xs=crate_call(rand_xorshift::xorshift64_next,seed)
+  ok7=eq(xs,e_xs)
+
+  st0=lit[9600629759793949339]
+  e_pcg=lit[355248013]
+  po=crate_call(rand_pcg::pcg32_output,st0)
+  ok8=eq(po,e_pcg)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  rf=sel(ok8,r6,s8)
+
+  mfree(buf)
+  ret(rf) lit[0]

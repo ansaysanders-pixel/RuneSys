@@ -1,0 +1,92 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+u:u
+  cA=lit[65] cZ=lit[90] ca=lit[97] cz=lit[122] c0=lit[48] c9=lit[57]
+  cDash=lit[45] cDot=lit[46] cUnder=lit[95] cTilde=lit[126] z=lit[0] one=lit[1]
+  ltA=lt(0,cA) geA=not(ltA) gtZ=lt(cZ,0) leZ=not(gtZ)
+  if(geA) if(leZ) ret(one) end end
+  lta=lt(0,ca) gea=not(lta) gtz=lt(cz,0) lez=not(gtz)
+  if(gea) if(lez) ret(one) end end
+  lt0=lt(0,c0) ge0=not(lt0) gt9=lt(c9,0) le9=not(gt9)
+  if(ge0) if(le9) ret(one) end end
+  e1=eq(0,cDash) if(e1) ret(one) end
+  e2=eq(0,cDot) if(e2) ret(one) end
+  e3=eq(0,cUnder) if(e3) ret(one) end
+  e4=eq(0,cTilde) if(e4) ret(one) end
+  ret(z)
+  lit[0]
+u:u
+  c0=lit[48] c9=lit[57] cA=lit[65] cF=lit[70] ca=lit[97] cf=lit[102] k10=lit[10] err=lit[255]
+  lt0=lt(0,c0) ge0=not(lt0) gt9=lt(c9,0) le9=not(gt9)
+  if(ge0) if(le9) r0=sub(0,c0) ret(r0) end end
+  ltA=lt(0,cA) geA=not(ltA) gtF=lt(cF,0) leF=not(gtF)
+  if(geA) if(leF) d1=sub(0,cA) r1=add(d1,k10) ret(r1) end end
+  lta=lt(0,ca) gea=not(lta) gtf=lt(cf,0) lef=not(gtf)
+  if(gea) if(lef) d2=sub(0,ca) r2=add(d2,k10) ret(r2) end end
+  ret(err)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k10=lit[10] k15=lit[15] c0=lit[48] cA=lit[55] cPct=lit[37]
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    ip=add(0,iv) b=prb(ip)
+    ok=call(0,b) isok=eq(ok,one)
+    ov=load(oc)
+    if(isok)
+      op=add(2,ov) pwb(op,b)
+      no1=add(ov,one) store(oc,no1)
+    else
+      hi=shr(b,k4) lo=and(b,k15)
+      hlt=lt(hi,k10) hd=add(hi,c0) ha=add(hi,cA) hc=sel(hlt,hd,ha)
+      llt=lt(lo,k10) ld=add(lo,c0) la=add(lo,cA) lc=sel(llt,ld,la)
+      op0=add(2,ov) pwb(op0,cPct)
+      op1=add(op0,one) pwb(op1,hc)
+      op2=add(op0,k2) pwb(op2,lc)
+      no3=add(ov,k3) store(oc,no3)
+    end
+    ni=add(iv,one) store(ic,ni)
+  end
+  outlen=load(oc)
+  ret(outlen)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k255=lit[255] cPct=lit[37]
+  ic=cell(z) oc=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    ip=add(0,iv) b=prb(ip)
+    ispct=eq(b,cPct)
+    remv=sub(1,iv)
+    has3=lt(k2,remv)
+    ov=load(oc)
+    op=add(2,ov)
+    done=cell(z)
+    if(ispct)
+      if(has3)
+        p1=add(ip,one) p2=add(ip,k2)
+        c1=prb(p1) c2=prb(p2)
+        h1=call(1,c1) h2=call(1,c2)
+        e1=eq(h1,k255) e2=eq(h2,k255)
+        ok1=not(e1) ok2=not(e2)
+        if(ok1)
+          if(ok2)
+            hi=shl(h1,k4) val=or(hi,h2)
+            pwb(op,val)
+            no1=add(ov,one) store(oc,no1)
+            ni3=add(iv,k3) store(ic,ni3)
+            store(done,one)
+          end
+        end
+      end
+    end
+    dv=load(done) notd=eq(dv,z)
+    if(notd)
+      pwb(op,b)
+      no2=add(ov,one) store(oc,no2)
+      ni1=add(iv,one) store(ic,ni1)
+    end
+  end
+  outlen=load(oc)
+  ret(outlen)
+  lit[0]
+:u lit[0]

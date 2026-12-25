@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[0] lit[1] lit[10] eq03 sel421 ret5 lit[0] uu:u lit[0] lit[1] lit[84] cell2 cell2 loop load5 lt71 brf8 add07 prb9 eq(10)4 if(11) store63 end add73 store5(13) end load6 ret(15) lit[0] :u lit[10] lit[0] lit[1] lit[42] call00 bytes[323032362d31322d32335430383a3030] sptr5 len5 call167 eq42 eq82 sel921 sel(10)21 and(11)(12) eq(13)2 sel(14)32 ret(15) lit[0]

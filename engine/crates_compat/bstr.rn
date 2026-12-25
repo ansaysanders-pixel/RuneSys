@@ -1,0 +1,77 @@
+r4 named cap[ffi]
+uuuu:u
+  z=lit[0] k1=lit[1]
+  ltl=lt(1,3)
+  if(ltl) ret(z) end
+  cm=cell(k1) ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,3) brf(iok)
+    p1=add(0,iv) b1=prb(p1)
+    p2=add(2,iv) b2=prb(p2)
+    eb=eq(b1,b2) ne=not(eb)
+    if(ne) store(cm,z) end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cm)
+  ret(res)
+  lit[0]
+uuuu:u
+  z=lit[0] k1=lit[1]
+  ltl=lt(1,3)
+  if(ltl) ret(z) end
+  off=sub(1,3)
+  cm=cell(k1) ci=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,3) brf(iok)
+    idx=add(off,iv) p1=add(0,idx) b1=prb(p1)
+    p2=add(2,iv) b2=prb(p2)
+    eb=eq(b1,b2) ne=not(eb)
+    if(ne) store(cm,z) end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cm)
+  ret(res)
+  lit[0]
+uuuu:u
+  z=lit[0] k1=lit[1] kerr=lit[18446744073709551615]
+  emp=eq(3,z)
+  if(emp) ret(z) end
+  ltl=lt(1,3)
+  if(ltl) ret(kerr) end
+  lim=sub(1,3) lim1=add(lim,k1)
+  ci=cell(z) cfound=cell(kerr)
+  loop
+    iv=load(ci) fv=load(cfound)
+    iok=lt(iv,lim1) fu=eq(fv,kerr)
+    ui=sel(iok,k1,z) uf=sel(fu,k1,z) ugo=and(ui,uf) go=eq(ugo,k1)
+    brf(go)
+    cm=cell(k1) cj=cell(z)
+    loop
+      jv=load(cj) jok=lt(jv,3) brf(jok)
+      idx=add(iv,jv) p1=add(0,idx) b1=prb(p1)
+      p2=add(2,jv) b2=prb(p2)
+      eb=eq(b1,b2) ne=not(eb)
+      if(ne) store(cm,z) end
+      nj=add(jv,k1) store(cj,nj)
+    end
+    mv=load(cm) is_m=eq(mv,k1)
+    if(is_m) store(cfound,iv) end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cfound)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k5=lit[5] k6=lit[6] k7=lit[7] k19=lit[19] k42=lit[42]
+  hay=bytes[68656c6c6f2072756e6573797320776f726c64] hp=sptr(hay)
+  pfx=bytes[68656c6c6f] pp=sptr(pfx)
+  sfx=bytes[776f726c64] sp=sptr(sfx)
+  ndl=bytes[72756e65737973] np=sptr(ndl)
+  r1=call(0,hp,k19,pp,k5) ok1=eq(r1,k1)
+  r2=call(1,hp,k19,sp,k5) ok2=eq(r2,k1)
+  pos=call(2,hp,k19,np,k7) ok3=eq(pos,k6)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

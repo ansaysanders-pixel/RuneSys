@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@atomic_ops_crate::atomic_fetch_demo)
+  b=call(@atomic_ops_crate::atomic_cas_bool_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

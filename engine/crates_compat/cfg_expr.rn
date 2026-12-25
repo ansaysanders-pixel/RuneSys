@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1]
+  za=eq(0,z) na=not(za) ua=sel(na,one,z)
+  zb=eq(1,z) nb=not(zb) ub=sel(nb,one,z)
+  r=and(ua,ub)
+  ret(r)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1]
+  za=eq(0,z) na=not(za) ua=sel(na,one,z)
+  zb=eq(1,z) nb=not(zb) ub=sel(nb,one,z)
+  r=or(ua,ub)
+  ret(r)
+  lit[0]

@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+:u
+  k772=lit[772] k443=lit[443] k5=lit[5] k16=lit[16] k7=lit[7] k2=lit[2] k8=lit[8]
+  k60=lit[60] k32=lit[32] z=lit[0] k256=lit[256] k3=lit[3] k4=lit[4] k64=lit[64]
+  k9=lit[9] k10=lit[10] one=lit[1]
+  a0=call(@schannel::schannel_is_tls13,k772)
+  a1=call(@schannel::schannel_port_ok,k443)
+  b0=call(@schemars::schemars_is_obj_type,k5)
+  b1=call(@schemars::schemars_depth_ok,k16)
+  c0=call(@scoped_tls::stls_is_set,k7)
+  c1=call(@scoped_tls::stls_slot_ok,k2,k8)
+  d0=call(@scraper::scraper_is_tag_open,k60)
+  d1=call(@scraper::scraper_depth_valid,k32)
+  e0=call(@security_framework::secfw_is_ok,z)
+  e1=call(@security_framework::secfw_key_bits_ok,k256)
+  f0=call(@seize::seize_is_pinned,k3)
+  f1=call(@seize::seize_epoch_next,k4)
+  g0=call(@self_cell::scell_is_aligned,k64,k8)
+  g1=call(@self_cell::scell_owner_ok,k9)
+  h0=call(@serde_bytes::sbytes_len_ok,k16,k32)
+  h1=call(@serde_bytes::sbytes_is_empty,z)
+  i0=call(@serde_repr::srepr_is_valid_tag,k2,k5)
+  i1=call(@serde_repr::srepr_tag_offset,k10,k5)
+  j0=call(@serde_with::swith_is_some,one)
+  j1=call(@serde_with::swith_default_or,z,k5)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

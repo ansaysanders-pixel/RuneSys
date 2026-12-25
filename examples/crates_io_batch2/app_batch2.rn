@@ -1,0 +1,55 @@
+r4 named cap[ffi] use[crate:memchr] use[crate:itoa] use[crate:percent_encoding] use[crate:byteorder] use[crate:subtle] use[crate:fnv] use[crate:uuid]
+:u
+  z=lit[0] one=lit[1] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7] k10=lit[10] k36=lit[36] k42=lit[42] k99=lit[99] sz=lit[128]
+  hw=bytes[68656c6c6f20776f726c64] wor=bytes[776f72]
+  hwp=sptr(hw) hwl=len(hw) worp=sptr(wor) worl=len(wor)
+  co=lit[111]
+  m1=crate_call(memchr::memchr,co,hwp,hwl)
+  m3=crate_call(memchr::memmem_find,hwp,hwl,worp,worl)
+  ok1a=eq(m1,k4) ok1b=eq(m3,k6)
+
+  ibuf=mnew(sz) ip=mptr(ibuf)
+  v12345=lit[12345]
+  il1=crate_call(itoa::format_u64,v12345,ip)
+  ok2=eq(il1,k5)
+
+  ab=bytes[612062] abp=sptr(ab) abl=len(ab)
+  pout=mnew(sz) pop=mptr(pout)
+  pdec=mnew(sz) pdp=mptr(pdec)
+  pl1=crate_call(percent_encoding::utf8_percent_encode,abp,abl,pop)
+  pl2=crate_call(percent_encoding::percent_decode,pop,pl1,pdp)
+  ok3a=eq(pl1,k5) ok3b=eq(pl2,k3)
+
+  bbuf=mnew(sz) bp=mptr(bbuf)
+  be_v=lit[305419896] le_v=lit[2018915346]
+  crate_call(byteorder::BigEndian::write_u32,bp,be_v)
+  r_le=crate_call(byteorder::LittleEndian::read_u32,bp)
+  ok4=eq(r_le,le_v)
+
+  ct1=crate_call(subtle::ConstantTimeEq::ct_eq_u64,k99,k99)
+  cs1=crate_call(subtle::ConditionallySelectable::conditional_select,k10,k42,one)
+  ok5a=eq(ct1,one) ok5b=eq(cs1,k42)
+
+  ch_a=bytes[61] cap=sptr(ch_a) cal=len(ch_a)
+  fh=crate_call(fnv::FnvHasher::default)
+  crate_call(fnv::FnvHasher::write,fh,cap,cal)
+  fv=crate_call(fnv::FnvHasher::finish,fh)
+  exp_fnv=lit[12638187200555641996]
+  ok6=eq(fv,exp_fnv)
+
+  ustr=bytes[35353065383430302d653239622d343164342d613731362d343436363535343430303030]
+  usp=sptr(ustr) usl=len(ustr)
+  uraw=mnew(sz) urp=mptr(uraw)
+  uout=mnew(sz) uop=mptr(uout)
+  up_ok=crate_call(uuid::Uuid::parse_str,usp,usl,urp)
+  uver=crate_call(uuid::Uuid::get_version_num,urp)
+  ulen=crate_call(uuid::Uuid::to_hyphenated,urp,uop)
+  ok7a=eq(up_ok,one) ok7b=eq(uver,k4) ok7c=eq(ulen,k36)
+
+  r0=sel(ok1a,k42,one) r1=sel(ok1b,r0,one) r2=sel(ok2,r1,one)
+  r3=sel(ok3a,r2,one) r4=sel(ok3b,r3,one) r5=sel(ok4,r4,one)
+  r6=sel(ok5a,r5,one) r7=sel(ok5b,r6,one) r8=sel(ok6,r7,one)
+  r9=sel(ok7a,r8,one) r10=sel(ok7b,r9,one) r11=sel(ok7c,r10,one)
+  mfree(ibuf) mfree(pout) mfree(pdec) mfree(bbuf) mfree(uraw) mfree(uout)
+  ret(r11)
+  lit[0]

@@ -1,0 +1,36 @@
+r4 named cap[ffi]
+const[BASE=3*2+1]
+enum[Svc:DEF_BASE=BASE,HEX_ADD=0x0A]
+struct[C:SvcCfg:factor:2,base:8]
+use[examples/rust_static_web_db/deps/web_db_rs.rn]
+:u
+  z=lit[0]
+  one=lit[1]
+  k2=lit[2]
+  k10=lit[10]
+  k13=lit[13]
+  let[cnt:?]=cell(z)
+
+  ax_ok=mcall(0,0)
+  hx=etag(Svc,HEX_ADD)
+  hx_ok=eq(hx,k10)
+  sql_s=mcall(0,1,hx,k13)
+
+  sz=ssize(SvcCfg)
+  let[buf:?]=mnew(sz)
+  msetlen(buf,sz)
+  p=mptr(buf)
+  bv=etag(Svc,DEF_BASE)
+  sset(SvcCfg,factor,p,k2)
+  sset(SvcCfg,base,p,bv)
+
+  tag=bytes[72756e65737973]
+  tp=sptr(tag)
+  tl=len(tag)
+  score=mcall(0,2,tp,tl,p,sql_s)
+
+  store(cnt,score)
+  fv=load(cnt)
+  ax_y=eq(ax_ok,one)
+  r1=sel(ax_y,fv,z)
+  sel(hx_ok,r1,z)

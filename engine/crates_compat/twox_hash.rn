@@ -1,0 +1,55 @@
+r4 named cap[ffi]
+uu:u
+  k32=lit[32] km32=lit[4294967295]
+  l=shl(0,1) sh=sub(k32,1) r=shr(0,sh)
+  o=or(l,r) res=and(o,km32)
+  ret(res)
+  lit[0]
+uuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k8=lit[8] k11=lit[11] k13=lit[13] k15=lit[15] k16=lit[16] k17=lit[17] k24=lit[24]
+  km32=lit[4294967295]
+  p1=lit[2654435761] p2=lit[2246822519] p3=lit[3266489917] p4=lit[668265263] p5=lit[374761393]
+  hinit=add(2,p5) ha0=and(hinit,km32)
+  hlen=add(ha0,1) ha1=and(hlen,km32)
+  ch=cell(ha1) ci=cell(z)
+  loop
+    iv=load(ci) i4=add(iv,k4)
+    gt=lt(1,i4) ok=not(gt) brf(ok)
+    q0=add(0,iv) b0=prb(q0)
+    i1=add(iv,k1) q1=add(0,i1) b1=prb(q1)
+    i2=add(iv,k2) q2=add(0,i2) b2=prb(q2)
+    i3=add(iv,k3) q3=add(0,i3) b3=prb(q3)
+    s1=shl(b1,k8) s2=shl(b2,k16) s3=shl(b3,k24)
+    oa=or(b0,s1) ob=or(s2,s3) lane=or(oa,ob)
+    lp3=mul(lane,p3) hv=load(ch) hs=add(hv,lp3) hm=and(hs,km32)
+    hr=call(0,hm,k17) hrp=mul(hr,p4) hfin=and(hrp,km32)
+    store(ch,hfin)
+    store(ci,i4)
+  end
+  loop
+    jv=load(ci) jok=lt(jv,1) brf(jok)
+    jp=add(0,jv) jb=prb(jp)
+    bp5=mul(jb,p5) hv2=load(ch) hs2=add(hv2,bp5) hm2=and(hs2,km32)
+    hr2=call(0,hm2,k11) hrp2=mul(hr2,p1) hfin2=and(hrp2,km32)
+    store(ch,hfin2)
+    nj=add(jv,k1) store(ci,nj)
+  end
+  hf0=load(ch)
+  x15=shr(hf0,k15) xa1=xor(hf0,x15)
+  m2=mul(xa1,p2) ma2=and(m2,km32)
+  x13=shr(ma2,k13) xa2=xor(ma2,x13)
+  m3=mul(xa2,p3) ma3=and(m3,km32)
+  x16=shr(ma3,k16) xa3=xor(ma3,x16)
+  ret(xa3)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k5=lit[5] k42=lit[42]
+  s=bytes[68656c6c6f] sp=sptr(s)
+  e0=lit[46947589]
+  eh=lit[4211111929]
+  r0=call(1,sp,z,z) ok1=eq(r0,e0)
+  rh=call(1,sp,k5,z) ok2=eq(rh,eh)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

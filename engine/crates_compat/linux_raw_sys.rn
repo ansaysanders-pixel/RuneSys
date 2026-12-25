@@ -1,0 +1,15 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1] lim=lit[4096]
+  pos=lt(z,0) u1=sel(pos,one,z)
+  ok=lt(0,lim) u2=sel(ok,one,z)
+  r=and(u1,u2)
+  ret(r)
+  lit[0]
+u:u
+  k4095=lit[4095] k4096=lit[4096]
+  a=add(0,k4095)
+  q=div(a,k4096)
+  r=mul(q,k4096)
+  ret(r)
+  lit[0]

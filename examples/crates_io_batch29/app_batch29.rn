@@ -1,0 +1,50 @@
+r4 named cap[ffi] use[crate:encoding_rs] use[crate:simdutf8] use[crate:nom] use[crate:winnow] use[crate:regex-syntax] use[crate:const-oid] use[crate:pem-rfc7468] use[crate:pkcs8] use[crate:x509-parser] use[crate:ed25519]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l32=lit[32] l42=lit[42] l48=lit[48] l64=lit[64] l228=lit[228]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  er_b=bytes[efbbbf4869] er_p=sptr(er_b) er_l=len(er_b)
+  er=crate_call(encoding_rs::is_utf8_bom,er_p,er_l)
+  ok1=eq(er,l1)
+
+  su=crate_call(simdutf8::utf8_char_width,l228)
+  ok2=eq(su,l3)
+
+  nm_b=bytes[3132336162] nm_p=sptr(nm_b) nm_l=len(nm_b)
+  nm=crate_call(nom::nom_take_digits_len,nm_p,nm_l)
+  ok3=eq(nm,l3)
+
+  wn_b=bytes[2020096162] wn_p=sptr(wn_b) wn_l=len(wn_b)
+  wn=crate_call(winnow::winnow_skip_ws,wn_p,wn_l)
+  ok4=eq(wn,l3)
+
+  rs=crate_call(regex-syntax::is_meta_char,l42)
+  ok5=eq(rs,l1)
+
+  co=crate_call(const-oid::oid_first_byte,l1,l2)
+  ok6=eq(co,l42)
+
+  pm_b=bytes[2d2d2d2d2d424547494e2d2d2d2d2d] pm_p=sptr(pm_b) pm_l=len(pm_b)
+  pm=crate_call(pem-rfc7468::is_pem_begin_prefix,pm_p,pm_l)
+  ok7=eq(pm,l1)
+
+  pk=crate_call(pkcs8::is_der_seq_tag,l48)
+  ok8=eq(pk,l1)
+
+  x5=crate_call(x509-parser::is_x509_v3,l2)
+  ok9=eq(x5,l1)
+
+  ed=crate_call(ed25519::ed25519_is_sig_len,l64)
+  ok10=eq(ed,l1)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

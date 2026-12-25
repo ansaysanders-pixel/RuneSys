@@ -1,0 +1,8 @@
+[package]
+name = "dyn_crc32_base64_crate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "dyn_crc32_base64_crate"
+path = "src/lib.rs"

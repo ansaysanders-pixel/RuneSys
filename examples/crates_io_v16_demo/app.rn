@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:btreemap_heap_crate]
+:u
+  l42=lit[42] k553=lit[553] k256=lit[256]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(btreemap_heap_crate::btreemap_ops_test)
+  ok1=eq(r1,k553)
+
+  r2=crate_call(btreemap_heap_crate::binary_heap_ops_test)
+  ok2=eq(r2,k256)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

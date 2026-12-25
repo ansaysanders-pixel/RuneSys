@@ -1,0 +1,57 @@
+r4 named cap[ffi] use[std/stage2_eco_host.rn] use[std/subsys4_procmacro_buildrs.rn] ext[kernel32.dll:CreateFileA,ReadFile,CloseHandle,DeleteFileA]
+u:u
+k20=lit[20] add(0,k20)
+
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9] k42=lit[42] k22=lit[22]
+k128=lit[128] k256=lit[256] k512=lit[512] k1024=lit[1024] gr=lit[2147483648] attr=lit[128] inv=lit[18446744073709551615]
+err=cell(z)
+
+cmd=bytes[6275696c645c73325f6275696c645f7363726970742e65786500] cmdp=sptr(cmd)
+sob=mnew(k1024) sop=mptr(sob)
+sol_c=cell(z) sol_p=cptr(sol_c)
+br_ok=mcall(0,0,cmdp,sop,k1024,sol_p)
+sol=load(sol_c)
+c1=eq(br_ok,one) q1=not(c1) if(q1) store(err,one) end
+stb=mnew(k128) stp=mptr(stb)
+ndir=mcall(1,8,sop,sol,stp)
+c2=eq(ndir,four) q2=not(c2) if(q2) store(err,two) end
+
+gp=bytes[6275696c645c73325f6f75745f6469725f67656e2e727300] gpp=sptr(gp)
+hf=xcall(0,gpp,gr,one,z,three,attr,z)
+bad_f=eq(hf,inv) if(bad_f) store(err,three) else
+  grb=mnew(k128) grp=mptr(grb) rc_c=cell(z) rc_p=cptr(rc_c)
+  xcall(1,hf,grp,k128,rc_p,z)
+  xcall(2,hf) xcall(3,gpp)
+  grn=load(rc_c)
+  c3=lt(k8,grn) q3=not(c3) if(q3) store(err,four) end
+  mfree(grb)
+end
+
+dllp=bytes[6275696c645c73325f70726f636d6163726f5f706c7567696e2e646c6c00] dllpp=sptr(dllp)
+vsym=bytes[706d5f6162695f76657273696f6e00] vsymp=sptr(vsym)
+esym=bytes[706d5f657870616e645f64657269766500] esymp=sptr(esym)
+in_rs=bytes[235b6465726976652853657269616c697a65295d2073747275637420506f696e74207b20783a207536342c20793a20753634207d] inrsp=sptr(in_rs) inrsl=len(in_rs)
+pmb=mnew(k256) pmp=mptr(pmb)
+pml=mcall(0,1,dllpp,vsymp,esymp,inrsp,inrsl,pmp,k256)
+exp_pm=bytes[696d706c2053657269616c697a6520666f7220506f696e74] expp=sptr(exp_pm) expl=len(exp_pm)
+c4=eq(pml,expl) q4=not(c4) if(q4) store(err,five) end
+pi=cell(z)
+loop
+  px=load(pi) mp=lt(px,expl) brf(mp)
+  pa=add(pmp,px) ba=prb(pa) pb=add(expp,px) bb=prb(pb)
+  meq=eq(ba,bb) nme=not(meq) if(nme) store(err,k6) end
+  npx=add(px,one) store(pi,npx)
+end
+
+libb=mnew(k512) libp=mptr(libb)
+sym_s=bytes[706d5f656e747279] symsp=sptr(sym_s) sym8=prq(symsp)
+lib_len=mcall(0,2,libp,sym8)
+cb_addr=fnptr(0)
+coff_res=mcall(0,3,libp,lib_len,sym8,cb_addr,k22)
+c5=eq(coff_res,k42) q5=not(c5) if(q5) store(err,k7) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(sob) mfree(stb) mfree(pmb) mfree(libb)
+ret(rv)
+lit[0]

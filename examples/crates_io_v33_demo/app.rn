@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:deque_cap_div_crate]
+:u
+  l42=lit[42] k66=lit[66] k73=lit[73]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(deque_cap_div_crate::deque_cap_v33_test)
+  ok1=eq(r1,k66)
+
+  r2=crate_call(deque_cap_div_crate::div_euclid_v33_test)
+  ok2=eq(r2,k73)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

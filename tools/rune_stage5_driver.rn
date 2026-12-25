@@ -1,0 +1,36 @@
+r4 named cap[ffi,io] use[std/stage1_rs_compiler.rn] use[std/stage5_macro_rules.rn] use[std/stage5_hir_advanced.rn] use[std/stage4_rust_prep.rn] use[std/stage4_rust_hir.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k64=lit[64] k512=lit[512] k65536=lit[65536] k131072=lit[131072]
+
+src_p=bytes[6578616d706c65732f7374616765355f6164765f77732f6164765f63726174652f7372632f6c69622e727300] sp_p=sptr(src_p)
+raw_b=mnew(k65536) rp=mptr(raw_b)
+rl=mcall(0,0,sp_p,rp,k65536)
+r_bad=eq(rl,z) if(r_bad) ret(one) end
+
+mr_b=mnew(k131072) mrp=mptr(mr_b)
+mrl=mcall(1,4,rp,rl,mrp,k131072)
+mr_bad=eq(mrl,z) if(mr_bad) ret(two) end
+
+adv_b=mnew(k131072) advp=mptr(adv_b)
+advl=mcall(2,4,mrp,mrl,advp,k131072)
+ad_bad=eq(advl,z) if(ad_bad) ret(k3) end
+
+cfg_b=mnew(k64) cfgp=mptr(cfg_b) pwq(cfgp,z)
+env_b=mnew(k64) envp=mptr(env_b) pwq(envp,z)
+inc_b=mnew(k64) incp=mptr(inc_b)
+prep_b=mnew(k131072) prepp=mptr(prep_b)
+pl=mcall(3,4,advp,advl,cfgp,envp,incp,z,prepp,k131072)
+p_bad=eq(pl,z) if(p_bad) ret(k4) end
+
+out_b=mnew(k131072) outp=mptr(out_b)
+ol=mcall(4,21,prepp,pl,outp,k131072)
+o_bad=eq(ol,z) if(o_bad) ret(k5) end
+
+rn_p=bytes[6275696c642f73355f6164765f67656e2e726e00] rnpp=sptr(rn_p)
+wn=mcall(0,1,rnpp,outp,ol)
+w_ok=eq(wn,ol) w_no=not(w_ok) if(w_no) ret(k6) end
+
+cmd_b=bytes[2e5c72756e65632e657865206275696c64206275696c642f73355f6164765f67656e2e726e202d6f206275696c642f73355f6164765f6170702e657865202d2d616c6c6f772d6361703d66666900] cmdp=sptr(cmd_b)
+ec=mcall(0,2,cmdp)
+ret(ec)
+lit[0]

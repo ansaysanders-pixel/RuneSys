@@ -1,0 +1,78 @@
+r4 named cap[ffi] use[engine/crates_compat/memchr.r4.rn] use[engine/crates_compat/itoa.r4.rn] use[engine/crates_compat/percent_encoding.r4.rn] use[engine/crates_compat/byteorder.r4.rn] use[engine/crates_compat/subtle.r4.rn] use[engine/crates_compat/fnv.r4.rn] use[engine/crates_compat/uuid.r4.rn]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k10=lit[10] k14=lit[14] k36=lit[36] k42=lit[42] k99=lit[99] k100=lit[100] sz=lit[128]
+  hw=bytes[68656c6c6f20776f726c64] wor=bytes[776f72]
+  hwp=sptr(hw) hwl=len(hw) worp=sptr(wor) worl=len(wor)
+  co=lit[111]
+  m1=mcall(0,0,co,hwp,hwl)
+  m2=mcall(0,1,co,hwp,hwl)
+  m3=mcall(0,3,hwp,hwl,worp,worl)
+  ok1a=eq(m1,k4) ok1b=eq(m2,k7) ok1c=eq(m3,k6)
+
+  ibuf=mnew(sz) ip=mptr(ibuf)
+  v12345=lit[12345]
+  il1=mcall(1,0,v12345,ip)
+  ic0=prb(ip) ip4=add(ip,k4) ic4=prb(ip4)
+  neg42=sub(z,k42)
+  il2=mcall(1,1,neg42,ip)
+  in0=prb(ip)
+  c49=lit[49] c53=lit[53] c45=lit[45]
+  ok2a=eq(il1,k5) ok2b=eq(ic0,c49) ok2c=eq(ic4,c53) ok2d=eq(il2,k3) ok2e=eq(in0,c45)
+
+  ab=bytes[612062] abp=sptr(ab) abl=len(ab)
+  pout=mnew(sz) pop=mptr(pout)
+  pdec=mnew(sz) pdp=mptr(pdec)
+  pl1=mcall(2,2,abp,abl,pop)
+  pl2=mcall(2,3,pop,pl1,pdp)
+  pop1=add(pop,one) pb1=prb(pop1)
+  pdp1=add(pdp,one) db1=prb(pdp1)
+  c37=lit[37] c32=lit[32]
+  ok3a=eq(pl1,k5) ok3b=eq(pb1,c37) ok3c=eq(pl2,k3) ok3d=eq(db1,c32)
+
+  bbuf=mnew(sz) bp=mptr(bbuf)
+  be_v=lit[305419896] le_v=lit[2018915346]
+  mcall(3,6,bp,be_v)
+  r_be=mcall(3,1,bp)
+  r_le=mcall(3,4,bp)
+  ok4a=eq(r_be,be_v) ok4b=eq(r_le,le_v)
+
+  s1=bytes[616263] s2=bytes[616264]
+  s1p=sptr(s1) s1l=len(s1) s2p=sptr(s2) s2l=len(s2)
+  ct1=mcall(4,0,k99,k99)
+  ct2=mcall(4,0,k99,k100)
+  ct3=mcall(4,1,s1p,s1l,s1p,s1l)
+  ct4=mcall(4,1,s1p,s1l,s2p,s2l)
+  cs1=mcall(4,2,k10,k42,one)
+  cs2=mcall(4,2,k10,k42,z)
+  ok5a=eq(ct1,one) ok5b=eq(ct2,z) ok5c=eq(ct3,one) ok5d=eq(ct4,z) ok5e=eq(cs1,k42) ok5f=eq(cs2,k10)
+
+  ch_a=bytes[61] cap=sptr(ch_a) cal=len(ch_a)
+  fh=mcall(5,0)
+  mcall(5,2,fh,cap,cal)
+  fv=mcall(5,3,fh)
+  exp_fnv=lit[12638187200555641996]
+  ok6=eq(fv,exp_fnv)
+
+  ustr=bytes[35353065383430302d653239622d343164342d613731362d343436363535343430303030]
+  usp=sptr(ustr) usl=len(ustr)
+  uraw=mnew(sz) urp=mptr(uraw)
+  uout=mnew(sz) uop=mptr(uout)
+  up_ok=mcall(6,1,usp,usl,urp)
+  uver=mcall(6,3,urp)
+  unil=mcall(6,4,urp)
+  ulen=mcall(6,2,urp,uop)
+  uop8=add(uop,k8) ub8=prb(uop8)
+  uop14=add(uop,k14) ub14=prb(uop14)
+  c52=lit[52]
+  ok7a=eq(up_ok,one) ok7b=eq(uver,k4) ok7c=eq(unil,z) ok7d=eq(ulen,k36) ok7e=eq(ub8,c45) ok7f=eq(ub14,c52)
+
+  r0=sel(ok1a,k42,one) r1=sel(ok1b,r0,one) r2=sel(ok1c,r1,one)
+  r3=sel(ok2a,r2,one) r4=sel(ok2b,r3,one) r5=sel(ok2c,r4,one) r6=sel(ok2d,r5,one) r7=sel(ok2e,r6,one)
+  r8=sel(ok3a,r7,one) r9=sel(ok3b,r8,one) r10=sel(ok3c,r9,one) r11=sel(ok3d,r10,one)
+  r12=sel(ok4a,r11,one) r13=sel(ok4b,r12,one)
+  r14=sel(ok5a,r13,one) r15=sel(ok5b,r14,one) r16=sel(ok5c,r15,one) r17=sel(ok5d,r16,one) r18=sel(ok5e,r17,one) r19=sel(ok5f,r18,one)
+  r20=sel(ok6,r19,one)
+  r21=sel(ok7a,r20,one) r22=sel(ok7b,r21,one) r23=sel(ok7c,r22,one) r24=sel(ok7d,r23,one) r25=sel(ok7e,r24,one) r26=sel(ok7f,r25,one)
+  mfree(ibuf) mfree(pout) mfree(pdec) mfree(bbuf) mfree(uraw) mfree(uout)
+  ret(r26)
+  lit[0]

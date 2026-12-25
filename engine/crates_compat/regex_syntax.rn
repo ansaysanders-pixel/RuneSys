@@ -1,0 +1,32 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] one=lit[1]
+  k40=lit[40] k41=lit[41] k42=lit[42] k43=lit[43] k46=lit[46] k63=lit[63] k91=lit[91] k92=lit[92] k93=lit[93] k94=lit[94] k123=lit[123] k124=lit[124] k125=lit[125] k36=lit[36]
+  e0=eq(0,k46) e1=eq(0,k42) e2=eq(0,k43) e3=eq(0,k63) e4=eq(0,k40) e5=eq(0,k41) e6=eq(0,k91)
+  e7=eq(0,k93) e8=eq(0,k123) e9=eq(0,k125) e10=eq(0,k124) e11=eq(0,k94) e12=eq(0,k36) e13=eq(0,k92)
+  u0=sel(e0,one,z) u1=sel(e1,one,z) u2=sel(e2,one,z) u3=sel(e3,one,z) u4=sel(e4,one,z) u5=sel(e5,one,z) u6=sel(e6,one,z)
+  u7=sel(e7,one,z) u8=sel(e8,one,z) u9=sel(e9,one,z) u10=sel(e10,one,z) u11=sel(e11,one,z) u12=sel(e12,one,z) u13=sel(e13,one,z)
+  o1=or(u0,u1) o2=or(u2,u3) o3=or(u4,u5) o4=or(u6,u7) o5=or(u8,u9) o6=or(u10,u11) o7=or(u12,u13)
+  p1=or(o1,o2) p2=or(o3,o4) p3=or(o5,o6) p4=or(p1,p2) p5=or(p3,o7)
+  res=or(p4,p5)
+  ret(res)
+  lit[0]
+u:u
+  z=lit[0] one=lit[1] k48=lit[48] k58=lit[58] k65=lit[65] k91=lit[91] k95=lit[95] k97=lit[97] k123=lit[123]
+  ld1=lt(0,k48) gd1=not(ld1) ld2=lt(0,k58) ud1=sel(gd1,one,z) ud2=sel(ld2,one,z) ad=and(ud1,ud2)
+  lu1=lt(0,k65) gu1=not(lu1) lu2=lt(0,k91) uu1=sel(gu1,one,z) uu2=sel(lu2,one,z) au=and(uu1,uu2)
+  ll1=lt(0,k97) gl1=not(ll1) ll2=lt(0,k123) ul1=sel(gl1,one,z) ul2=sel(ll2,one,z) al=and(ul1,ul2)
+  eu=eq(0,k95) uus=sel(eu,one,z)
+  o1=or(ad,au) o2=or(al,uus) res=or(o1,o2)
+  ret(res)
+  lit[0]
+:u
+  k42=lit[42] k95=lit[95] k1=lit[1] z=lit[0]
+  r0=call(0,k42)
+  r1=call(1,k95)
+  ok0=eq(r0,k1) ok1=eq(r1,k1)
+  u0=sel(ok0,k1,z) u1=sel(ok1,k1,z)
+  both=and(u0,u1) ok=eq(both,k1)
+  res=sel(ok,k42,k1)
+  ret(res)
+  lit[0]

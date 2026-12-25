@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:aead] use[crate:cipher] use[crate:digest] use[crate:signature] use[crate:http-body-util] use[crate:tower-service] use[crate:tower-layer] use[crate:hyper] use[crate:h2] use[crate:tower]
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l4=lit[4] l7=lit[7] l9=lit[9] l16=lit[16] l32=lit[32] l33=lit[33] l35=lit[35] l41=lit[41] l42=lit[42] l56=lit[56] l64=lit[64] l65=lit[65] l100=lit[100] l116=lit[116] l200=lit[200] l204=lit[204] l256=lit[256]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  ae=crate_call(aead::aead_pt_len,l116,l16)
+  ok1=eq(ae,l100)
+
+  ci=crate_call(cipher::cipher_blocks_for_len,l33,l16)
+  ok2=eq(ci,l3)
+
+  dg=crate_call(digest::digest_hex_len,l32)
+  ok3=eq(dg,l64)
+
+  sg=crate_call(signature::sig_is_ed25519_size,l64)
+  ok4=eq(sg,l1)
+
+  hb=crate_call(http-body-util::body_remaining,l256,l56)
+  ok5=eq(hb,l200)
+
+  ts=crate_call(tower-service::svc_next_req_id,l41)
+  ok6=eq(ts,l42)
+
+  tl=crate_call(tower-layer::layer_stack_depth,l3,l4)
+  ok7=eq(tl,l7)
+
+  hy=crate_call(hyper::hyper_is_status_ok,l204)
+  ok8=eq(hy,l1)
+
+  h2v=crate_call(h2::h2_frame_header_len,l0)
+  ok9=eq(h2v,l9)
+
+  tw=crate_call(tower::tower_concurrency_avail,l100,l35)
+  ok10=eq(tw,l65)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:map_entry_math_crate]
+:u
+  l42=lit[42] k402=lit[402] k179=lit[179]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(map_entry_math_crate::map_set_vec_v20_test)
+  ok1=eq(r1,k402)
+
+  r2=crate_call(map_entry_math_crate::math_v20_test)
+  ok2=eq(r2,k179)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

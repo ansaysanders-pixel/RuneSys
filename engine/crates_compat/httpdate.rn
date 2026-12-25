@@ -1,0 +1,69 @@
+r4 named cap[ffi]
+u:u
+  k1=lit[1] k10=lit[10] k48=lit[48]
+  b0=prb(0)
+  p1=add(0,k1)
+  b1=prb(p1)
+  d0=sub(b0,k48)
+  d1=sub(b1,k48)
+  t=mul(d0,k10)
+  r=add(t,d1)
+  ret(r)
+  lit[0]
+
+u:u
+  k2=lit[2] k100=lit[100]
+  hi=call(0,0)
+  p2=add(0,k2)
+  lo=call(0,p2)
+  t=mul(hi,k100)
+  r=add(t,lo)
+  ret(r)
+  lit[0]
+
+u:u
+  z=lit[0] k1=lit[1] k2=lit[2]
+  k11=lit[11] k12=lit[12] k74=lit[74] k78=lit[78] k68=lit[68] k97=lit[97] k111=lit[111] k101=lit[101]
+  b0=prb(0)
+  p1=add(0,k1)
+  b1=prb(p1)
+  isn=eq(b0,k78)
+  if(isn)
+    iso=eq(b1,k111)
+    if(iso) ret(k11) end
+  end
+  isd=eq(b0,k68)
+  if(isd)
+    ise=eq(b1,k101)
+    if(ise) ret(k12) end
+  end
+  isj=eq(b0,k74)
+  if(isj)
+    isa=eq(b1,k97)
+    if(isa) ret(k1) end
+  end
+  ret(z)
+  lit[0]
+
+:u
+  k0=lit[0] k1=lit[1] k5=lit[5] k6=lit[6] k8=lit[8] k11=lit[11] k12=lit[12] k17=lit[17] k42=lit[42] k1994=lit[1994]
+  dt=bytes[53756e2c203036204e6f762031393934203038]
+  dp=sptr(dt)
+  pday=add(dp,k5)
+  pmon=add(dp,k8)
+  pyr=add(dp,k12)
+  phr=add(dp,k17)
+  day=call(0,pday)
+  mon=call(2,pmon)
+  yr=call(1,pyr)
+  hr=call(0,phr)
+  c0=eq(day,k6)
+  c1=eq(mon,k11)
+  c2=eq(yr,k1994)
+  c3=eq(hr,k8)
+  u0=sel(c0,k1,k0) u1=sel(c1,k1,k0) u2=sel(c2,k1,k0) u3=sel(c3,k1,k0)
+  a0=and(u0,u1) a1=and(a0,u2) a2=and(a1,u3)
+  ok=eq(a2,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

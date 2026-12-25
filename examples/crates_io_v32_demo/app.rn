@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:str_case_euclid_crate]
+:u
+  l42=lit[42] k85=lit[85] k61=lit[61]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(str_case_euclid_crate::str_make_case_v32_test)
+  ok1=eq(r1,k85)
+
+  r2=crate_call(str_case_euclid_crate::euclid_ascii_v32_test)
+  ok2=eq(r2,k61)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

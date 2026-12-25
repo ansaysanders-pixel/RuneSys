@@ -1,0 +1,7 @@
+mod app
+use macro_rep_crate
+
+fn 0(){
+  u0=call(macro_rep_crate.macro_rep_demo)
+  ret(u0)
+}

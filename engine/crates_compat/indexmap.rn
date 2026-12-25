@@ -1,0 +1,65 @@
+r4 named cap[ffi]
+uuu:u
+  z=lit[0] k1=lit[1] k8=lit[8] k16=lit[16]
+  len=prq(0)
+  ci=cell(z) cfound=cell(z)
+  loop
+    iv=load(ci) fv=load(cfound)
+    iok=lt(iv,len) fz=eq(fv,z)
+    ui=sel(iok,k1,z) uf=sel(fz,k1,z) ugo=and(ui,uf) go=eq(ugo,k1)
+    brf(go)
+    eoff=mul(iv,k16) eo=add(k8,eoff) kp=add(0,eo) kv=prq(kp)
+    eqk=eq(kv,1)
+    if(eqk)
+      vp=add(kp,k8) pwq(vp,2)
+      store(cfound,k1)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  fv2=load(cfound) is_new=eq(fv2,z)
+  if(is_new)
+    eoff2=mul(len,k16) eo2=add(k8,eoff2) kp2=add(0,eo2)
+    pwq(kp2,1)
+    vp2=add(kp2,k8) pwq(vp2,2)
+    nlen=add(len,k1) pwq(0,nlen)
+  end
+  res=prq(0)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k8=lit[8] k16=lit[16]
+  len=prq(0)
+  ci=cell(z) cres=cell(z)
+  loop
+    iv=load(ci) iok=lt(iv,len) brf(iok)
+    eoff=mul(iv,k16) eo=add(k8,eoff) kp=add(0,eo) kv=prq(kp)
+    eqk=eq(kv,1)
+    if(eqk)
+      vp=add(kp,k8) vv=prq(vp) store(cres,vv)
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cres)
+  ret(res)
+  lit[0]
+uu:u
+  k8=lit[8] k16=lit[16]
+  eoff=mul(1,k16) eo=add(k8,eoff) kp=add(0,eo) kv=prq(kp)
+  ret(kv)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k10=lit[10] k20=lit[20] k42=lit[42] k100=lit[100] k200=lit[200] k512=lit[512]
+  mb=mnew(k512) mp=mptr(mb)
+  pwq(mp,z)
+  l1=call(0,mp,k20,k200)
+  l2=call(0,mp,k10,k100)
+  ok1=eq(l2,k2)
+  v1=call(1,mp,k10) ok2=eq(v1,k100)
+  k0_at=call(2,mp,z) ok3=eq(k0_at,k20)
+  k1_at=call(2,mp,k1) ok4=eq(k1_at,k10)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(a1,a2) all=eq(a3,k1)
+  out=sel(all,k42,k1)
+  mfree(mb)
+  ret(out)
+  lit[0]

@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:str_generic_crate]
+:u
+  l42=lit[42] l64=lit[64] k213=lit[213] k215=lit[215]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(str_generic_crate::int_bits_ops,l64)
+  ok1=eq(r1,k213)
+
+  r2=crate_call(str_generic_crate::string_case_and_rev)
+  ok2=eq(r2,k215)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

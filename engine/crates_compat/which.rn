@@ -1,0 +1,46 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k59=lit[59]
+  isz=eq(1,z)
+  if(isz) ret(z) end
+  ci=cell(z) cc=cell(one)
+  loop
+    i=load(ci)
+    go=lt(i,1)
+    brf(go)
+    ap=add(0,i) b=prb(ap)
+    issc=eq(b,k59)
+    if(issc) c=load(cc) nc=add(c,one) store(cc,nc) end
+    ni=add(i,one) store(ci,ni)
+  end
+  res=load(cc)
+  ret(res)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k4=lit[4] k46=lit[46] k101=lit[101] k120=lit[120]
+  lt4=lt(1,k4)
+  if(lt4) ret(z) end
+  st=sub(1,k4)
+  p0=add(0,st) b0=prb(p0)
+  p1=add(p0,one) b1=prb(p1)
+  k2=lit[2] p2=add(p0,k2) b2=prb(p2)
+  k3=lit[3] p3=add(p0,k3) b3=prb(p3)
+  c0=eq(b0,k46) c1=eq(b1,k101) c2=eq(b2,k120) c3=eq(b3,k101)
+  u0=sel(c0,one,z) u1=sel(c1,one,z) u2=sel(c2,one,z) u3=sel(c3,one,z)
+  a01=and(u0,u1) a23=and(u2,u3) res=and(a01,a23)
+  ret(res)
+  lit[0]
+:u
+  ps=bytes[433a5c613b443a5c623b453a5c63]
+  pp=sptr(ps) pl=len(ps)
+  cnt=call(0,pp,pl)
+  fn=bytes[72756e65632e657865]
+  fp=sptr(fn) fl=len(fn)
+  ex=call(1,fp,fl)
+  k0=lit[0] k1=lit[1] k3=lit[3] k42=lit[42]
+  ok1=eq(cnt,k3) ok2=eq(ex,k1)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

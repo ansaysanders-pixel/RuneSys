@@ -1,0 +1,24 @@
+r4 named cap[ffi] use[crate:collections_enum_crate]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l15=lit[15] l42=lit[42]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105]
+
+  e0=crate_call(collections_enum_crate::eval_expr,l0,l15)
+  ok1=eq(e0,l0)
+  e1=crate_call(collections_enum_crate::eval_expr,l1,l15)
+  k16=lit[16] ok2=eq(e1,k16)
+  e2=crate_call(collections_enum_crate::eval_expr,l2,l15)
+  k30=lit[30] ok3=eq(e2,k30)
+
+  sr=crate_call(collections_enum_crate::string_grow_test)
+  k169=lit[169] ok4=eq(sr,k169)
+
+  hr=crate_call(collections_enum_crate::hashmap_ops_test)
+  k352=lit[352] ok5=eq(hr,k352)
+
+  t1=sel(ok1,l42,s1)
+  t2=sel(ok2,t1,s2)
+  t3=sel(ok3,t2,s3)
+  t4=sel(ok4,t3,s4)
+  tf=sel(ok5,t4,s5)
+  ret(tf) lit[0]

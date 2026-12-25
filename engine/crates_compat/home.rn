@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k126=lit[126]
+  has=lt(z,1)
+  if(has)
+    b=prb(0)
+    ist=eq(b,k126)
+    res=sel(ist,one,z)
+    ret(res)
+  end
+  ret(z)
+  lit[0]
+uu:u
+  one=lit[1]
+  s=add(0,1)
+  res=add(s,one)
+  ret(res)
+  lit[0]
+:u
+  s=bytes[7e2f2e636172676f]
+  p=sptr(s) n=len(s)
+  t=call(0,p,n)
+  k10=lit[10] k6=lit[6] k17=lit[17]
+  jl=call(1,k10,k6)
+  k0=lit[0] k1=lit[1] k42=lit[42]
+  ok1=eq(t,k1) ok2=eq(jl,k17)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

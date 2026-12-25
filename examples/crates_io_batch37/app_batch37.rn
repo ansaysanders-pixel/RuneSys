@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:futures-sink] use[crate:futures-task] use[crate:futures-executor] use[crate:async-trait] use[crate:pin-project] use[crate:pin-project-lite] use[crate:brotli] use[crate:zlib-rs] use[crate:hashbrown] use[crate:bumpalo]
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l4=lit[4] l5=lit[5] l8=lit[8] l15=lit[15] l16=lit[16] l19=lit[19] l22=lit[22] l24=lit[24] l32=lit[32] l40=lit[40] l42=lit[42] l48=lit[48] l32768=lit[32768]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  fs=crate_call(futures-sink::futures_sink_has_room,l5,l16)
+  ok1=eq(fs,l1)
+
+  ft=crate_call(futures-task::futures_task_wake_count,l3)
+  ok2=eq(ft,l4)
+
+  fe=crate_call(futures-executor::futures_exec_pool_size,l0)
+  ok3=eq(fe,l4)
+
+  at=crate_call(async-trait::async_trait_box_overhead,l32)
+  ok4=eq(at,l48)
+
+  pp=crate_call(pin-project::pin_proj_field_offset,l8,l24)
+  ok5=eq(pp,l32)
+
+  pl=crate_call(pin-project-lite::pin_lite_struct_size,l16,l24)
+  ok6=eq(pl,l40)
+
+  br=crate_call(brotli::brotli_is_valid_lgwin,l22)
+  ok7=eq(br,l1)
+
+  zr=crate_call(zlib-rs::zlib_rs_window_bytes,l15)
+  ok8=eq(zr,l32768)
+
+  hb=crate_call(hashbrown::hashbrown_bucket_count,l4)
+  ok9=eq(hb,l16)
+
+  bp=crate_call(bumpalo::bumpalo_align_up,l19,l8)
+  ok10=eq(bp,l24)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

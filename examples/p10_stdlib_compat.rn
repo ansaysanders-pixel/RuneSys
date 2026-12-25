@@ -1,0 +1,28 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] ten=lit[10] ch0=lit[48] sz=lit[64] o8=lit[8] o16=lit[16]
+  arena=mnew(sz) ap=mptr(arena)
+  hdr=mnew(sz) hp=mptr(hdr)
+  pwq(hp,ap) h_cur=add(hp,o8) pwq(h_cur,z) h_cap=add(hp,o16) pwq(h_cap,sz)
+  n16=lit[16] cur0=prq(h_cur) ncur=add(cur0,n16) pwq(h_cur,ncur)
+  buf=add(ap,cur0)
+  v=lit[42]
+  d1=div(v,ten) d0=rem(v,ten)
+  c1=add(d1,ch0) c0=add(d0,ch0)
+  pwb(buf,c1) buf1=add(buf,one) pwb(buf1,c0)
+  b1=prb(buf) b0=prb(buf1)
+  k52=lit[52] k50=lit[50]
+  ok1=eq(b1,k52) ok0=eq(b0,k50)
+  bad1=not(ok1) if(bad1) mfree(hdr) mfree(arena) ret(one) end
+  bad0=not(ok0) if(bad0) mfree(hdr) mfree(arena) ret(one) end
+  acc=cell(z) cur=cell(one) k7=lit[7]
+  loop
+    i=load(cur) ok=lt(i,k7) brf(ok)
+    s=load(acc) ns=add(s,i) store(acc,ns)
+    ni=add(i,one) store(cur,ni)
+  end
+  rsum=load(acc)
+  two=lit[2] out=mul(rsum,two)
+  mfree(hdr) mfree(arena)
+  ret(out)
+  lit[0]

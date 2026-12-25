@@ -1,0 +1,33 @@
+r4 named cap[ffi]
+uu:u
+  m32=lit[4294967295] k32=lit[32]
+  xm=and(0,m32)
+  nm=rem(1,k32)
+  r=shr(xm,nm)
+  ls=sub(k32,nm)
+  l=shl(xm,ls)
+  c=or(r,l)
+  res=and(c,m32)
+  ret(res)
+  lit[0]
+uuu:u
+  m32=lit[4294967295]
+  xy=and(0,1)
+  nx=xor(0,m32)
+  nxz=and(nx,2)
+  c=xor(xy,nxz)
+  res=and(c,m32)
+  ret(res)
+  lit[0]
+:u
+  x0=lit[305419896] n0=lit[8] exp0=lit[2014458966]
+  r0=call(0,x0,n0)
+  a=lit[240] b=lit[170] c=lit[85] exp1=lit[165]
+  r1=call(1,a,b,c)
+  k42=lit[42] one=lit[1] z=lit[0]
+  ok0=eq(r0,exp0) ok1=eq(r1,exp1)
+  u0=sel(ok0,one,z) u1=sel(ok1,one,z)
+  both=and(u0,u1) ok=eq(both,one)
+  res=sel(ok,k42,one)
+  ret(res)
+  lit[0]

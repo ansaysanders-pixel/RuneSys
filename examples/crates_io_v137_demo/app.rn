@@ -1,0 +1,7 @@
+mod app
+use let_else_utf8_crate
+
+fn 0(){
+  u0=call(let_else_utf8_crate.let_else_utf8_demo)
+  ret(u0)
+}

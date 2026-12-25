@@ -1,0 +1,52 @@
+r4 named cap[ffi] use[std/fmt_alloc.rn] use[std/regex_engine.rn]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] o8=lit[8] o16=lit[16] o24=lit[24] o32=lit[32] sz=lit[256]
+  arena=mnew(sz) ap=mptr(arena)
+  pool=mnew(sz) pp=mptr(pool)
+  pwq(pp,z)
+  p_bsz=add(pp,o8) pwq(p_bsz,o32)
+  p_b0=add(pp,o16) pwq(p_b0,ap)
+  p_b1=add(pp,o24) pwq(p_b1,z)
+  p_b2=add(pp,o32) pwq(p_b2,sz)
+  blk1=mcall(0,1,pp)
+  blk2=mcall(0,1,pp)
+  mcall(0,2,pp,blk1)
+  blk3=mcall(0,1,pp)
+  reused=eq(blk1,blk3)
+  fbuf=mnew(sz) fp=mptr(fbuf)
+  v42=lit[42]
+  dlen=mcall(0,3,fp,v42)
+  db0=prb(fp) fp1=add(fp,one) db1=prb(fp1)
+  k52=lit[52] k50=lit[50]
+  dec_ok1=eq(dlen,k2) dec_ok2=eq(db0,k52) dec_ok3=eq(db1,k50)
+  hbuf=mnew(sz) hp=mptr(hbuf)
+  v255=lit[255]
+  hlen=mcall(0,4,hp,v255)
+  hb0=prb(hp) hp1=add(hp,one) hb1=prb(hp1)
+  k102=lit[102]
+  hex_ok1=eq(hlen,k2) hex_ok2=eq(hb0,k102) hex_ok3=eq(hb1,k102)
+  pbuf=mnew(sz) patp=mptr(pbuf)
+  tbuf=mnew(sz) txtp=mptr(tbuf)
+  c_a=lit[97] c_b=lit[98] c_star=lit[42] c_dot=lit[46] c_c=lit[99]
+  pwb(patp,c_a) p1=add(patp,one) pwb(p1,c_b) p2=add(patp,k2) pwb(p2,c_star) k3=lit[3] p3=add(patp,k3) pwb(p3,c_dot) k4=lit[4] p4=add(patp,k4) pwb(p4,c_c)
+  k5=lit[5]
+  pwb(txtp,c_a) t1=add(txtp,one) pwb(t1,c_b) t2=add(txtp,k2) pwb(t2,c_b) t3=add(txtp,k3) pwb(t3,c_a) t4=add(txtp,k4) pwb(t4,c_c)
+  rm1=mcall(1,1,patp,k5,txtp,k5)
+  pwb(t4,c_a)
+  rm2=mcall(1,1,patp,k5,txtp,k5)
+  acc=cell(z) cur=cell(one) k7=lit[7]
+  loop
+    i=load(cur) ok=lt(i,k7) brf(ok)
+    s=load(acc) ns=add(s,i) store(acc,ns)
+    ni=add(i,one) store(cur,ni)
+  end
+  isum=load(acc)
+  out=mul(isum,k2)
+  r0=sel(reused,out,one)
+  r1=sel(dec_ok1,r0,one) r2=sel(dec_ok2,r1,one) r3=sel(dec_ok3,r2,one)
+  r4=sel(hex_ok1,r3,one) r5=sel(hex_ok2,r4,one) r6=sel(hex_ok3,r5,one)
+  rm1_ok=eq(rm1,one) rm2_ok=eq(rm2,z)
+  r7=sel(rm1_ok,r6,one) r8=sel(rm2_ok,r7,one)
+  mfree(arena) mfree(pool) mfree(fbuf) mfree(hbuf) mfree(pbuf) mfree(tbuf)
+  ret(r8)
+  lit[0]

@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:btreeset_arith_crate]
+:u
+  l42=lit[42] k152=lit[152] k302=lit[302]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(btreeset_arith_crate::btreeset_ops_test)
+  ok1=eq(r1,k152)
+
+  r2=crate_call(btreeset_arith_crate::checked_arith_test)
+  ok2=eq(r2,k302)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

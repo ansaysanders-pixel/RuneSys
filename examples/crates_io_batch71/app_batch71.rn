@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k10=lit[10]
+  k16=lit[16] k24=lit[24] k32=lit[32] k42=lit[42] k64=lit[64] k100=lit[100] k2021=lit[2021]
+  a0=call(@cairo_rs::cairo_status_ok,z)
+  a1=call(@cairo_rs::cairo_stride_for_width,k4)
+  b0=call(@cairo_sys_rs::cairos_ctx_valid,one)
+  b1=call(@cairo_sys_rs::cairos_fmt_ok,k2)
+  c0=call(@calloop_wayland_source::cws_fd_valid,k5)
+  c1=call(@calloop_wayland_source::cws_dispatch_ok,z)
+  d0=call(@cargo_expand::cexp_edition_ok,k2021)
+  d1=call(@cargo_expand::cexp_depth_ok,k32)
+  e0=call(@cargo_ndk::cndk_api_ok,k24)
+  e1=call(@cargo_ndk::cndk_abi_ok,k2)
+  f0=call(@cargo_subcommand_metadata::csm_pkg_count_ok,k3)
+  f1=call(@cargo_subcommand_metadata::csm_schema_ver_ok,one)
+  g0=call(@cargo_util_schemas::cus_semver_ok,one,z)
+  g1=call(@cargo_util_schemas::cus_feature_len_ok,k16)
+  h0=call(@clap_cargo::ccargo_jobs_ok,k8)
+  h1=call(@clap_cargo::ccargo_color_ok,one)
+  i0=call(@clircle::clircle_same_dev,k42,k42)
+  i1=call(@clircle::clircle_same_ino,k100,k100)
+  j0=call(@color_quant::cq_samplefac_ok,k10)
+  j1=call(@color_quant::cq_palette_idx_ok,k64)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+:u
+  k65=lit[65] k4=lit[4] k16=lit[16] k7=lit[7] k42=lit[42] k2=lit[2] k8=lit[8]
+  k80=lit[80] k3=lit[3] k64=lit[64] one=lit[1] k180=lit[180] k170=lit[170]
+  k9=lit[9] k5=lit[5] z=lit[0] k10=lit[10] k100=lit[100]
+  a0=call(@unicode_segmentation::useg_is_ascii_word,k65)
+  a1=call(@unicode_segmentation::useg_grapheme_ok,k4,k16)
+  b0=call(@universal_hash::uhash_block_ok,k16)
+  b1=call(@universal_hash::uhash_tag_eq,k7,k7)
+  c0=call(@urlpattern::urlp_is_wildcard,k42)
+  c1=call(@urlpattern::urlp_seg_ok,k2,k8)
+  d0=call(@usvg::usvg_viewbox_area,k4,k4)
+  d1=call(@usvg::usvg_opacity_ok,k80)
+  e0=call(@valuable::val_is_primitive,k3)
+  e1=call(@valuable::val_fields_ok,k2,k8)
+  f0=call(@vcpkg::vcpkg_is_x64_win,k64)
+  f1=call(@vcpkg::vcpkg_lib_ok,one)
+  g0=call(@version_check::vchk_is_min_ver,k180,k170)
+  g1=call(@version_check::vchk_minor_ok,k9,k5)
+  h0=call(@wait_timeout::wto_is_exited,z)
+  h1=call(@wait_timeout::wto_ms_ok,k10,k100)
+  i0=call(@waker_fn::wfn_is_woken,one)
+  i1=call(@waker_fn::wfn_wake_inc,k7)
+  j0=call(@wasm_bindgen::wbg_is_js_val,one)
+  j1=call(@wasm_bindgen::wbg_abi_ok,k2)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

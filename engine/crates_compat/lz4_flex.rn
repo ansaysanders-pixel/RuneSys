@@ -1,0 +1,183 @@
+r4 named cap[ffi]
+uuu:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l15=lit[15] k255=lit[255] k4096=lit[4096]
+  ri=cell(l0) wi=cell(l0) anchor=cell(l0)
+  loop
+    r=load(ri)
+    lim=add(r,l4)
+    can0=lt(1,lim) can=not(can0)
+    brf(can)
+    best_len=cell(l0)
+    best_off=cell(l0)
+    gtw=lt(k4096,r) wstart0=sub(r,k4096) wstart=sel(gtw,wstart0,l0)
+    cand=cell(wstart)
+    loop
+      c=load(cand) cgo=lt(c,r) brf(cgo)
+      ml=cell(l0)
+      loop
+        m=load(ml)
+        rp=add(r,m) inb=lt(rp,1) brf(inb)
+        p1=add(0,c) p1m=add(p1,m) b1=prb(p1m)
+        p2=add(0,rp) b2=prb(p2)
+        eqb=eq(b1,b2) brf(eqb)
+        nm=add(m,l1) store(ml,nm)
+      end
+      mlv=load(ml)
+      blv=load(best_len)
+      better=lt(blv,mlv)
+      ge40=lt(mlv,l4) ge4=not(ge40)
+      b_a=sel(better,l1,l0) b_b=sel(ge4,l1,l0) b_and=and(b_a,b_b) take=eq(b_and,l1)
+      if(take)
+        store(best_len,mlv)
+        offv=sub(r,c) store(best_off,offv)
+      end
+      nc=add(c,l1) store(cand,nc)
+    end
+    bl=load(best_len)
+    hasm0=lt(bl,l4) hasm=not(hasm0)
+    if(hasm)
+      anc=load(anchor)
+      llen=sub(r,anc)
+      mlm4=sub(bl,l4)
+      lnib_lt=lt(llen,l15) lnib_ge=not(lnib_lt) lnib=sel(lnib_ge,l15,llen)
+      mnib_lt=lt(mlm4,l15) mnib_ge=not(mnib_lt) mnib=sel(mnib_ge,l15,mlm4)
+      tok_hi=shl(lnib,l4) tok=or(tok_hi,mnib)
+      w0=load(wi) wp0=add(2,w0) pwb(wp0,tok) nw0=add(w0,l1) store(wi,nw0)
+      if(lnib_ge)
+        lrem=cell(l0)
+        lr0=sub(llen,l15) store(lrem,lr0)
+        loop
+          lv=load(lrem) ge2550=lt(lv,k255) ge255=not(ge2550) brf(ge255)
+          w1=load(wi) wp1=add(2,w1) pwb(wp1,k255) nw1=add(w1,l1) store(wi,nw1)
+          nlv=sub(lv,k255) store(lrem,nlv)
+        end
+        lvf=load(lrem) w2=load(wi) wp2=add(2,w2) pwb(wp2,lvf) nw2=add(w2,l1) store(wi,nw2)
+      end
+      lc=cell(l0)
+      loop
+        li=load(lc) lgo=lt(li,llen) brf(lgo)
+        sp=add(anc,li) sa=add(0,sp) bv=prb(sa)
+        w3=load(wi) wp3=add(2,w3) pwb(wp3,bv) nw3=add(w3,l1) store(wi,nw3)
+        nli=add(li,l1) store(lc,nli)
+      end
+      boff=load(best_off)
+      olo=and(boff,k255) k8=lit[8] ohi0=shr(boff,k8) ohi=and(ohi0,k255)
+      w4=load(wi) wp4=add(2,w4) pwb(wp4,olo) nw4=add(w4,l1)
+      wp5=add(2,nw4) pwb(wp5,ohi) nw5=add(nw4,l1) store(wi,nw5)
+      if(mnib_ge)
+        mrem=cell(l0)
+        mr0=sub(mlm4,l15) store(mrem,mr0)
+        loop
+          mv=load(mrem) mge2550=lt(mv,k255) mge255=not(mge2550) brf(mge255)
+          w6=load(wi) wp6=add(2,w6) pwb(wp6,k255) nw6=add(w6,l1) store(wi,nw6)
+          nmv=sub(mv,k255) store(mrem,nmv)
+        end
+        mvf=load(mrem) w7=load(wi) wp7=add(2,w7) pwb(wp7,mvf) nw7=add(w7,l1) store(wi,nw7)
+      end
+      nr=add(r,bl) store(ri,nr) store(anchor,nr)
+    else
+      nr2=add(r,l1) store(ri,nr2)
+    end
+  end
+  fanc=load(anchor)
+  tlen=sub(1,fanc)
+  hast=lt(l0,tlen)
+  if(hast)
+    tnib_lt=lt(tlen,l15) tnib_ge=not(tnib_lt) tnib=sel(tnib_ge,l15,tlen)
+    ttok=shl(tnib,l4)
+    wt0=load(wi) wpt0=add(2,wt0) pwb(wpt0,ttok) nwt0=add(wt0,l1) store(wi,nwt0)
+    if(tnib_ge)
+      trem=cell(l0)
+      tr0=sub(tlen,l15) store(trem,tr0)
+      loop
+        tv=load(trem) tge2550=lt(tv,k255) tge255=not(tge2550) brf(tge255)
+        wt1=load(wi) wpt1=add(2,wt1) pwb(wpt1,k255) nwt1=add(wt1,l1) store(wi,nwt1)
+        ntv=sub(tv,k255) store(trem,ntv)
+      end
+      tvf=load(trem) wt2=load(wi) wpt2=add(2,wt2) pwb(wpt2,tvf) nwt2=add(wt2,l1) store(wi,nwt2)
+    end
+    tc=cell(l0)
+    loop
+      ti=load(tc) tgo=lt(ti,tlen) brf(tgo)
+      tsp=add(fanc,ti) tsa=add(0,tsp) tbv=prb(tsa)
+      wt3=load(wi) wpt3=add(2,wt3) pwb(wpt3,tbv) nwt3=add(wt3,l1) store(wi,nwt3)
+      nti=add(ti,l1) store(tc,nti)
+    end
+  end
+  load(wi)
+uuu:u
+  l0=lit[0] l1=lit[1] l4=lit[4] l8=lit[8] l15=lit[15] k255=lit[255]
+  ri=cell(l0) wi=cell(l0)
+  loop
+    r=load(ri) go=lt(r,1) brf(go)
+    tp=add(0,r) tok=prb(tp) nr=add(r,l1) store(ri,nr)
+    ll0=shr(tok,l4) ml0=and(tok,l15)
+    llen=cell(ll0)
+    is15=eq(ll0,l15)
+    if(is15)
+      loop
+        r2=load(ri) b2p=add(0,r2) b2=prb(b2p) nr2=add(r2,l1) store(ri,nr2)
+        cur=load(llen) nxt=add(cur,b2) store(llen,nxt)
+        more=eq(b2,k255) brf(more)
+      end
+    end
+    llv=load(llen)
+    lc=cell(l0)
+    loop
+      li=load(lc) lgo=lt(li,llv) brf(lgo)
+      r3=load(ri) sp=add(0,r3) bv=prb(sp) nr3=add(r3,l1) store(ri,nr3)
+      w=load(wi) dp=add(2,w) pwb(dp,bv) nw=add(w,l1) store(wi,nw)
+      nli=add(li,l1) store(lc,nli)
+    end
+    r4=load(ri) hasm=lt(r4,1)
+    if(hasm)
+      op0=add(0,r4) olo=prb(op0) r5=add(r4,l1) op1=add(0,r5) ohi=prb(op1)
+      nr5=add(r5,l1) store(ri,nr5)
+      ohis=shl(ohi,l8) off=or(olo,ohis)
+      mlen0=add(ml0,l4) mlen=cell(mlen0)
+      mis15=eq(ml0,l15)
+      if(mis15)
+        loop
+          r6=load(ri) b6p=add(0,r6) b6=prb(b6p) nr6=add(r6,l1) store(ri,nr6)
+          mcur=load(mlen) mnxt=add(mcur,b6) store(mlen,mnxt)
+          mmore=eq(b6,k255) brf(mmore)
+        end
+      end
+      mlv=load(mlen)
+      mc=cell(l0)
+      loop
+        mi=load(mc) mgo=lt(mi,mlv) brf(mgo)
+        w2=load(wi) mpos=sub(w2,off) mp2=add(2,mpos) mbv=prb(mp2)
+        dp2=add(2,w2) pwb(dp2,mbv) nw2=add(w2,l1) store(wi,nw2)
+        nmi=add(mi,l1) store(mc,nmi)
+      end
+    end
+  end
+  load(wi)
+:u
+  src=bytes[4142434441424344414243444142434431323334414243444142434441424344]
+  sp=sptr(src) sl=len(src)
+  cap64=lit[64]
+  cmp=mnew(cap64) msetlen(cmp,cap64) cp=mptr(cmp)
+  dec=mnew(cap64) msetlen(dec,cap64) dp=mptr(dec)
+  clen=call(0,sp,sl,cp)
+  dlen=call(1,cp,clen,dp)
+  l0=lit[0] l1=lit[1] k3=lit[3] k42=lit[42]
+  ok_comp=lt(clen,sl)
+  ok_len=eq(dlen,sl)
+  ok_bytes=cell(l1)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,sl) brf(go)
+    a=add(sp,i) ba=prb(a)
+    b=add(dp,i) bb=prb(b)
+    eqb=eq(ba,bb) neq=not(eqb)
+    if(neq) store(ok_bytes,l0) end
+    ni=add(i,l1) store(ic,ni)
+  end
+  obv=load(ok_bytes) ob_ok=eq(obv,l1)
+  t0=sel(ok_comp,l1,l0) t1=sel(ok_len,l1,l0) t2=sel(ob_ok,l1,l0)
+  s0=add(t0,t1) tot=add(s0,t2)
+  mfree(cmp) mfree(dec)
+  ok=eq(tot,k3)
+  sel(ok,k42,tot)

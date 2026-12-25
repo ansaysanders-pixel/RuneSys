@@ -1,0 +1,46 @@
+r4 named cap[ffi] use[crate:borsh-derive] use[crate:build-target] use[crate:built] use[crate:bytemuck_derive] use[crate:c-enum] use[crate:cafebabe] use[crate:bcrypt-pbkdf] use[crate:avif-serialize] use[crate:av1-grain] use[crate:av-scenechange]
+:u
+  l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l7=lit[7] l8=lit[8] l10=lit[10] l16=lit[16] l20=lit[20] l24=lit[24] l32=lit[32] l40=lit[40] l42=lit[42] l64=lit[64] l100=lit[100] l120=lit[120] l1008=lit[1008] lm=lit[3405691582]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  bd=crate_call(borsh-derive::borsh_field_offset_next,l8,l16)
+  ok1=eq(bd,l24)
+
+  bt=crate_call(build-target::btarget_is_64bit,l64)
+  ok2=eq(bt,l1)
+
+  bl=crate_call(built::built_semver_pack,l1,l8)
+  ok3=eq(bl,l1008)
+
+  bm=crate_call(bytemuck_derive::bm_derive_is_pod_align,l16,l8)
+  ok4=eq(bm,l1)
+
+  ce=crate_call(c-enum::cenum_combine_flags,l3,l4)
+  ok5=eq(ce,l7)
+
+  cf=crate_call(cafebabe::cafe_is_magic,lm)
+  ok6=eq(cf,l1)
+
+  bp=crate_call(bcrypt-pbkdf::bpbkdf_block_count,l64)
+  ok7=eq(bp,l2)
+
+  av=crate_call(avif-serialize::avif_box_total_size,l24)
+  ok8=eq(av,l32)
+
+  ag=crate_call(av1-grain::av1g_scale_grain,l10,l4)
+  ok9=eq(ag,l40)
+
+  sc=crate_call(av-scenechange::avsc_frame_delta,l120,l100)
+  ok10=eq(sc,l20)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

@@ -1,0 +1,8 @@
+r4 named cap[cli,fs.r,fs.w,ffi]
+:u
+z=lit[0]
+o=lit[1]
+out_p=argv(z)
+txt=bytes[72756e653a6366673d4255494c445f534545443d31320a72756e653a6366673d4255494c445f5645523d330a]
+ok=fsw(out_p,txt)
+sub(o,ok)

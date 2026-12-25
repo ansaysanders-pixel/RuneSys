@@ -1,0 +1,12 @@
+r4 named cap[ffi]
+uu:u
+  k32=lit[32]
+  hi=shl(1,k32)
+  r=or(hi,0)
+  ret(r)
+  lit[0]
+u:u
+  km=lit[1000000]
+  r=div(km,0)
+  ret(r)
+  lit[0]

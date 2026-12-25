@@ -1,0 +1,1 @@
+r4 cap[ffi] u:u lit[5] shr01 ret2 lit[0] u:u lit[31] and01 ret2 lit[0]

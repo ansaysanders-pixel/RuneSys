@@ -1,0 +1,27 @@
+r4 named cap[ffi] use[examples/rust_static_custom/deps/custom_bridge.rn] use[std/stage5_libstd_full.rn] ext[kernel32.dll:GetTickCount64]
+:u
+  arr=bytes[5b31302c31322c355d]
+  arrp=sptr(arr)
+  arrlen=lit[9]
+  asum=mcall(0,0,arrp,arrlen)
+
+  a1=lit[1]
+  a2=lit[2]
+  a3=lit[3]
+  a4=lit[4]
+  a5=lit[5]
+  s5=mcall(0,1,a1,a2,a3,a4,a5)
+
+  z=lit[0]
+  one=lit[1]
+  tc=xcall(0)
+  tc_zero=eq(tc,z)
+  tc_pen=sel(tc_zero,one,z)
+
+  tk=mcall(1,15)
+  tk_zero=eq(tk,z)
+  tk_pen=sel(tk_zero,one,z)
+
+  raw=add(asum,s5)
+  pen=add(tc_pen,tk_pen)
+  sub(raw,pen)

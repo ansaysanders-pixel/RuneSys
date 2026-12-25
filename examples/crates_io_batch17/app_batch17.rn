@@ -1,0 +1,54 @@
+r4 named cap[ffi] use[crate:fdeflate] use[crate:miniz_oxide] use[crate:qoi] use[crate:lebe] use[crate:endi] use[crate:cast] use[crate:ident_case] use[crate:matchit] use[crate:jsonptr] use[crate:relative-path]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l9=lit[9] l10=lit[10] l20=lit[20] l30=lit[30] l42=lit[42] l100=lit[100] l105=lit[105] l120=lit[120] l156=lit[156] l200=lit[200] l255=lit[255]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  fd=crate_call(fdeflate::deflate_stored_len,l100)
+  ok1=eq(fd,l105)
+
+  mz=crate_call(miniz_oxide::zlib_header_valid,l120,l156)
+  ok2=eq(mz,l1)
+
+  qh=crate_call(qoi::qoi_hash,l10,l20,l30,l255)
+  ok3=eq(qh,l9)
+
+  k16=lit[4660] e16=lit[13330]
+  lb=crate_call(lebe::swap_u16,k16)
+  ok4=eq(lb,e16)
+
+  es=bytes[12345678] esp=sptr(es)
+  ebe=lit[305419896]
+  eb=crate_call(endi::read_u32_be,esp)
+  ok5=eq(eb,ebe)
+
+  cu=crate_call(cast::u64_to_u8_checked,l200)
+  ok6=eq(cu,l200)
+
+  ic=bytes[4d7954797065] icp=sptr(ic) icl=len(ic)
+  ir=crate_call(ident_case::is_pascal_case,icp,icl)
+  ok7=eq(ir,l1)
+
+  mp=bytes[2f75736572732f7b69647d2f706f737473] mpp=sptr(mp) mpl=len(mp)
+  mt=bytes[2f75736572732f34322f706f737473] mtp=sptr(mt) mtl=len(mt)
+  mr=crate_call(matchit::route_match,mpp,mpl,mtp,mtl)
+  ok8=eq(mr,l1)
+
+  jp=bytes[2f612f627e31632f30] jpp=sptr(jp) jpl=len(jp)
+  jd=crate_call(jsonptr::ptr_depth,jpp,jpl)
+  ok9=eq(jd,l3)
+
+  rp=bytes[7372632f62696e2f6d61696e2e7273] rpp=sptr(rp) rpl=len(rp)
+  rd=crate_call(relative-path::rel_depth,rpp,rpl)
+  ok10=eq(rd,l3)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

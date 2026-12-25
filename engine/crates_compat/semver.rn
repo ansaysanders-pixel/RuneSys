@@ -1,0 +1,85 @@
+r4 named cap[ffi] ext[kernel32.dll:GetProcessHeap,HeapAlloc]
+uuu:u
+  z=lit[0] one=lit[1] k2=lit[2] k8=lit[8] k10=lit[10] c0=lit[48] c9=lit[57] cDot=lit[46]
+  ic=cell(z) part=cell(z) acc=cell(z) dcnt=cell(z) leadz=cell(z)
+  loop
+    iv=load(ic) c=lt(iv,1) brf(c)
+    p=add(0,iv) ch=prb(p)
+    isdot=eq(ch,cDot)
+    if(isdot)
+      dc1=load(dcnt) nod=eq(dc1,z) if(nod) ret(z) end
+      pt=load(part) ge2=lt(one,pt) if(ge2) ret(z) end
+      off=mul(pt,k8) op=add(2,off) av1=load(acc) pwq(op,av1)
+      np=add(pt,one) store(part,np)
+      store(acc,z) store(dcnt,z) store(leadz,z)
+    else
+      lt0=lt(ch,c0) gt9=lt(c9,ch)
+      if(lt0) ret(z) end
+      if(gt9) ret(z) end
+      dig=sub(ch,c0)
+      dc2=load(dcnt) isfirst=eq(dc2,z)
+      if(isfirst)
+        isz=eq(dig,z)
+        if(isz) store(leadz,one) end
+      else
+        lz=load(leadz) hadlz=eq(lz,one)
+        if(hadlz) ret(z) end
+      end
+      av2=load(acc) a1=mul(av2,k10) a2=add(a1,dig) store(acc,a2)
+      nd=add(dc2,one) store(dcnt,nd)
+    end
+    nx=add(iv,one) store(ic,nx)
+  end
+  ptf=load(part) dcf=load(dcnt)
+  okp=eq(ptf,k2) notp=not(okp) if(notp) ret(z) end
+  nodf=eq(dcf,z) if(nodf) ret(z) end
+  off2=mul(k2,k8) op2=add(2,off2) avf=load(acc) pwq(op2,avf)
+  ret(one)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k8=lit[8] k16=lit[16]
+  a0=prq(0) b0=prq(1)
+  l0=lt(a0,b0) if(l0) ret(z) end
+  g0=lt(b0,a0) if(g0) ret(k2) end
+  p1a=add(0,k8) p1b=add(1,k8)
+  a1=prq(p1a) b1=prq(p1b)
+  l1=lt(a1,b1) if(l1) ret(z) end
+  g1=lt(b1,a1) if(g1) ret(k2) end
+  p2a=add(0,k16) p2b=add(1,k16)
+  a2=prq(p2a) b2=prq(p2b)
+  l2=lt(a2,b2) if(l2) ret(z) end
+  g2=lt(b2,a2) if(g2) ret(k2) end
+  ret(one)
+  lit[0]
+uu:u
+  z=lit[0] one=lit[1] k8=lit[8] k16=lit[16]
+  ord=call(1,1,0)
+  islt=eq(ord,z) if(islt) ret(z) end
+  rmaj=prq(0) vmaj=prq(1)
+  rmaj_gt0=lt(z,rmaj)
+  if(rmaj_gt0)
+    same=eq(vmaj,rmaj) r=sel(same,one,z) ret(r)
+  end
+  p1r=add(0,k8) p1v=add(1,k8)
+  rmin=prq(p1r) vmin=prq(p1v)
+  rmin_gt0=lt(z,rmin)
+  if(rmin_gt0)
+    sm=eq(vmaj,z) if(sm) sm2a=eq(vmin,rmin) r2=sel(sm2a,one,z) ret(r2) end
+    ret(z)
+  end
+  p2r=add(0,k16) p2v=add(1,k16)
+  rpat=prq(p2r) vpat=prq(p2v)
+  sm0=eq(vmaj,z)
+  if(sm0)
+    sm1=eq(vmin,z)
+    if(sm1) sm2b=eq(vpat,rpat) r3=sel(sm2b,one,z) ret(r3) end
+  end
+  ret(z)
+  lit[0]
+uuu:u
+  z=lit[0] one=lit[1]
+  c1=call(1,2,0) ltmin=eq(c1,z) if(ltmin) ret(z) end
+  c2=call(1,2,1) isltmax=eq(c2,z) r=sel(isltmax,one,z)
+  ret(r)
+  lit[0]
+:u lit[0]

@@ -1,0 +1,39 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k9=lit[9] k10=lit[10] k11=lit[11] k12=lit[12]
+  k82=lit[82] k73=lit[73] k70=lit[70] k87=lit[87] k69=lit[69] k66=lit[66] k80=lit[80]
+  lt12=lt(1,k12)
+  if(lt12) ret(z) end
+  b0=prb(0)
+  p1=add(0,one) b1=prb(p1)
+  p2=add(0,k2) b2=prb(p2)
+  p3=add(0,k3) b3=prb(p3)
+  p8=add(0,k8) b8=prb(p8)
+  p9=add(0,k9) b9=prb(p9)
+  p10=add(0,k10) b10=prb(p10)
+  p11=add(0,k11) b11=prb(p11)
+  c0=eq(b0,k82) c1=eq(b1,k73) c2=eq(b2,k70) c3=eq(b3,k70)
+  c4=eq(b8,k87) c5=eq(b9,k69) c6=eq(b10,k66) c7=eq(b11,k80)
+  u0=sel(c0,one,z) u1=sel(c1,one,z) u2=sel(c2,one,z) u3=sel(c3,one,z)
+  u4=sel(c4,one,z) u5=sel(c5,one,z) u6=sel(c6,one,z) u7=sel(c7,one,z)
+  a01=and(u0,u1) a23=and(u2,u3) a45=and(u4,u5) a67=and(u6,u7)
+  a03=and(a01,a23) a47=and(a45,a67) res=and(a03,a47)
+  ret(res)
+  lit[0]
+u:u
+  one=lit[1]
+  od=and(0,one)
+  r=add(0,od)
+  ret(r)
+  lit[0]
+:u
+  wp=bytes[524946461000000057454250] pp=sptr(wp) pl=len(wp)
+  okw=call(0,pp,pl)
+  k5=lit[5] k6=lit[6] k0=lit[0] k1=lit[1] k42=lit[42]
+  pd=call(1,k5)
+  ok1=eq(okw,k1) ok2=eq(pd,k6)
+  u1=sel(ok1,k1,k0) u2=sel(ok2,k1,k0)
+  both=and(u1,u2) ok=eq(both,k1)
+  out=sel(ok,k42,k1)
+  ret(out)
+  lit[0]

@@ -1,0 +1,12 @@
+r4 named cap[ffi]
+uu:u
+a=add(0,1)
+add(a,0)
+
+uu:u
+d=add(0,0)
+add(d,1)
+
+u:u
+k=lit[9]
+add(0,k)

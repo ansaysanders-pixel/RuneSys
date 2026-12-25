@@ -1,0 +1,53 @@
+r4 named cap[ffi] use[crate:png] use[crate:gif] use[crate:ico] use[crate:zune-jpeg] use[crate:image-webp] use[crate:brotli-decompressor] use[crate:ruzstd] use[crate:zip] use[crate:quick-xml] use[crate:cssparser]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l6=lit[6] l10=lit[10] l42=lit[42] l192=lit[192] l1008=lit[1008]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108] s9=lit[109] s10=lit[110]
+
+  pn=crate_call(png::png_color_channels,l6)
+  ok1=eq(pn,l4)
+
+  gf_b=bytes[474946383961] gf_p=sptr(gf_b) gf_l=len(gf_b)
+  gf=crate_call(gif::is_gif89a,gf_p,gf_l)
+  ok2=eq(gf,l1)
+
+  ic_b=bytes[000001000200] ic_p=sptr(ic_b) ic_l=len(ic_b)
+  ic=crate_call(ico::is_ico_header,ic_p,ic_l)
+  ok3=eq(ic,l1)
+
+  zj=crate_call(zune-jpeg::is_jpeg_sof0,l192)
+  ok4=eq(zj,l1)
+
+  wp_b=bytes[524946461000000057454250] wp_p=sptr(wp_b) wp_l=len(wp_b)
+  wp=crate_call(image-webp::is_riff_webp,wp_p,wp_l)
+  ok5=eq(wp,l1)
+
+  br=crate_call(brotli-decompressor::brotli_window_size,l10)
+  ok6=eq(br,l1008)
+
+  zs_b=bytes[28b52ffd] zs_p=sptr(zs_b) zs_l=len(zs_b)
+  zs=crate_call(ruzstd::is_zstd_magic,zs_p,zs_l)
+  ok7=eq(zs,l1)
+
+  zp_b=bytes[504b03041400] zp_p=sptr(zp_b) zp_l=len(zp_b)
+  zp=crate_call(zip::is_zip_local_hdr,zp_p,zp_l)
+  ok8=eq(zp,l1)
+
+  qx_b=bytes[3c3f786d6c3f3e3c613e3c2f613e] qx_p=sptr(qx_b) qx_l=len(qx_b)
+  qx=crate_call(quick-xml::count_xml_tags,qx_p,qx_l)
+  ok9=eq(qx,l3)
+
+  cs_b=bytes[23617b7d202e627b7d] cs_p=sptr(cs_b) cs_l=len(cs_b)
+  cs=crate_call(cssparser::count_css_rules,cs_p,cs_l)
+  ok10=eq(cs,l2)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2,r0,s2)
+  r2=sel(ok3,r1,s3)
+  r3=sel(ok4,r2,s4)
+  r4=sel(ok5,r3,s5)
+  r5=sel(ok6,r4,s6)
+  r6=sel(ok7,r5,s7)
+  r7=sel(ok8,r6,s8)
+  r8=sel(ok9,r7,s9)
+  rf=sel(ok10,r8,s10)
+  ret(rf) lit[0]

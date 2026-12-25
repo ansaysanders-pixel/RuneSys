@@ -1,0 +1,68 @@
+r4 named cap[ffi]
+uu:u
+  m32=lit[4294967295] l32=lit[32]
+  alo=and(0,m32) ahi=shr(0,l32)
+  blo=and(1,m32) bhi=shr(1,l32)
+  p0=mul(alo,blo)
+  p1=mul(alo,bhi)
+  p2=mul(ahi,blo)
+  p3=mul(ahi,bhi)
+  p0hi=shr(p0,l32)
+  mid1=add(p1,p0hi)
+  mid1lo=and(mid1,m32) mid1hi=shr(mid1,l32)
+  mid2=add(p2,mid1lo)
+  mid2lo=and(mid2,m32) mid2hi=shr(mid2,l32)
+  p0lo=and(p0,m32)
+  mlo_s=shl(mid2lo,l32)
+  lo=or(p0lo,mlo_s)
+  hi1=add(p3,mid1hi)
+  hi=add(hi1,mid2hi)
+  xor(lo,hi)
+uuuu:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l6=lit[6] l7=lit[7] l8=lit[8] l16=lit[16] l24=lit[24] l32=lit[32] l40=lit[40] l48=lit[48] l56=lit[56]
+  mult=lit[71777214294589695]
+  k0=lit[11562461410679940143]
+  s0=xor(0,k0) s1=xor(1,3)
+  acc=cell(s0)
+  ic=cell(l0)
+  loop
+    i=load(ic) rem8=add(i,l8) ok80=lt(3,rem8) ok8=not(ok80) brf(ok8)
+    p0=add(2,i) b0=prb(p0)
+    p1=add(p0,l1) b1=prb(p1) s1b=shl(b1,l8)
+    p2=add(p0,l2) b2=prb(p2) s2b=shl(b2,l16)
+    p3=add(p0,l3) b3=prb(p3) s3b=shl(b3,l24)
+    p4=add(p0,l4) b4=prb(p4) s4b=shl(b4,l32)
+    p5=add(p0,l5) b5=prb(p5) s5b=shl(b5,l40)
+    p6=add(p0,l6) b6=prb(p6) s6b=shl(b6,l48)
+    p7=add(p0,l7) b7=prb(p7) s7b=shl(b7,l56)
+    w0=or(b0,s1b) w1=or(w0,s2b) w2=or(w1,s3b) w3=or(w2,s4b)
+    w4=or(w3,s5b) w5=or(w4,s6b) wv=or(w5,s7b)
+    av=load(acc) avx=xor(av,wv)
+    nm=call(0,avx,mult)
+    store(acc,nm)
+    ni=add(i,l8) store(ic,ni)
+  end
+  loop
+    j=load(ic) jgo=lt(j,3) brf(jgo)
+    pj=add(2,j) bj=prb(pj)
+    av2=load(acc) avx2=xor(av2,bj)
+    nm2=call(0,avx2,mult)
+    store(acc,nm2)
+    nj=add(j,l1) store(ic,nj)
+  end
+  fin0=load(acc)
+  fin1=xor(fin0,s1)
+  call(0,fin1,mult)
+:u
+  s1=bytes[68656c6c6f]
+  s2=bytes[68656c6c70]
+  p1=sptr(s1) n1=len(s1) p2=sptr(s2) n2=len(s2)
+  k1=lit[12345] k2=lit[67890] l0=lit[0] l1=lit[1] l2=lit[2] k42=lit[42]
+  h1a=call(1,k1,k2,p1,n1)
+  h1b=call(1,k1,k2,p1,n1)
+  h2=call(1,k1,k2,p2,n2)
+  o1=eq(h1a,h1b)
+  eq12=eq(h1a,h2) o2=not(eq12)
+  t1=sel(o1,l1,l0) t2=sel(o2,l1,l0)
+  tot=add(t1,t2) ok=eq(tot,l2)
+  sel(ok,k42,tot)

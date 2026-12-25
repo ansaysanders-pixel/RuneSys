@@ -1,0 +1,31 @@
+r4 named cap[ffi]
+:u
+  k3=lit[3] k4=lit[4] one=lit[1] k11=lit[11] k6=lit[6] k2=lit[2] k64=lit[64] k32=lit[32]
+  k200=lit[200] k8=lit[8] k5=lit[5] k8080=lit[8080] k16=lit[16] k30=lit[30] k120=lit[120] k80=lit[80]
+  a0=call(@taffy::taffy_node_area,k3,k4)
+  a1=call(@taffy::taffy_is_flex,one)
+  b0=call(@tao::tao_is_win_ready,one)
+  b1=call(@tao::tao_dpi_scale,k11,one)
+  c0=call(@target_features::tfeat_has_bit,k6,k2)
+  c1=call(@target_features::tfeat_is_x64,k64)
+  d0=call(@target_lexicon::tlex_is_windows,one)
+  d1_raw=call(@target_lexicon::tlex_ptr_bits,one)
+  d1=div(d1_raw,k32)
+  e0=call(@tauri::tauri_is_ipc_ok,k200)
+  e1=call(@tauri::tauri_win_cnt_ok,k2,k8)
+  f0=call(@tauri_utils::tutils_is_asset,k5)
+  f1=call(@tauri_utils::tutils_port_ok,k8080)
+  g0=call(@tendril::tendril_is_inline,k4)
+  g1=call(@tendril::tendril_cap_ok,k4,k16)
+  h0=call(@terminal_colorsaurus::tcolor_is_dark,k30)
+  h1=call(@terminal_colorsaurus::tcolor_rgb_ok,k120)
+  i0=call(@terminal_trx::ttrx_is_tty,one)
+  i1=call(@terminal_trx::ttrx_cols_ok,k80)
+  j0=call(@thiserror_impl::terr_has_source,one)
+  j1=call(@thiserror_impl::terr_variant_ok,k2,k5)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

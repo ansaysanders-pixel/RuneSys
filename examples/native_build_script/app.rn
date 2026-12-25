@@ -1,0 +1,36 @@
+#[cfg_const(BUILD_SEED)]
+#[cfg_const(BUILD_VER)]
+#[derive(Eq,Hash,Default)]
+struct[C:Vec2:x:8,y:8]
+---BODY---
+:u
+z=lit[0]
+two=lit[2]
+five=lit[5]
+sz=ssize(Vec2)
+buf=mnew(sz)
+msetlen(buf,sz)
+ptr=mptr(buf)
+sset(Vec2,x,ptr,two)
+sset(Vec2,y,ptr,five)
+vx=sget(Vec2,x,ptr)
+vy=sget(Vec2,y,ptr)
+eq_ok=call(0,vx,vy,two,five)
+h=call(1,vx,vy)
+d=call(2)
+mfree(buf)
+seed=const(BUILD_SEED)
+ver=const(BUILD_VER)
+base=lit[26]
+s1=add(base,seed)
+s2=add(s1,ver)
+s3=add(s2,eq_ok)
+h_exp=lit[59]
+h_ok=eq(h,h_exp)
+d_ok=eq(d,z)
+if(h_ok)
+  if(d_ok)
+    ret(s3)
+  end
+end
+lit[0]

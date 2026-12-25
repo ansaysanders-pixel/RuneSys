@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:set_vec_ilog_crate]
+:u
+  l42=lit[42] k76=lit[76] k158=lit[158]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(set_vec_ilog_crate::str_set_v24_test)
+  ok1=eq(r1,k76)
+
+  r2=crate_call(set_vec_ilog_crate::vec_ilog_v24_test)
+  ok2=eq(r2,k158)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

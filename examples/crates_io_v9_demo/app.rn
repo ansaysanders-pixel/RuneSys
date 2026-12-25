@@ -1,0 +1,26 @@
+r4 named cap[ffi] use[crate:vec_let_crate]
+:u
+  l0=lit[0] l10=lit[10] l5=lit[5] l20=lit[20] l42=lit[42]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104]
+
+  r1=crate_call(vec_let_crate::vec_grow_and_pop_sum,l10)
+  e1=lit[570]
+  ok1=eq(r1,e1)
+
+  msg=bytes[616263] mp=sptr(msg) ml=len(msg)
+  r2=crate_call(vec_let_crate::slice_for_iter_weighted,mp,ml)
+  e2=lit[590]
+  ok2=eq(r2,e2)
+
+  r3=crate_call(vec_let_crate::if_let_option_test,l20)
+  e3=lit[41]
+  ok3=eq(r3,e3)
+  r4=crate_call(vec_let_crate::if_let_option_test,l5)
+  e4=lit[99]
+  ok4=eq(r4,e4)
+
+  t1=sel(ok1,l42,s1)
+  t2=sel(ok2,t1,s2)
+  t3=sel(ok3,t2,s3)
+  tf=sel(ok4,t3,s4)
+  ret(tf) lit[0]

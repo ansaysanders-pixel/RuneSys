@@ -1,0 +1,71 @@
+r4 named cap[ffi]
+u:u
+  z=lit[0] k1=lit[1] k4=lit[4] k100=lit[100] k400=lit[400]
+  r4=rem(0,k4) d4=eq(r4,z)
+  r100=rem(0,k100) d100=eq(r100,z) nd100=not(d100)
+  r400=rem(0,k400) d400=eq(r400,z)
+  u4=sel(d4,k1,z) un100=sel(nd100,k1,z) u400=sel(d400,k1,z)
+  a=and(u4,un100) res=or(a,u400)
+  ret(res)
+  lit[0]
+uuu:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k9=lit[9] k10=lit[10] k100=lit[100] k153=lit[153] k365=lit[365] k400=lit[400] k146097=lit[146097] k719468=lit[719468]
+  gt2=lt(k2,1) is_jf=not(gt2)
+  ym1=sub(0,k1) y=sel(is_jf,ym1,0)
+  era=div(y,k400)
+  e400=mul(era,k400) yoe=sub(y,e400)
+  mp9=add(1,k9) mm3=sub(1,k3) m2=sel(is_jf,mp9,mm3)
+  t1=mul(k153,m2) t2=add(t1,k2) t3=div(t2,k5)
+  dm1=sub(2,k1) doy=add(t3,dm1)
+  y365=mul(yoe,k365) y4=div(yoe,k4) y100=div(yoe,k100)
+  d1=add(y365,y4) d2=sub(d1,y100) doe=add(d2,doy)
+  ed=mul(era,k146097) tot=add(ed,doe)
+  res=sub(tot,k719468)
+  ret(res)
+  lit[0]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k5=lit[5] k8=lit[8] k9=lit[9] k10=lit[10] k16=lit[16] k153=lit[153] k365=lit[365] k400=lit[400] k1460=lit[1460] k36524=lit[36524] k146096=lit[146096] k146097=lit[146097] k719468=lit[719468]
+  z=add(0,k719468)
+  era=div(z,k146097)
+  e1=mul(era,k146097) doe=sub(z,e1)
+  d1=div(doe,k1460) d2=div(doe,k36524) d3=div(doe,k146096)
+  s1=sub(doe,d1) s2=add(s1,d2) s3=sub(s2,d3)
+  yoe=div(s3,k365)
+  e400=mul(era,k400) y0=add(yoe,e400)
+  k4=lit[4] k100=lit[100]
+  t1=mul(k365,yoe) t2=div(yoe,k4) t3=div(yoe,k100)
+  t4=add(t1,t2) t5=sub(t4,t3) doy=sub(doe,t5)
+  m1=mul(k5,doy) m2=add(m1,k2) mp=div(m2,k153)
+  p1=mul(k153,mp) p2=add(p1,k2) p3=div(p2,k5)
+  d0=sub(doy,p3) d=add(d0,k1)
+  lt10=lt(mp,k10)
+  ma=add(mp,k3) mb=sub(mp,k9) m=sel(lt10,ma,mb)
+  gt2m=lt(k2,m) is_jf=not(gt2m)
+  yp1=add(y0,k1) y=sel(is_jf,yp1,y0)
+  ys=shl(y,k16) ms=shl(m,k8) ym=or(ys,ms) packed=or(ym,d)
+  ret(packed)
+  lit[0]
+u:u
+  k3=lit[3] k7=lit[7]
+  a=add(0,k3)
+  w=rem(a,k7)
+  ret(w)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k12=lit[12] k16=lit[16] k23=lit[23] k29=lit[29] k42=lit[42]
+  y1970=lit[1970] y2000=lit[2000] y2026=lit[2026]
+  lp=call(0,y2000) ok1=eq(lp,k1)
+  d0=call(1,y1970,k1,k1) ok2=eq(d0,z)
+  e11016=lit[11016] e20810=lit[20810]
+  d1=call(1,y2000,k2,k29) ok3=eq(d1,e11016)
+  d2=call(1,y2026,k12,k23) ok4=eq(d2,e20810)
+  w2=call(3,d2) ok5=eq(w2,k2)
+  pk=call(2,d2)
+  exp_y=shl(y2026,k16) exp_m=shl(k12,k8) exp_ym=or(exp_y,exp_m) exp_pk=or(exp_ym,k23)
+  ok6=eq(pk,exp_pk)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z) u5=sel(ok5,k1,z) u6=sel(ok6,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(u5,u6) a4=and(a1,a2) a5=and(a4,a3)
+  all_ok=eq(a5,k1)
+  out=sel(all_ok,k42,k1)
+  ret(out)
+  lit[0]

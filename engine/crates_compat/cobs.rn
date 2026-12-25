@@ -1,0 +1,96 @@
+r4 named cap[ffi]
+uuu:u
+  l0=lit[0] l1=lit[1] k255=lit[255]
+  code_idx=cell(l0)
+  write_idx=cell(l1)
+  code=cell(l1)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,1) brf(go)
+    sp=add(0,i) b=prb(sp)
+    isz=eq(b,l0)
+    if(isz)
+      ci=load(code_idx) cv=load(code)
+      dp=add(2,ci) pwb(dp,cv)
+      wi=load(write_idx) store(code_idx,wi)
+      nwi=add(wi,l1) store(write_idx,nwi)
+      store(code,l1)
+    else
+      wi2=load(write_idx) dp2=add(2,wi2) pwb(dp2,b)
+      nwi2=add(wi2,l1) store(write_idx,nwi2)
+      cv2=load(code) ncv=add(cv2,l1) store(code,ncv)
+      full=eq(ncv,k255)
+      if(full)
+        ci2=load(code_idx) dp3=add(2,ci2) pwb(dp3,k255)
+        wi3=load(write_idx) store(code_idx,wi3)
+        nwi3=add(wi3,l1) store(write_idx,nwi3)
+        store(code,l1)
+      end
+    end
+    ni=add(i,l1) store(ic,ni)
+  end
+  fci=load(code_idx) fcv=load(code)
+  fdp=add(2,fci) pwb(fdp,fcv)
+  load(write_idx)
+uuu:u
+  l0=lit[0] l1=lit[1] k255=lit[255] errv=lit[18446744073709551615]
+  ri=cell(l0) wi=cell(l0) bad=cell(l0)
+  loop
+    r=load(ri) go=lt(r,1) brf(go)
+    sp=add(0,r) code=prb(sp)
+    nr=add(r,l1) store(ri,nr)
+    cz=eq(code,l0)
+    if(cz)
+      store(bad,l1)
+      store(ri,1)
+    else
+      cnt=sub(code,l1)
+      kc=cell(l0)
+      loop
+        k=load(kc) kgo=lt(k,cnt) brf(kgo)
+        r2=load(ri)
+        inb=lt(r2,1)
+        if(inb)
+          sp2=add(0,r2) bv=prb(sp2)
+          w=load(wi) dp=add(2,w) pwb(dp,bv)
+          nw=add(w,l1) store(wi,nw)
+          nr2=add(r2,l1) store(ri,nr2)
+        else
+          store(bad,l1)
+        end
+        nk=add(k,l1) store(kc,nk)
+      end
+      lt255=lt(code,k255)
+      r3=load(ri) more=lt(r3,1)
+      b1=sel(lt255,l1,l0) b2=sel(more,l1,l0)
+      ba=and(b1,b2) addz=eq(ba,l1)
+      if(addz)
+        w2=load(wi) dp2=add(2,w2) pwb(dp2,l0)
+        nw2=add(w2,l1) store(wi,nw2)
+      end
+    end
+  end
+  isbad=load(bad) badz=eq(isbad,l0) fail=not(badz)
+  res=load(wi)
+  sel(fail,errv,res)
+:u
+  src=bytes[11220033]
+  sp=sptr(src) sl=len(src)
+  cap16=lit[16]
+  enc=mnew(cap16) msetlen(enc,cap16) ep=mptr(enc)
+  dec=mnew(cap16) msetlen(dec,cap16) dp=mptr(dec)
+  elen=call(0,sp,sl,ep)
+  dlen=call(1,ep,elen,dp)
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5]
+  b0=prb(ep) p1=add(ep,l1) b1=prb(p1) p3=add(ep,l3) b3=prb(p3)
+  d0=prb(dp) dp2=add(dp,l2) d2=prb(dp2) dp3=add(dp,l3) d3=prb(dp3)
+  k17=lit[17] k51=lit[51] k42=lit[42]
+  c0=eq(elen,l5) c1=eq(b0,l3) c2=eq(b1,k17) c3=eq(b3,l2)
+  c4=eq(dlen,l4) c5=eq(d0,k17) c6=eq(d2,l0) c7=eq(d3,k51)
+  t0=sel(c0,l1,l0) t1=sel(c1,l1,l0) t2=sel(c2,l1,l0) t3=sel(c3,l1,l0)
+  t4=sel(c4,l1,l0) t5=sel(c5,l1,l0) t6=sel(c6,l1,l0) t7=sel(c7,l1,l0)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(t4,t5) u3=add(t6,t7)
+  v0=add(u0,u1) v1=add(u2,u3) tot=add(v0,v1)
+  mfree(enc) mfree(dec)
+  k8=lit[8] ok=eq(tot,k8)
+  sel(ok,k42,tot)

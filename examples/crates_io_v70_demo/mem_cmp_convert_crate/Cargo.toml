@@ -1,0 +1,4 @@
+[package]
+name = "mem_cmp_convert_crate"
+version = "0.1.0"
+edition = "2021"

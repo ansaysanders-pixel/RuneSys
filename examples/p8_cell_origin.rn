@@ -1,0 +1,11 @@
+r4 named cap[ffi]
+:u n=lit[16] v=lit[42] z=lit[0]
+a=mnew(n) b=mnew(n)
+p=mptr(a) c=cell(z)
+store(c,p)
+mfree(b)
+q=load(c)
+pwq(q,v)
+out=prq(q)
+mfree(a)
+ret(out)

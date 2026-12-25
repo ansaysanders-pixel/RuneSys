@@ -1,0 +1,30 @@
+r4 named cap[ffi]
+:u
+  one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k8=lit[8] k12=lit[12]
+  k16=lit[16] k20=lit[20] k32=lit[32] k47=lit[47] k64=lit[64] k128=lit[128]
+  a0=call(@deno_path_util::dpu_sep_ok,k47)
+  a1=call(@deno_path_util::dpu_depth_ok,k8)
+  b0=call(@deno_task_shell::dts_exit_ok,one)
+  b1=call(@deno_task_shell::dts_pipe_len_ok,k4)
+  c0=call(@derivative::deriv_attr_ok,k3)
+  c1=call(@derivative::deriv_fields_ok,k12)
+  d0=call(@derive_arbitrary::darb_size_hint_ok,k64)
+  d1=call(@derive_arbitrary::darb_depth_ok,k5)
+  e0=call(@derive_more_impl::dmi_trait_id_ok,k16)
+  e1=call(@derive_more_impl::dmi_arity_ok,k3)
+  f0=call(@diatomic_waker::dw_state_ok,k2)
+  f1=call(@diatomic_waker::dw_is_notified,k3)
+  g0=call(@dispatch2::disp_qos_ok,k20)
+  g1=call(@dispatch2::disp_queue_prio_ok,k4)
+  h0=call(@dlib::dlib_sym_len_ok,k32)
+  h1=call(@dlib::dlib_handle_valid,k128)
+  i0=call(@dlopen2_derive::dl2d_fields_ok,k8)
+  i1=call(@dlopen2_derive::dl2d_abi_ok,one)
+  j0=call(@dlopen2::dl2_flags_ok,k2)
+  j1=call(@dlopen2::dl2_handle_ok,k64)
+  s0=add(a0,a1) s1=add(b0,b1) s2=add(c0,c1) s3=add(d0,d1) s4=add(e0,e1)
+  s5=add(f0,f1) s6=add(g0,g1) s7=add(h0,h1) s8=add(i0,i1) s9=add(j0,j1)
+  t0=add(s0,s1) t1=add(s2,s3) t2=add(s4,s5) t3=add(s6,s7) t4=add(s8,s9)
+  u0=add(t0,t1) u1=add(t2,t3) u2=add(u0,u1) out=add(u2,t4)
+  ret(out)
+  lit[0]

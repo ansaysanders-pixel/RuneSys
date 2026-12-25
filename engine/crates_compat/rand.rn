@@ -1,0 +1,14 @@
+r4 named cap[ffi]
+u:u
+  mulc=lit[6364136223846793005] addc=lit[1]
+  p=mul(0,mulc)
+  r=add(p,addc)
+  ret(r)
+  lit[0]
+uu:u
+  z=lit[0]
+  ok=lt(z,1)
+  rm=rem(0,1)
+  r=sel(ok,rm,z)
+  ret(r)
+  lit[0]

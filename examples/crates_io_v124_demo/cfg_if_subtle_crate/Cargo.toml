@@ -1,0 +1,8 @@
+[package]
+name = "cfg_if_subtle_crate"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cfg-if = "1.0"
+fnv = "1.0"

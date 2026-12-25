@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:hashset_bsearch_crate]
+:u
+  l42=lit[42] k127=lit[127] k311=lit[311]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(hashset_bsearch_crate::hashset_ops_test)
+  ok1=eq(r1,k127)
+
+  r2=crate_call(hashset_bsearch_crate::vec_dedup_bsearch_test)
+  ok2=eq(r2,k311)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

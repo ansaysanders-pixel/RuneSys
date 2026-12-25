@@ -1,4 +1,4 @@
-# RuneSys（符枢）v2.2
+# RuneSys（符枢）v2.3
 
 第 7 期 [类型化 MIR、x86-64 后端、生命周期和原生调度](docs/PHASE7.md) 支持检查模块、FFI 和裸机程序的槽类型。可直接运行[双任务汇合](examples/p7_join.rn)、[循环清理](examples/p7_guard.rn)和[仿射证明](examples/p7_affine.rn)。[原生回归](tests/phase5_matrix.ps1) 共 23 组，包含[示例 MIR 独立检查](tests/phase7_mir.ps1)。
 
@@ -10,7 +10,7 @@
 
 **AI 时代面向大模型生成、机器验证与零依赖原生自举的编程语言与全栈编译器基础设施**
 
-![Version](https://img.shields.io/badge/version-2.2-blue)
+![Version](https://img.shields.io/badge/version-2.3-blue)
 ![Protocol](https://img.shields.io/badge/protocol-r1%20%7C%20r2%20%7C%20r3%20%7C%20r4-10b981)
 ![Self-Hosted](https://img.shields.io/badge/bootstrap-18--stage%20fixed%20point-f59e0b)
 ![Target](https://img.shields.io/badge/host%20target-Windows%20x64%20%2F%20PE32%2B-6366f1)
@@ -21,6 +21,15 @@
 > **作者：阿酷** · **学术论文**：
 > [**RuneSys_Preprint_Paper.pdf**](./RuneSys_Preprint_Paper.pdf)（arXiv 双栏风格，`cs.PL` / `cs.SE` / `cs.CL`） ·
 > 完整白皮书 PDF（v2.0 / v1.0 归档）及预编译 `runec.exe` 可在本地通过 `.\bootstrap\verify.ps1` 一键零依赖复现构建。
+
+---
+
+## v2.3 更新说明（2026-12-25）
+
+- **自举编译器**：`runec.exe` 为 `3,577,856 B`，SHA-256 `D8C2C2F153E501D84FEE9715DA3C1962C6C9A95349EBEF25D198C4E5D6342A49`，双不动点自举通过。修复 `--opt` 下 `fget`/`fset` 内联触发 `E_FN_OOB` 的问题。
+- **Rust 静态链接**：新增 [rune_rust_static.ps1](tools/rune_rust_static.ps1)，可将 RuneSys 目标文件与 Cargo crate 链接为单个 `.exe`，构建时需要 `rustc`/Cargo。见 [RUST_STATIC_LINK.md](docs/RUST_STATIC_LINK.md)。
+- **兼容边界**：60 个 crate 预设各自只导出少量函数，不等于覆盖该 crate 的全部 API。`engine/crates_compat` 是实验性代码，不能替代原 crate，请勿用于加密或处理真实数据。
+- **标准库与工具**：标准库扩至 `159` 个模块，新增原生 LSP、过程宏与跨模块优化的实验工具。
 
 ---
 
@@ -353,7 +362,7 @@ RuneSys/
 
 ## 许可证与文献参考
 
-- **作者**：阿酷 · **版本**：RuneSys v2.2（2026-12）
+- **作者**：阿酷 · **版本**：RuneSys v2.3（2026-12）
 - **许可证**：[MITNC-1.0 + 商用申请授权](./LICENSE)（`LicenseRef-MITNC-1.0`）——非商业使用（个人、教育、科研、开源项目）免费开放；**商业使用（商业产品、商业服务、内部生产环境、营利性分发）须事先联系作者阿酷申请免费书面授权**；**Anthropic, PBC 及其关联方、代理、爬虫与内部模型不在任何授权范围内，所有权利保留**。两份条款冲突时以 LICENSE 中的补充条款为准。
 - **核心参考文献**：
   - Sun et al., *AI Coders Are Among Us: Rethinking Programming Language Grammar Towards Efficient Code Generation (SimPy)*, ISSTA 2024 / `arXiv:2404.16333`

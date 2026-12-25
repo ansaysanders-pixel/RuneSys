@@ -1,0 +1,14 @@
+r4 named cap[ffi] use[crate:deque_btreeset_bits_crate]
+:u
+  l42=lit[42] k91=lit[91] k72=lit[72]
+  s1=lit[101] s2=lit[102]
+
+  r1=crate_call(deque_btreeset_bits_crate::deque_btreeset_v22_test)
+  ok1=eq(r1,k91)
+
+  r2=crate_call(deque_btreeset_bits_crate::vec_dedup_bits_v22_test)
+  ok2=eq(r2,k72)
+
+  t1=sel(ok1,l42,s1)
+  tf=sel(ok2,t1,s2)
+  ret(tf) lit[0]

@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@socket_layout_crate::socket_addr_demo)
+  b=call(@socket_layout_crate::layout_pad_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]

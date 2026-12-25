@@ -1,0 +1,45 @@
+r4 named cap[ffi]
+uu:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k128=lit[128] k129=lit[129] k130=lit[130] k255=lit[255] k256=lit[256]
+  lt128=lt(0,k128)
+  if(lt128)
+    pwb(1,0) ret(k1)
+  end
+  lt256=lt(0,k256)
+  if(lt256)
+    pwb(1,k129)
+    p1=add(1,k1) pwb(p1,0)
+    ret(k2)
+  end
+  pwb(1,k130)
+  hi=shr(0,k8) lo=and(0,k255)
+  p1a=add(1,k1) pwb(p1a,hi)
+  p2a=add(1,k2) pwb(p2a,lo)
+  ret(k3)
+  lit[0]
+u:u
+  k1=lit[1] k2=lit[2] k8=lit[8] k128=lit[128] k129=lit[129]
+  b0=prb(0)
+  lt128=lt(b0,k128)
+  if(lt128) ret(b0) end
+  is1=eq(b0,k129)
+  if(is1)
+    p1=add(0,k1) v1=prb(p1) ret(v1)
+  end
+  p1a=add(0,k1) hi=prb(p1a)
+  p2a=add(0,k2) lo=prb(p2a)
+  sh=shl(hi,k8) v2=or(sh,lo)
+  ret(v2)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k16=lit[16] k42=lit[42] k100=lit[100] k200=lit[200] k1000=lit[1000]
+  buf=mnew(k16) bp=mptr(buf)
+  n1=call(0,k100,bp) d1=call(1,bp) ok1=eq(n1,k1) ok1b=eq(d1,k100)
+  n2=call(0,k200,bp) d2=call(1,bp) ok2=eq(n2,k2) ok2b=eq(d2,k200)
+  n3=call(0,k1000,bp) d3=call(1,bp) ok3=eq(n3,k3) ok3b=eq(d3,k1000)
+  u1=sel(ok1,k1,z) u1b=sel(ok1b,k1,z) u2=sel(ok2,k1,z) u2b=sel(ok2b,k1,z) u3=sel(ok3,k1,z) u3b=sel(ok3b,k1,z)
+  a1=and(u1,u1b) a2=and(u2,u2b) a3=and(u3,u3b) b1=and(a1,a2) b2=and(b1,a3) all=eq(b2,k1)
+  out=sel(all,k42,k1)
+  mfree(buf)
+  ret(out)
+  lit[0]

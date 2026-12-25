@@ -1,0 +1,7 @@
+mod app
+use compiler_core_m5_crate
+
+fn 0(){
+  u0=call(compiler_core_m5_crate.compiler_core_m5_demo)
+  ret(u0)
+}

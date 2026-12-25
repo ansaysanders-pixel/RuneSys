@@ -1,0 +1,11 @@
+r4 named cap[ffi] use[examples/native_opt_lto2/lib_a.rn] use[examples/native_opt_lto2/lib_b.rn]
+:u
+z=lit[0]
+one=lit[1]
+a=lit[6]
+b=lit[9]
+c=lit[7]
+x=mcall(0,1,a,b)
+y=mcall(1,2,c)
+w=mul(x,one)
+add(w,y)

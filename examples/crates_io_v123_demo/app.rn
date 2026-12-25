@@ -1,0 +1,7 @@
+mod app
+use fnv_adler_registry_crate
+
+fn 0(){
+  u0=call(fnv_adler_registry_crate.fnv_adler_registry_demo)
+  ret(u0)
+}

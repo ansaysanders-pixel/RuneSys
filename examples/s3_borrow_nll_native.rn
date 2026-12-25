@@ -1,0 +1,150 @@
+r4 named cap[ffi] use[std/subsys3_borrow_nll.rn]
+:u
+z=lit[0] one=lit[1] two=lit[2] three=lit[3] four=lit[4] five=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9]
+k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k17=lit[17] k18=lit[18] k19=lit[19]
+k20=lit[20] k21=lit[21] k22=lit[22] k23=lit[23] k24=lit[24] k25=lit[25] k26=lit[26] k27=lit[27] k28=lit[28] k29=lit[29]
+k30=lit[30] k31=lit[31] k32=lit[32] k42=lit[42] k64=lit[64] k100=lit[100] k101=lit[101] k102=lit[102] k103=lit[103]
+k4096=lit[4096] k8192=lit[8192]
+err=cell(z)
+
+ob=mnew(k4096) ox=mptr(ob)
+ob2=mnew(k4096) ox2=mptr(ob2)
+dlb=mnew(k64) dl=mptr(dlb)
+mcall(0,0,ox,k32)
+mcall(0,1,ox,k100,one,three)
+mcall(0,1,ox,k101,z,three)
+mcall(0,1,ox,k102,z,three)
+mcall(0,1,ox,k103,z,three)
+mv_cp=mcall(0,3,ox,k100)
+rd_cp=mcall(0,2,ox,k100,z)
+mv_a=mcall(0,3,ox,k101)
+rd_a_bad=mcall(0,2,ox,k101,z)
+mv_a_dup=mcall(0,3,ox,k101)
+pf_ok=mcall(0,4,ox,k102,one)
+pf_sib=mcall(0,2,ox,k102,two)
+pf_mov_bad=mcall(0,2,ox,k102,one)
+pf_who_bad=mcall(0,2,ox,k102,z)
+b1=eq(mv_cp,one) n1=not(b1) if(n1) store(err,one) end
+b2=eq(rd_cp,one) n2=not(b2) if(n2) store(err,two) end
+b3=eq(mv_a,one) n3=not(b3) if(n3) store(err,three) end
+b4=eq(rd_a_bad,z) n4=not(b4) if(n4) store(err,four) end
+b5=eq(mv_a_dup,z) n5=not(b5) if(n5) store(err,five) end
+b6=eq(pf_ok,one) n6=not(b6) if(n6) store(err,k6) end
+b7=eq(pf_sib,one) n7=not(b7) if(n7) store(err,k7) end
+b8=eq(pf_mov_bad,z) n8=not(b8) if(n8) store(err,k8) end
+b9=eq(pf_who_bad,z) n9=not(b9) if(n9) store(err,k9) end
+
+mcall(0,0,ox2,k32)
+mcall(0,1,ox2,k103,z,three)
+mcall(0,3,ox2,k103)
+mcall(0,5,ox,ox2)
+rd_join=mcall(0,2,ox,k103,z)
+b10=eq(rd_join,z) n10=not(b10) if(n10) store(err,k10) end
+
+mcall(0,0,ox2,k32)
+mcall(0,1,ox2,one,z,one)
+mcall(0,1,ox2,two,z,one)
+mcall(0,1,ox2,three,z,one)
+nd=mcall(0,7,ox2,dl)
+d0=prq(dl) dl8=add(dl,k8) d1=prq(dl8) dl16=add(dl,k16) d2=prq(dl16)
+dbl=mcall(0,6,ox2,two)
+b11=eq(nd,three) n11=not(b11) if(n11) store(err,k11) end
+b12=eq(d0,three) n12=not(b12) if(n12) store(err,k12) end
+b13=eq(d1,two) n13=not(b13) if(n13) store(err,k13) end
+b14=eq(d2,one) n14=not(b14) if(n14) store(err,k14) end
+b15=eq(dbl,z) n15=not(b15) if(n15) store(err,k15) end
+
+nb=mnew(k8192) nx=mptr(nb)
+mcall(0,8,nx,four)
+mcall(0,9,nx,z,one)
+mcall(0,9,nx,one,two)
+l0=mcall(0,10,nx,z,k10,z,k8,z)
+mcall(0,11,nx,one,l0)
+mcall(0,12,nx,two,two,k10,z,k8)
+ok_early=mcall(0,13,nx)
+b16=eq(ok_early,one) n16=not(b16) if(n16) store(err,k16) end
+
+mcall(0,8,nx,four)
+mcall(0,9,nx,z,one)
+mcall(0,9,nx,one,two)
+mcall(0,9,nx,two,three)
+l0b=mcall(0,10,nx,z,k10,z,k8,z)
+mcall(0,11,nx,three,l0b)
+mcall(0,12,nx,two,two,k10,z,k8)
+bad_live=mcall(0,13,nx)
+b17=eq(bad_live,z) n17=not(b17) if(n17) store(err,k17) end
+
+mcall(0,8,nx,three)
+mcall(0,9,nx,z,one)
+mcall(0,9,nx,one,two)
+mcall(0,9,nx,two,one)
+ll=mcall(0,10,nx,z,k10,z,k8,z)
+mcall(0,11,nx,one,ll)
+mcall(0,12,nx,two,two,k10,z,k8)
+bad_loop=mcall(0,13,nx)
+b18=eq(bad_loop,z) n18=not(b18) if(n18) store(err,k18) end
+
+mcall(0,8,nx,two)
+mcall(0,9,nx,z,one)
+la=mcall(0,10,nx,z,k10,z,k8,one)
+lb=mcall(0,10,nx,z,k10,k8,k8,one)
+mcall(0,11,nx,one,la)
+mcall(0,11,nx,one,lb)
+ok_disj=mcall(0,13,nx)
+b19=eq(ok_disj,one) n19=not(b19) if(n19) store(err,k19) end
+
+mcall(0,8,nx,two)
+mcall(0,9,nx,z,one)
+lc=mcall(0,10,nx,z,k10,z,k8,z)
+ld=mcall(0,10,nx,z,k10,four,k8,one)
+mcall(0,11,nx,one,lc)
+mcall(0,11,nx,one,ld)
+bad_ov=mcall(0,13,nx)
+b20=eq(bad_ov,z) n20=not(b20) if(n20) store(err,k20) end
+
+mcall(0,8,nx,two)
+mcall(0,9,nx,z,one)
+ls1=mcall(0,10,nx,z,k10,z,k8,z)
+ls2=mcall(0,10,nx,z,k10,z,k8,z)
+mcall(0,11,nx,one,ls1)
+mcall(0,11,nx,one,ls2)
+ok_sh=mcall(0,13,nx)
+b21=eq(ok_sh,one) n21=not(b21) if(n21) store(err,k21) end
+
+ltb=mnew(k4096) lx=mptr(ltb)
+mcall(0,14,lx,k6)
+mcall(0,15,lx,z,one)
+mcall(0,15,lx,one,two)
+dag=mcall(0,16,lx)
+tr=mcall(0,17,lx,z,two)
+tr_no=mcall(0,17,lx,two,z)
+co_ok=mcall(0,19,lx,z,z,two)
+co_no=mcall(0,19,lx,z,two,z)
+inv_ok=mcall(0,19,lx,one,z,z)
+inv_no=mcall(0,19,lx,one,z,two)
+con_ok=mcall(0,19,lx,two,two,z)
+con_no=mcall(0,19,lx,two,z,two)
+el_1=mcall(0,18,one,z,z,five)
+el_s=mcall(0,18,three,one,k7,five)
+el_a=mcall(0,18,two,z,z,five)
+mcall(0,15,lx,two,z)
+cyc=mcall(0,16,lx)
+b22=eq(dag,one) n22=not(b22) if(n22) store(err,k22) end
+b23=eq(tr,one) n23=not(b23) if(n23) store(err,k23) end
+b24=eq(tr_no,z) n24=not(b24) if(n24) store(err,k24) end
+b25=eq(co_ok,one) n25=not(b25) if(n25) store(err,k25) end
+b26=eq(co_no,z) n26=not(b26) if(n26) store(err,k26) end
+b27=eq(inv_ok,one) n27=not(b27) if(n27) store(err,k27) end
+b28=eq(inv_no,z) n28=not(b28) if(n28) store(err,k28) end
+b29=eq(con_ok,one) n29=not(b29) if(n29) store(err,k29) end
+b30=eq(con_no,z) n30=not(b30) if(n30) store(err,k30) end
+b31=eq(el_1,five) n31=not(b31) if(n31) store(err,k31) end
+b32=eq(el_s,k7) n32=not(b32) if(n32) store(err,k32) end
+k33=lit[33] k34=lit[34]
+b33=eq(el_a,z) n33=not(b33) if(n33) store(err,k33) end
+b34=eq(cyc,two) n34=not(b34) if(n34) store(err,k34) end
+
+ev=load(err) ok_all=eq(ev,z) rv=sel(ok_all,k42,ev)
+mfree(ob) mfree(ob2) mfree(dlb) mfree(nb) mfree(ltb)
+ret(rv)
+lit[0]

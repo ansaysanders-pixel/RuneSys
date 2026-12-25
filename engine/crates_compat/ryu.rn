@@ -1,0 +1,152 @@
+r4 named cap[ffi]
+uu:u
+  l0=lit[0] l1=lit[1] l10=lit[10] l32=lit[32] l48=lit[48]
+  is0=eq(0,l0)
+  wi=cell(l0)
+  if(is0)
+    pwb(1,l48)
+    store(wi,l1)
+  else
+    tmp=mnew(l32) msetlen(tmp,l32) tp=mptr(tmp)
+    vc=cell(0) tc=cell(l0)
+    loop
+      v=load(vc) go=lt(l0,v) brf(go)
+      d=rem(v,l10) ch=add(d,l48)
+      ti=load(tc) tpa=add(tp,ti) pwb(tpa,ch)
+      nti=add(ti,l1) store(tc,nti)
+      nv=div(v,l10) store(vc,nv)
+    end
+    cnt=load(tc)
+    ic=cell(l0)
+    loop
+      i=load(ic) igo=lt(i,cnt) brf(igo)
+      r0=sub(cnt,l1) ri=sub(r0,i)
+      sa=add(tp,ri) bv=prb(sa)
+      da=add(1,i) pwb(da,bv)
+      ni=add(i,l1) store(ic,ni)
+    end
+    store(wi,cnt)
+    mfree(tmp)
+  end
+  load(wi)
+uu:u
+  l0=lit[0] l1=lit[1] l10=lit[10] l45=lit[45] l46=lit[46] l48=lit[48] l52=lit[52] l63=lit[63]
+  k1023=lit[1023] k2047=lit[2047] k1000000=lit[1000000]
+  m52=lit[4503599627370495] bit52=lit[4503599627370496]
+  wi=cell(l0)
+  sign=shr(0,l63)
+  exp0=shr(0,l52) exp=and(exp0,k2047)
+  frac=and(0,m52)
+  neg=eq(sign,l1)
+  if(neg)
+    pwb(1,l45)
+    store(wi,l1)
+  end
+  ez=eq(exp,l0)
+  if(ez)
+    w0=load(wi) p0=add(1,w0) pwb(p0,l48)
+    w1=add(w0,l1) p1=add(1,w1) pwb(p1,l46)
+    w2=add(w1,l1) p2=add(1,w2) pwb(p2,l48)
+    w3=add(w2,l1) store(wi,w3)
+  else
+    mant=or(bit52,frac)
+    ge10230=lt(exp,k1023) ge1023=not(ge10230)
+    int_c=cell(l0)
+    fpart_c=cell(l0)
+    if(ge1023)
+      e=sub(exp,k1023)
+      lt52=lt(e,l52)
+      if(lt52)
+        sh=sub(l52,e)
+        iv=shr(mant,sh) store(int_c,iv)
+        fmask0=shl(l1,sh) fmask=sub(fmask0,l1)
+        fraw=and(mant,fmask)
+        l24=lit[24]
+        gt24=lt(l24,sh)
+        fsh0=sub(sh,l24)
+        fraw_shr=shr(fraw,fsh0)
+        fraw_s=sel(gt24,fraw_shr,fraw)
+        sh_eff=sel(gt24,l24,sh)
+        fnum=mul(fraw_s,k1000000)
+        one_sh=shl(l1,sh_eff)
+        fhalf=shr(one_sh,l1)
+        fnum2=add(fnum,fhalf)
+        fdec=shr(fnum2,sh_eff)
+        store(fpart_c,fdec)
+      else
+        sh2=sub(e,l52)
+        iv2=shl(mant,sh2) store(int_c,iv2)
+      end
+    else
+      e2=sub(k1023,exp)
+      sh3=add(l52,e2)
+      fnum3=mul(mant,k1000000)
+      fdec3=shr(fnum3,sh3)
+      store(fpart_c,fdec3)
+    end
+    intv=load(int_c)
+    fval=load(fpart_c)
+    wcur=load(wi) dst_i=add(1,wcur)
+    ilen=call(0,intv,dst_i)
+    wn1=add(wcur,ilen)
+    pdot=add(1,wn1) pwb(pdot,l46)
+    wn2=add(wn1,l1) store(wi,wn2)
+    fz=eq(fval,l0)
+    if(fz)
+      pz=add(1,wn2) pwb(pz,l48)
+      wn3=add(wn2,l1) store(wi,wn3)
+    else
+      l16=lit[16] fbuf=mnew(l16) msetlen(fbuf,l16) fp=mptr(fbuf)
+      l6=lit[6]
+      fc=cell(fval)
+      ic=cell(l0)
+      loop
+        i=load(ic) igo=lt(i,l6) brf(igo)
+        fv=load(fc) d=rem(fv,l10) ch=add(d,l48)
+        idx0=sub(l6,l1) idx=sub(idx0,i)
+        fa=add(fp,idx) pwb(fa,ch)
+        nfv=div(fv,l10) store(fc,nfv)
+        ni=add(i,l1) store(ic,ni)
+      end
+      flen=cell(l6)
+      loop
+        fl=load(flen) gt1=lt(l1,fl) brf(gt1)
+        lm1=sub(fl,l1) la=add(fp,lm1) lb=prb(la)
+        is48=eq(lb,l48) brf(is48)
+        store(flen,lm1)
+      end
+      flf=load(flen)
+      store(ic,l0)
+      loop
+        j=load(ic) jgo=lt(j,flf) brf(jgo)
+        sa=add(fp,j) sb=prb(sa)
+        wj=load(wi) da=add(1,wj) pwb(da,sb)
+        nwj=add(wj,l1) store(wi,nwj)
+        nj=add(j,l1) store(ic,nj)
+      end
+      mfree(fbuf)
+    end
+  end
+  load(wi)
+:u
+  l0=lit[0] l1=lit[1] l3=lit[3] l4=lit[4] l6=lit[6] k32=lit[32] k42=lit[42]
+  out=mnew(k32) msetlen(out,k32) op=mptr(out)
+  b_pi=lit[4614253070214989087]
+  b_42=lit[4631107791820423168]
+  b_neg=lit[13846457791838945280]
+  n1=call(1,b_pi,op)
+  c0=prb(op) p3=add(op,l3) c3=prb(p3)
+  n2=call(1,b_42,op)
+  d0=prb(op)
+  n3=call(1,b_neg,op)
+  e0=prb(op)
+  k51=lit[51] k52=lit[52] k45=lit[45]
+  o1=eq(n1,l4) o2=eq(c0,k51) o3=eq(c3,k52)
+  o4=eq(n2,l4) o5=eq(d0,k52)
+  o6=eq(n3,l6) o7=eq(e0,k45)
+  t1=sel(o1,l1,l0) t2=sel(o2,l1,l0) t3=sel(o3,l1,l0) t4=sel(o4,l1,l0)
+  t5=sel(o5,l1,l0) t6=sel(o6,l1,l0) t7=sel(o7,l1,l0)
+  u0=add(t1,t2) u1=add(t3,t4) u2=add(t5,t6) u3=add(u0,u1) u4=add(u2,t7) tot=add(u3,u4)
+  mfree(out)
+  k7=lit[7] ok=eq(tot,k7)
+  sel(ok,k42,tot)

@@ -1,0 +1,7 @@
+mod app
+use slice_pat_macros_crate
+
+fn 0(){
+  u0=call(slice_pat_macros_crate.slice_pat_macros_demo)
+  ret(u0)
+}

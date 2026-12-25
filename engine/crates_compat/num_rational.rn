@@ -1,0 +1,45 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0]
+  ca=cell(0) cb=cell(1)
+  loop
+    bv=load(cb) ez=eq(bv,z) nz=not(ez) brf(nz)
+    av=load(ca) r=rem(av,bv)
+    store(ca,bv) store(cb,r)
+  end
+  res=load(ca)
+  ret(res)
+  lit[0]
+uuuu:u
+  k32=lit[32]
+  t1=mul(0,3) t2=mul(2,1)
+  num=add(t1,t2)
+  den=mul(1,3)
+  g=call(0,num,den)
+  rn=div(num,g) rd=div(den,g)
+  sh=shl(rn,k32) packed=or(sh,rd)
+  ret(packed)
+  lit[0]
+uuuu:u
+  k32=lit[32]
+  num=mul(0,2)
+  den=mul(1,3)
+  g=call(0,num,den)
+  rn=div(num,g) rd=div(den,g)
+  sh=shl(rn,k32) packed=or(sh,rd)
+  ret(packed)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k32=lit[32] k42=lit[42]
+  km32=lit[4294967295]
+  p1=call(1,k1,k2,k1,k3)
+  n1=shr(p1,k32) d1=and(p1,km32)
+  ok1=eq(n1,k5) ok2=eq(d1,k6)
+  p2=call(2,k2,k3,k3,k4)
+  n2=shr(p2,k32) d2=and(p2,km32)
+  ok3=eq(n2,k1) ok4=eq(d2,k2)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) u3=sel(ok3,k1,z) u4=sel(ok4,k1,z)
+  a1=and(u1,u2) a2=and(u3,u4) a3=and(a1,a2) all=eq(a3,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

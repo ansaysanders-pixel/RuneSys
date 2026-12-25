@@ -1,0 +1,11 @@
+r4 named cap[ffi]
+u:u
+  k5=lit[5]
+  r=shr(0,k5)
+  ret(r)
+  lit[0]
+u:u
+  k31=lit[31]
+  r=and(0,k31)
+  ret(r)
+  lit[0]

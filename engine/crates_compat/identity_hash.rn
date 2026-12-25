@@ -1,0 +1,16 @@
+r4 named cap[ffi]
+u:u
+  ret(0)
+  lit[0]
+uu:u
+  x=xor(0,1)
+  ret(x)
+  lit[0]
+:u
+  a=lit[42]
+  b=lit[7]
+  r1=call(0,a)
+  r2=call(1,a,b)
+  sum=add(r1,r2)
+  ret(sum)
+  lit[0]

@@ -1,0 +1,35 @@
+r4 named cap[ffi] use[std/cargo_resolver.rn]
+proc_fn[MakeAnswer(input)]
+ts_quote($hyg_a=lit[21] $hyg_b=lit[#arg] add($hyg_a,$hyg_b))
+endproc_fn
+u:u
+  MakeAnswer!(21)
+:u
+  z=lit[0] one=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] o8=lit[8] o16=lit[16] o24=lit[24] sz=lit[128]
+  sv_ok=mcall(0,0,one,k4,k2,one,k2,z)
+  sv_bad=mcall(0,0,k2,z,z,one,k2,z)
+  f_a=lit[5] f_b=lit[10]
+  f_uni=mcall(0,1,f_a,f_b)
+  k15=lit[15] f_ok=eq(f_uni,k15)
+  indeg=mnew(sz) ip=mptr(indeg)
+  pwq(ip,z) p1=add(ip,o8) pwq(p1,one) p2=add(ip,o16) pwq(p2,one) p3=add(ip,o24) pwq(p3,k2)
+  edges=mnew(sz) ep=mptr(edges)
+  k32=lit[32]
+  e0=or(z,one) e1=or(z,k2)
+  s1=shl(one,k32) e2=or(s1,k3)
+  s2=shl(k2,k32) e3=or(s2,k3)
+  pwq(ep,e0) ep1=add(ep,o8) pwq(ep1,e1) ep2=add(ep,o16) pwq(ep2,e2) ep3=add(ep,o24) pwq(ep3,e3)
+  resolved=mcall(0,2,k4,ip,k4,ep)
+  dag_ok=eq(resolved,k4)
+  amd64=lit[34404] rel32=lit[4]
+  coff_ok=mcall(0,3,amd64,rel32)
+  mac_res=call(0,z)
+  ok_sv=eq(sv_ok,one) no_sv=eq(sv_bad,z) ok_cf=eq(coff_ok,one)
+  r0=sel(ok_sv,mac_res,one)
+  r1=sel(no_sv,r0,one)
+  r2=sel(f_ok,r1,one)
+  r3=sel(dag_ok,r2,one)
+  r4=sel(ok_cf,r3,one)
+  mfree(indeg) mfree(edges)
+  ret(r4)
+  lit[0]

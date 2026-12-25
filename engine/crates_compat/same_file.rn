@@ -1,0 +1,29 @@
+r4 named cap[ffi]
+uuuu:u
+  one=lit[1] z=lit[0]
+  e1=eq(0,2) e2=eq(1,3)
+  u1=sel(e1,one,z) u2=sel(e2,one,z)
+  out=and(u1,u2)
+  ret(out)
+  lit[0]
+uu:u
+  k=lit[11400714819323198485] k31=lit[31]
+  t1=mul(0,k)
+  t2=shl(1,k31)
+  out=xor(t1,t2)
+  ret(out)
+  lit[0]
+:u
+  k10=lit[10] k20=lit[20] k30=lit[30] one=lit[1] z=lit[0]
+  s1=call(0,k10,k20,k10,k20)
+  s2=call(0,k10,k20,k10,k30)
+  h1=call(1,k10,k20)
+  h2=call(1,k10,k30)
+  neq=eq(h1,h2) diff=not(neq)
+  ok1=eq(s1,one) ok2=eq(s2,z)
+  u1=sel(ok1,one,z) u2=sel(ok2,one,z) u3=sel(diff,one,z)
+  a1=and(u1,u2) a2=and(a1,u3) all=eq(a2,one)
+  k42=lit[42]
+  out=sel(all,k42,one)
+  ret(out)
+  lit[0]

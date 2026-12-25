@@ -1,0 +1,160 @@
+r4 named cap[cli,fs.r,fs.w,ffi]
+x:u
+z=lit[0]
+o=lit[1]
+nl=lit[10]
+ln=len(0)
+i=cell(z)
+found=cell(z)
+loop
+  iv=load(i)
+  fv=load(found)
+  f0=eq(fv,z)
+  lti=lt(iv,ln)
+  f0u=sel(f0,o,z)
+  ltu=sel(lti,o,z)
+  cu=and(f0u,ltu)
+  c=eq(cu,o)
+  brf(c)
+  b=get(0,iv)
+  isnl=eq(b,nl)
+  inext=add(iv,o)
+  if(isnl)
+    store(found,o)
+    store(i,inext)
+  else
+    store(i,inext)
+  end
+end
+load(i)
+
+:u
+z=lit[0]
+o=lit[1]
+two=lit[2]
+three=lit[3]
+four=lit[4]
+five=lit[5]
+six=lit[6]
+seven=lit[7]
+eight=lit[8]
+nl=lit[10]
+c_m=lit[109]
+c_c=lit[99]
+c_a=lit[97]
+c_l=lit[108]
+c_lp=lit[40]
+c_0=lit[48]
+c_cm=lit[44]
+cap16k=lit[16384]
+
+lib_p=argv(z)
+main_p=argv(o)
+out_p=argv(two)
+lib_s=fsr(lib_p)
+main_s=fsr(main_p)
+llen=len(lib_s)
+mlen_s=len(main_s)
+
+out=mnew(cap16k)
+msetlen(out,z)
+hdr=bytes[7234206e616d6564206361705b6666695d0a]
+hl=len(hdr)
+jh=cell(z)
+loop
+  jv=load(jh)
+  okh=lt(jv,hl)
+  brf(okh)
+  bh=get(hdr,jv)
+  mpush(out,bh)
+  jvn=add(jv,o)
+  store(jh,jvn)
+end
+
+lib_start=call(0,lib_s)
+jl=cell(lib_start)
+loop
+  lv=load(jl)
+  okl=lt(lv,llen)
+  brf(okl)
+  bl=get(lib_s,lv)
+  mpush(out,bl)
+  lvn=add(lv,o)
+  store(jl,lvn)
+end
+mpush(out,nl)
+
+main_start=call(0,main_s)
+jm=cell(main_start)
+loop
+  mv=load(jm)
+  okm=lt(mv,mlen_s)
+  brf(okm)
+  m8=add(mv,eight)
+  has8=lt(m8,mlen_s)
+  is_mcall=cell(z)
+  if(has8)
+    m1=add(mv,o)
+    m2=add(mv,two)
+    m3=add(mv,three)
+    m4=add(mv,four)
+    m5=add(mv,five)
+    m6=add(mv,six)
+    m7=add(mv,seven)
+    b0=get(main_s,mv)
+    b1=get(main_s,m1)
+    b2=get(main_s,m2)
+    b3=get(main_s,m3)
+    b4=get(main_s,m4)
+    b5=get(main_s,m5)
+    b6=get(main_s,m6)
+    b7=get(main_s,m7)
+    tb0=eq(b0,c_m)
+    tb1=eq(b1,c_c)
+    tb2=eq(b2,c_a)
+    tb3=eq(b3,c_l)
+    tb4=eq(b4,c_l)
+    tb5=eq(b5,c_lp)
+    tb6=eq(b6,c_0)
+    tb7=eq(b7,c_cm)
+    t0=sel(tb0,o,z)
+    t1=sel(tb1,o,z)
+    t2=sel(tb2,o,z)
+    t3=sel(tb3,o,z)
+    t4=sel(tb4,o,z)
+    t5=sel(tb5,o,z)
+    t6=sel(tb6,o,z)
+    t7=sel(tb7,o,z)
+    u0=and(t0,t1)
+    u1=and(t2,t3)
+    u2=and(t4,t5)
+    u3=and(t6,t7)
+    ua=and(u0,u1)
+    ub=and(u2,u3)
+    uall=and(ua,ub)
+    uok=eq(uall,o)
+    if(uok)
+      store(is_mcall,o)
+    end
+  end
+  ism=load(is_mcall)
+  ism_ok=eq(ism,o)
+  if(ism_ok)
+    mpush(out,c_c)
+    mpush(out,c_a)
+    mpush(out,c_l)
+    mpush(out,c_l)
+    mpush(out,c_lp)
+    store(jm,m8)
+  else
+    bm=get(main_s,mv)
+    mpush(out,bm)
+    mvn=add(mv,o)
+    store(jm,mvn)
+  end
+end
+olen=mlen(out)
+osl=mslice(out,z,olen)
+okw=fsw(out_p,osl)
+mfree(out)
+sub(o,okw)

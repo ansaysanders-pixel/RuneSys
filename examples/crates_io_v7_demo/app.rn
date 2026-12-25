@@ -1,0 +1,4 @@
+r4 named cap[ffi] use[crate:iter_opt_crate]
+:u
+  r=crate_call(iter_opt_crate::verify_v7_frontend)
+  ret(r) lit[0]

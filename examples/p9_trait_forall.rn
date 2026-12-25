@@ -1,0 +1,10 @@
+r4 named cap[ffi] rec[8] rec[8]
+trait[Source:1] trait[Map:1] trait[Sink:1]
+blanket_item[Sink:Map:@Map]
+blanket_item[Map:Source:@Source]
+blanket[Sink:Map:0?Map=@Source]
+blanket[Map:Source:0]
+require_all[Source:Sink=u+Map=@Sink]
+u:u add(0,0)
+impl[Source:0:0] item[Source:0:u] impl[Source:1:0] item[Source:1:u]
+:u a=lit[10] b=lit[11] x=tcall(Sink,0,0,a) y=tcall(Sink,0,1,b) add(x,y)

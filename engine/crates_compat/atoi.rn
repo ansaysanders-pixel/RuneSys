@@ -1,0 +1,68 @@
+r4 named cap[ffi]
+uuu:u
+  z=lit[0] k1=lit[1] k10=lit[10] k48=lit[48] k58=lit[58] k65=lit[65] k71=lit[71] k97=lit[97] k103=lit[103]
+  cacc=cell(z) ci=cell(z) cdone=cell(z)
+  loop
+    iv=load(ci) dv=load(cdone)
+    iok=lt(iv,1) dz=eq(dv,z)
+    ui=sel(iok,k1,z) ud=sel(dz,k1,z) ugo=and(ui,ud) go=eq(ugo,k1)
+    brf(go)
+    p=add(0,iv) b=prb(p)
+    lt48=lt(b,k48) ge0=not(lt48) lt58=lt(b,k58)
+    u1=sel(ge0,k1,z) u2=sel(lt58,k1,z) ud1=and(u1,u2) is_d=eq(ud1,k1)
+    if(is_d)
+      dig=sub(b,k48)
+      in_r=lt(dig,2)
+      if(in_r)
+        av=load(cacc) am=mul(av,2) na=add(am,dig) store(cacc,na)
+      else
+        store(cdone,k1)
+      end
+    else
+      lt65=lt(b,k65) geA=not(lt65) lt71=lt(b,k71)
+      u3=sel(geA,k1,z) u4=sel(lt71,k1,z) uu1=and(u3,u4) is_u=eq(uu1,k1)
+      if(is_u)
+        t1=sub(b,k65) dig2=add(t1,k10)
+        in_r2=lt(dig2,2)
+        if(in_r2)
+          av2=load(cacc) am2=mul(av2,2) na2=add(am2,dig2) store(cacc,na2)
+        else
+          store(cdone,k1)
+        end
+      else
+        lt97=lt(b,k97) gea=not(lt97) lt103=lt(b,k103)
+        u5=sel(gea,k1,z) u6=sel(lt103,k1,z) ul1=and(u5,u6) is_l=eq(ul1,k1)
+        if(is_l)
+          t2=sub(b,k97) dig3=add(t2,k10)
+          in_r3=lt(dig3,2)
+          if(in_r3)
+            av3=load(cacc) am3=mul(av3,2) na3=add(am3,dig3) store(cacc,na3)
+          else
+            store(cdone,k1)
+          end
+        else
+          store(cdone,k1)
+        end
+      end
+    end
+    ni=add(iv,k1) store(ci,ni)
+  end
+  res=load(cacc)
+  ret(res)
+  lit[0]
+uu:u
+  k10=lit[10]
+  res=call(0,0,1,k10)
+  ret(res)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k4=lit[4] k6=lit[6] k16=lit[16] k42=lit[42]
+  s1=bytes[313233343536] p1=sptr(s1)
+  s2=bytes[31613262] p2=sptr(s2)
+  e1=lit[123456] e2=lit[6699]
+  v1=call(1,p1,k6) ok1=eq(v1,e1)
+  v2=call(0,p2,k4,k16) ok2=eq(v2,e2)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all=eq(both,k1)
+  out=sel(all,k42,k1)
+  ret(out)
+  lit[0]

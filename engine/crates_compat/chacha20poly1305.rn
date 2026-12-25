@@ -1,0 +1,263 @@
+r4 named cap[ffi]
+u:u
+  k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24]
+  b0=prb(0)
+  p1=add(0,k1) b1=prb(p1) s1=shl(b1,k8)
+  p2=add(0,k2) b2=prb(p2) s2=shl(b2,k16)
+  p3=add(0,k3) b3=prb(p3) s3=shl(b3,k24)
+  w01=or(b0,s1) w23=or(s2,s3) w=or(w01,w23)
+  ret(w)
+  lit[0]
+uu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24] k255=lit[255]
+  b0=and(1,k255) pwb(0,b0)
+  s1=shr(1,k8) b1=and(s1,k255) p1=add(0,k1) pwb(p1,b1)
+  s2=shr(1,k16) b2=and(s2,k255) p2=add(0,k2) pwb(p2,b2)
+  s3=shr(1,k24) b3=and(s3,k255) p3=add(0,k3) pwb(p3,b3)
+  ret(z)
+  lit[0]
+uu:u
+  k32=lit[32] km32=lit[4294967295]
+  inv=sub(k32,1)
+  lo=shl(0,1)
+  hi=shr(0,inv)
+  r0=or(lo,hi)
+  r=and(r0,km32)
+  ret(r)
+  lit[0]
+uuuuu:u
+  z=lit[0] k7=lit[7] k8=lit[8] k12=lit[12] k16=lit[16] km32=lit[4294967295]
+  oa=mul(1,k8) pa=add(0,oa) a=prq(pa)
+  ob=mul(2,k8) pb=add(0,ob) b=prq(pb)
+  oc=mul(3,k8) pc=add(0,oc) c=prq(pc)
+  od=mul(4,k8) pd=add(0,od) d=prq(pd)
+  a1t=add(a,b) a1=and(a1t,km32) d1x=xor(d,a1) d1=call(2,d1x,k16)
+  c1t=add(c,d1) c1=and(c1t,km32) b1x=xor(b,c1) b1=call(2,b1x,k12)
+  a2t=add(a1,b1) a2=and(a2t,km32) d2x=xor(d1,a2) d2=call(2,d2x,k8)
+  c2t=add(c1,d2) c2=and(c2t,km32) b2x=xor(b1,c2) b2=call(2,b2x,k7)
+  pwq(pa,a2) pwq(pb,b2) pwq(pc,c2) pwq(pd,d2)
+  ret(z)
+  lit[0]
+uuuu:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k4=lit[4] k5=lit[5] k6=lit[6] k7=lit[7] k8=lit[8] k9=lit[9] k10=lit[10] k11=lit[11] k12=lit[12] k13=lit[13] k14=lit[14] k15=lit[15] k16=lit[16] k24=lit[24] k128=lit[128] km32=lit[4294967295]
+  c0=lit[1634760805] c1=lit[857760878] c2=lit[2036477234] c3=lit[1797285236]
+  stb=mnew(k128) sp=mptr(stb)
+  wkb=mnew(k128) wp=mptr(wkb)
+  pwq(sp,c0)
+  p1=add(sp,k8) pwq(p1,c1)
+  p2=add(sp,k16) pwq(p2,c2)
+  p3=add(sp,k24) pwq(p3,c3)
+  ci=cell(z)
+  loop
+    iv=load(ci) ok=lt(iv,k8) brf(ok)
+    ko=mul(iv,k4) kp=add(0,ko) kw=call(0,kp)
+    si=add(iv,k4) so=mul(si,k8) stp=add(sp,so) pwq(stp,kw)
+    ni=add(iv,k1) store(ci,ni)
+  end
+  o12=mul(k12,k8) p12=add(sp,o12) pwq(p12,1)
+  cj=cell(z)
+  loop
+    jv=load(cj) jok=lt(jv,k3) brf(jok)
+    no=mul(jv,k4) np=add(2,no) nw=call(0,np)
+    si2=add(jv,k13) so2=mul(si2,k8) stp2=add(sp,so2) pwq(stp2,nw)
+    nj=add(jv,k1) store(cj,nj)
+  end
+  ck=cell(z)
+  loop
+    kv=load(ck) kok=lt(kv,k16) brf(kok)
+    ko2=mul(kv,k8) src=add(sp,ko2) dst=add(wp,ko2) v=prq(src) pwq(dst,v)
+    nk=add(kv,k1) store(ck,nk)
+  end
+  cr=cell(z)
+  loop
+    rv=load(cr) rok=lt(rv,k10) brf(rok)
+    t0=call(3,wp,z,k4,k8,k12) t1=call(3,wp,k1,k5,k9,k13) t2=call(3,wp,k2,k6,k10,k14) t3=call(3,wp,k3,k7,k11,k15)
+    t4=call(3,wp,z,k5,k10,k15) t5=call(3,wp,k1,k6,k11,k12) t6=call(3,wp,k2,k7,k8,k13) t7=call(3,wp,k3,k4,k9,k14)
+    nr=add(rv,k1) store(cr,nr)
+  end
+  cm=cell(z)
+  loop
+    mv=load(cm) mok=lt(mv,k16) brf(mok)
+    mo=mul(mv,k8) s_p=add(sp,mo) w_p=add(wp,mo)
+    sv=prq(s_p) wv=prq(w_p) sm=add(sv,wv) sm32=and(sm,km32)
+    oo=mul(mv,k4) op=add(3,oo) tw=call(1,op,sm32)
+    nm=add(mv,k1) store(cm,nm)
+  end
+  mfree(wkb) mfree(stb)
+  ret(z)
+  lit[0]
+uuu:u
+  k5=lit[5] k8=lit[8] k16=lit[16] k24=lit[24] k32=lit[32] k26=lit[26] km26=lit[67108863]
+  h0=prq(0) p1=add(0,k8) h1=prq(p1) p2=add(0,k16) h2=prq(p2) p3=add(0,k24) h3=prq(p3) p4=add(0,k32) h4=prq(p4)
+  r0=prq(1) q1=add(1,k8) r1=prq(q1) q2=add(1,k16) r2=prq(q2) q3=add(1,k24) r3=prq(q3) q4=add(1,k32) r4=prq(q4)
+  s1=mul(r1,k5) s2=mul(r2,k5) s3=mul(r3,k5) s4=mul(r4,k5)
+  a0=mul(h0,r0) a1=mul(h1,s4) a2=mul(h2,s3) a3=mul(h3,s2) a4=mul(h4,s1)
+  d0a=add(a0,a1) d0b=add(a2,a3) d0c=add(d0a,d0b) d0=add(d0c,a4)
+  b0=mul(h0,r1) b1=mul(h1,r0) b2=mul(h2,s4) b3=mul(h3,s3) b4=mul(h4,s2)
+  d1a=add(b0,b1) d1b=add(b2,b3) d1c=add(d1a,d1b) d1=add(d1c,b4)
+  c0=mul(h0,r2) c1=mul(h1,r1) c2=mul(h2,r0) c3=mul(h3,s4) c4=mul(h4,s3)
+  d2a=add(c0,c1) d2b=add(c2,c3) d2c=add(d2a,d2b) d2=add(d2c,c4)
+  e0=mul(h0,r3) e1=mul(h1,r2) e2=mul(h2,r1) e3=mul(h3,r0) e4=mul(h4,s4)
+  d3a=add(e0,e1) d3b=add(e2,e3) d3c=add(d3a,d3b) d3=add(d3c,e4)
+  f0=mul(h0,r4) f1=mul(h1,r3) f2=mul(h2,r2) f3=mul(h3,r1) f4=mul(h4,r0)
+  d4a=add(f0,f1) d4b=add(f2,f3) d4c=add(d4a,d4b) d4=add(d4c,f4)
+  cy0=shr(d0,k26) nh0=and(d0,km26)
+  d1x=add(d1,cy0) cy1=shr(d1x,k26) nh1=and(d1x,km26)
+  d2x=add(d2,cy1) cy2=shr(d2x,k26) nh2=and(d2x,km26)
+  d3x=add(d3,cy2) cy3=shr(d3x,k26) nh3=and(d3x,km26)
+  d4x=add(d4,cy3) cy4=shr(d4x,k26) nh4=and(d4x,km26)
+  c5=mul(cy4,k5) nh0x=add(nh0,c5) cy5=shr(nh0x,k26) nh0f=and(nh0x,km26)
+  nh1f=add(nh1,cy5)
+  pwq(0,nh0f) pwq(p1,nh1f) pwq(p2,nh2) pwq(p3,nh3) pwq(p4,nh4)
+  ret(2)
+  lit[0]
+uuuu:u
+  z=lit[0] k1=lit[1] k4=lit[4] k5=lit[5] k6=lit[6] k8=lit[8] k12=lit[12] k14=lit[14] k16=lit[16] k18=lit[18] k20=lit[20] k24=lit[24] k26=lit[26] k28=lit[28] k32=lit[32] k40=lit[40]
+  km26=lit[67108863] km32=lit[4294967295] k2_24=lit[16777216] k2_26=lit[67108864]
+  kr1=lit[67108611] kr2=lit[67092735] kr3=lit[66076671] kr4=lit[1048575]
+  hb=mnew(k40) hp=mptr(hb) rb=mnew(k40) rp=mptr(rb) blk=mnew(k16) bp=mptr(blk)
+  hp1=add(hp,k8) hp2=add(hp,k16) hp3=add(hp,k24) hp4=add(hp,k32)
+  pwq(hp,z) pwq(hp1,z) pwq(hp2,z) pwq(hp3,z) pwq(hp4,z)
+  t0=call(0,0) kp4=add(0,k4) t1=call(0,kp4) kp8=add(0,k8) t2=call(0,kp8) kp12=add(0,k12) t3=call(0,kp12)
+  r0=and(t0,km26)
+  r1a=shr(t0,k26) r1b=shl(t1,k6) r1c=or(r1a,r1b) r1=and(r1c,kr1)
+  r2a=shr(t1,k20) r2b=shl(t2,k12) r2c=or(r2a,r2b) r2=and(r2c,kr2)
+  r3a=shr(t2,k14) r3b=shl(t3,k18) r3c=or(r3a,r3b) r3=and(r3c,kr3)
+  r4a=shr(t3,k8) r4=and(r4a,kr4)
+  rp1=add(rp,k8) rp2=add(rp,k16) rp3=add(rp,k24) rp4=add(rp,k32)
+  pwq(rp,r0) pwq(rp1,r1) pwq(rp2,r2) pwq(rp3,r3) pwq(rp4,r4)
+  bp4=add(bp,k4) bp8=add(bp,k8) bp12=add(bp,k12)
+  coff=cell(z)
+  loop
+    ov=load(coff) ok=lt(ov,2) brf(ok)
+    rem_l=sub(2,ov) lt16=lt(rem_l,k16) is_full=not(lt16) clen=sel(is_full,k16,rem_l)
+    cz=cell(z)
+    loop
+      zv=load(cz) zok=lt(zv,k16) brf(zok)
+      bzp=add(bp,zv) pwb(bzp,z)
+      nz=add(zv,k1) store(cz,nz)
+    end
+    cj=cell(z)
+    loop
+      jv=load(cj) jok=lt(jv,clen) brf(jok)
+      so=add(ov,jv) srcp=add(1,so) sb=prb(srcp)
+      bdp=add(bp,jv) pwb(bdp,sb)
+      nj=add(jv,k1) store(cj,nj)
+    end
+    not_full=not(is_full)
+    if(not_full) bep=add(bp,clen) pwb(bep,k1) end
+    u0=call(0,bp) u1=call(0,bp4) u2=call(0,bp8) u3=call(0,bp12)
+    hh0=prq(hp) hh1=prq(hp1) hh2=prq(hp2) hh3=prq(hp3) hh4=prq(hp4)
+    m0=and(u0,km26)
+    m1a=shr(u0,k26) m1b=shl(u1,k6) m1c=or(m1a,m1b) m1=and(m1c,km26)
+    m2a=shr(u1,k20) m2b=shl(u2,k12) m2c=or(m2a,m2b) m2=and(m2c,km26)
+    m3a=shr(u2,k14) m3b=shl(u3,k18) m3c=or(m3a,m3b) m3=and(m3c,km26)
+    hib=sel(is_full,k2_24,z) m4a=shr(u3,k8) m4=or(m4a,hib)
+    nh0=add(hh0,m0) nh1=add(hh1,m1) nh2=add(hh2,m2) nh3=add(hh3,m3) nh4=add(hh4,m4)
+    pwq(hp,nh0) pwq(hp1,nh1) pwq(hp2,nh2) pwq(hp3,nh3) pwq(hp4,nh4)
+    tm=call(5,hp,rp,z)
+    no=add(ov,k16) store(coff,no)
+  end
+  fh0=prq(hp) fh1=prq(hp1) fh2=prq(hp2) fh3=prq(hp3) fh4=prq(hp4)
+  c1=shr(fh1,k26) fh1a=and(fh1,km26)
+  fh2a=add(fh2,c1) c2=shr(fh2a,k26) fh2b=and(fh2a,km26)
+  fh3a=add(fh3,c2) c3=shr(fh3a,k26) fh3b=and(fh3a,km26)
+  fh4a=add(fh4,c3) c4=shr(fh4a,k26) fh4b=and(fh4a,km26)
+  c4x5=mul(c4,k5) fh0a=add(fh0,c4x5) c5=shr(fh0a,k26) fh0b=and(fh0a,km26)
+  fh1b=add(fh1a,c5)
+  g0t=add(fh0b,k5) gc0=shr(g0t,k26) g0=and(g0t,km26)
+  g1t=add(fh1b,gc0) gc1=shr(g1t,k26) g1=and(g1t,km26)
+  g2t=add(fh2b,gc1) gc2=shr(g2t,k26) g2=and(g2t,km26)
+  g3t=add(fh3b,gc2) gc3=shr(g3t,k26) g3=and(g3t,km26)
+  g4t=add(fh4b,gc3) lt_g4=lt(g4t,k2_26) use_g=not(lt_g4)
+  g4sub=sub(g4t,k2_26) g4=and(g4sub,km26)
+  q0=sel(use_g,g0,fh0b) q1=sel(use_g,g1,fh1b) q2=sel(use_g,g2,fh2b) q3=sel(use_g,g3,fh3b) q4=sel(use_g,g4,fh4b)
+  q1s=shl(q1,k26) f0o=or(q0,q1s) f0=and(f0o,km32)
+  q1r=shr(q1,k6) q2s=shl(q2,k20) f1o=or(q1r,q2s) f1=and(f1o,km32)
+  q2r=shr(q2,k12) q3s=shl(q3,k14) f2o=or(q2r,q3s) f2=and(f2o,km32)
+  q3r=shr(q3,k18) q4s=shl(q4,k8) f3o=or(q3r,q4s) f3=and(f3o,km32)
+  kp16=add(0,k16) kk0=call(0,kp16) kp20=add(0,k20) kk1=call(0,kp20) kp24=add(0,k24) kk2=call(0,kp24) kp28=add(0,k28) kk3=call(0,kp28)
+  s0=add(f0,kk0) sc0=shr(s0,k32) o0=and(s0,km32)
+  s1a=add(f1,kk1) s1=add(s1a,sc0) sc1=shr(s1,k32) o1=and(s1,km32)
+  s2a=add(f2,kk2) s2=add(s2a,sc1) sc2=shr(s2,k32) o2=and(s2,km32)
+  s3a=add(f3,kk3) s3=add(s3a,sc2) o3=and(s3,km32)
+  w0=call(1,3,o0) op4=add(3,k4) w1=call(1,op4,o1) op8=add(3,k8) w2=call(1,op8,o2) op12=add(3,k12) w3=call(1,op12,o3)
+  mfree(blk) mfree(rb) mfree(hb)
+  ret(k16)
+  lit[0]
+uuuuuuuu:u
+  z=lit[0] k1=lit[1] k8=lit[8] k15=lit[15] k16=lit[16] k64=lit[64] k512=lit[512]
+  otkb=mnew(k64) otkp=mptr(otkb)
+  ksb=mnew(k64) ksp=mptr(ksb)
+  macb=mnew(k512) macp=mptr(macb)
+  t_otk=call(4,0,z,1,otkp)
+  coff=cell(z) cblk=cell(k1)
+  loop
+    ov=load(coff) ok=lt(ov,5) brf(ok)
+    bv=load(cblk) t_ks=call(4,0,bv,1,ksp)
+    rem_l=sub(5,ov) lt64=lt(rem_l,k64) clen=sel(lt64,rem_l,k64)
+    cj=cell(z)
+    loop
+      jv=load(cj) jok=lt(jv,clen) brf(jok)
+      po=add(ov,jv) pp=add(4,po) pb=prb(pp)
+      kp=add(ksp,jv) kb=prb(kp)
+      cb=xor(pb,kb)
+      cp=add(6,po) pwb(cp,cb)
+      nj=add(jv,k1) store(cj,nj)
+    end
+    no=add(ov,k64) store(coff,no)
+    nb=add(bv,k1) store(cblk,nb)
+  end
+  cz=cell(z)
+  loop
+    zv=load(cz) zok=lt(zv,k512) brf(zok)
+    zp=add(macp,zv) pwb(zp,z)
+    nz=add(zv,k1) store(cz,nz)
+  end
+  ca=cell(z)
+  loop
+    av=load(ca) aok=lt(av,3) brf(aok)
+    ap=add(2,av) ab=prb(ap)
+    mp=add(macp,av) pwb(mp,ab)
+    na=add(av,k1) store(ca,na)
+  end
+  km16=lit[18446744073709551600]
+  a15=add(3,k15) a_pad=and(a15,km16)
+  cc=cell(z)
+  loop
+    cv=load(cc) cok=lt(cv,5) brf(cok)
+    cp2=add(6,cv) cb2=prb(cp2)
+    mo2=add(a_pad,cv) mp2=add(macp,mo2) pwb(mp2,cb2)
+    nc=add(cv,k1) store(cc,nc)
+  end
+  c15=add(5,k15) c_pad=and(c15,km16)
+  len_off=add(a_pad,c_pad)
+  lp1=add(macp,len_off) pwq(lp1,3)
+  len_off2=add(len_off,k8) lp2=add(macp,len_off2) pwq(lp2,5)
+  mac_len=add(len_off,k16)
+  t_mac=call(6,otkp,macp,mac_len,7)
+  mfree(macb) mfree(ksb) mfree(otkb)
+  ret(5)
+  lit[0]
+:u
+  z=lit[0] k1=lit[1] k2=lit[2] k3=lit[3] k8=lit[8] k16=lit[16] k24=lit[24] k42=lit[42] k256=lit[256]
+  e_ct=lit[3541732660] e_tag=lit[450956121]
+  key=bytes[808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f]
+  nonce=bytes[070000004041424344454647]
+  aad=bytes[50515253c0c1c2c3c4c5c6c7]
+  pt=bytes[4c616469657320616e642047656e746c656d656e206f662074686520636c617373206f66202739393a204966204920636f756c64206f6666657220796f75206f6e6c79206f6e652074697020666f7220746865206675747572652c2073756e73637265656e20776f756c642062652069742e]
+  kp=sptr(key) np=sptr(nonce) ap=sptr(aad) al=len(aad) pp=sptr(pt) pl=len(pt)
+  ctb=mnew(k256) ctp=mptr(ctb)
+  tagb=mnew(k16) tagp=mptr(tagb)
+  n=call(7,kp,np,ap,al,pp,pl,ctp,tagp)
+  b0=prb(ctp) ctp1=add(ctp,k1) b1=prb(ctp1) ctp2=add(ctp,k2) b2=prb(ctp2) ctp3=add(ctp,k3) b3=prb(ctp3)
+  s0=shl(b0,k24) s1=shl(b1,k16) s2=shl(b2,k8) wa=or(s0,s1) wb=or(s2,b3) wct=or(wa,wb)
+  ok1=eq(wct,e_ct)
+  t0=prb(tagp) tp1=add(tagp,k1) t1=prb(tp1) tp2=add(tagp,k2) t2=prb(tp2) tp3=add(tagp,k3) t3=prb(tp3)
+  ts0=shl(t0,k24) ts1=shl(t1,k16) ts2=shl(t2,k8) twa=or(ts0,ts1) twb=or(ts2,t3) wtag=or(twa,twb)
+  ok2=eq(wtag,e_tag)
+  u1=sel(ok1,k1,z) u2=sel(ok2,k1,z) both=and(u1,u2) all_ok=eq(both,k1)
+  out=sel(all_ok,k42,k1)
+  mfree(tagb) mfree(ctb)
+  ret(out)
+  lit[0]

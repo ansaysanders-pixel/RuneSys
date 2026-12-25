@@ -1,0 +1,111 @@
+r4 named cap[ffi] use[crate:bitflags] use[crate:crc] use[crate:cobs] use[crate:strsim] use[crate:blake3] use[crate:lz4_flex] use[crate:hkdf] use[crate:pbkdf2]
+:u
+  l0=lit[0] l1=lit[1] l2=lit[2] l3=lit[3] l4=lit[4] l5=lit[5] l7=lit[7] l32=lit[32] l42=lit[42] l64=lit[64]
+  s1=lit[101] s2=lit[102] s3=lit[103] s4=lit[104] s5=lit[105] s6=lit[106] s7=lit[107] s8=lit[108]
+
+  bf1=crate_call(bitflags::insert,l1,l4)
+  bf2=crate_call(bitflags::toggle,bf1,l2)
+  bf3=crate_call(bitflags::contains,bf2,l7)
+  ok1=eq(bf3,l1)
+
+  digits=bytes[313233343536373839]
+  dp=sptr(digits) dl=len(digits)
+  c16=crate_call(crc::crc16_ccitt_false,dp,dl)
+  c64=crate_call(crc::crc64_ecma182,dp,dl)
+  exp_c16=lit[10673] exp_c64=lit[7800480153909949255]
+  ok2a=eq(c16,exp_c16) ok2b=eq(c64,exp_c64)
+
+  csrc=bytes[11220033]
+  csp=sptr(csrc) csl=len(csrc)
+  cenc=mnew(l64) cdec=mnew(l64) cep=mptr(cenc) cdp=mptr(cdec)
+  cel=crate_call(cobs::encode,csp,csl,cep)
+  cdl=crate_call(cobs::decode,cep,cel,cdp)
+  ok3a=eq(cel,l5) ok3b=eq(cdl,l4)
+
+  k1=bytes[6b697474656e] k2=bytes[73697474696e67]
+  k1p=sptr(k1) k1l=len(k1) k2p=sptr(k2) k2l=len(k2)
+  lev=crate_call(strsim::levenshtein,k1p,k1l,k2p,k2l)
+  ok4=eq(lev,l3)
+
+  abc=bytes[616263]
+  abcp=sptr(abc) abcl=len(abc)
+  b3out=mnew(l32) b3p=mptr(b3out)
+  b3h=crate_call(blake3::hash,abcp,abcl,b3p)
+  exp_b3=lit[1681372076]
+  ok5=eq(b3h,exp_b3)
+
+  lzsrc=bytes[4142434441424344414243444142434431323334414243444142434441424344]
+  lzsp=sptr(lzsrc) lzsl=len(lzsrc)
+  lzcmp=mnew(l64) lzdec=mnew(l64) lzcp=mptr(lzcmp) lzdp=mptr(lzdec)
+  lzcl=crate_call(lz4_flex::compress,lzsp,lzsl,lzcp)
+  lzdl=crate_call(lz4_flex::decompress,lzcp,lzcl,lzdp)
+  ok6a=lt(lzcl,lzsl) ok6b=eq(lzdl,lzsl)
+
+  ikm_s=bytes[0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b]
+  salt_s=bytes[000102030405060708090a0b0c]
+  info_s=bytes[f0f1f2f3f4f5f6f7f8f9]
+  ikml=len(ikm_s) saltl=len(salt_s) infol=len(info_s)
+  ikmp=sptr(ikm_s) saltp=sptr(salt_s) infop=sptr(info_s)
+  ikm=mnew(ikml) msetlen(ikm,ikml)
+  salt=mnew(saltl) msetlen(salt,saltl)
+  info=mnew(infol) msetlen(info,infol)
+  ic=cell(l0)
+  loop
+    i=load(ic) go=lt(i,ikml) brf(go)
+    p=add(ikmp,i) b=prb(p) msetb(ikm,i,b)
+    ni=add(i,l1) store(ic,ni)
+  end
+  store(ic,l0)
+  loop
+    i2=load(ic) go2=lt(i2,saltl) brf(go2)
+    p2=add(saltp,i2) b2=prb(p2) msetb(salt,i2,b2)
+    ni2=add(i2,l1) store(ic,ni2)
+  end
+  store(ic,l0)
+  loop
+    i3=load(ic) go3=lt(i3,infol) brf(go3)
+    p3=add(infop,i3) b3=prb(p3) msetb(info,i3,b3)
+    ni3=add(i3,l1) store(ic,ni3)
+  end
+  prk=mnew(l32) msetlen(prk,l32)
+  okm=mnew(l42) msetlen(okm,l42)
+  hr1=crate_call(hkdf::extract,salt,ikm,prk)
+  hr2=crate_call(hkdf::expand,prk,info,okm,l42)
+  okm0=crate_call(hkdf::read_be32,okm,l0)
+  exp_okm=lit[1018322725]
+  ok7=eq(okm0,exp_okm)
+
+  ps=bytes[70617373776f7264] ss=bytes[73616c74]
+  pl=len(ps) sl=len(ss) pp=sptr(ps) sp=sptr(ss)
+  pm=mnew(pl) msetlen(pm,pl) sm=mnew(sl) msetlen(sm,sl)
+  store(ic,l0)
+  loop
+    j=load(ic) jgo=lt(j,pl) brf(jgo)
+    pa=add(pp,j) pb=prb(pa) msetb(pm,j,pb)
+    nj=add(j,l1) store(ic,nj)
+  end
+  store(ic,l0)
+  loop
+    j2=load(ic) jgo2=lt(j2,sl) brf(jgo2)
+    sa=add(sp,j2) sb=prb(sa) msetb(sm,j2,sb)
+    nj2=add(j2,l1) store(ic,nj2)
+  end
+  dk1=mnew(l32) msetlen(dk1,l32)
+  pr1=crate_call(pbkdf2::hmac_sha256,pm,sm,dk1,l1)
+  dk0=crate_call(pbkdf2::read_be32,dk1,l0)
+  exp_dk=lit[303019727]
+  ok8=eq(dk0,exp_dk)
+
+  r0=sel(ok1,l42,s1)
+  r1=sel(ok2a,r0,s2) r2=sel(ok2b,r1,s2)
+  r3=sel(ok3a,r2,s3) r4=sel(ok3b,r3,s3)
+  r5=sel(ok4,r4,s4)
+  r6=sel(ok5,r5,s5)
+  r7=sel(ok6a,r6,s6) r8=sel(ok6b,r7,s6)
+  r9=sel(ok7,r8,s7)
+  rf=sel(ok8,r9,s8)
+
+  mfree(cenc) mfree(cdec) mfree(b3out) mfree(lzcmp) mfree(lzdec)
+  mfree(ikm) mfree(salt) mfree(info) mfree(prk) mfree(okm)
+  mfree(pm) mfree(sm) mfree(dk1)
+  ret(rf) lit[0]

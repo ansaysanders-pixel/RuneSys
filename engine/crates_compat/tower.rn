@@ -1,0 +1,25 @@
+r4 named cap[ffi]
+uu:u
+  z=lit[0]
+  ok=lt(1,0)
+  diff=sub(0,1)
+  r=sel(ok,diff,z)
+  ret(r)
+  lit[0]
+uu:u
+  one=lit[1] z=lit[0]
+  lt_lim=lt(1,0)
+  ge_lim=not(lt_lim)
+  r=sel(ge_lim,one,z)
+  ret(r)
+  lit[0]
+:u
+  k100=lit[100] k35=lit[35] k65=lit[65] k1=lit[1] k42=lit[42] z=lit[0]
+  r0=call(0,k100,k35)
+  r1=call(1,k100,k100)
+  ok0=eq(r0,k65) ok1=eq(r1,k1)
+  u0=sel(ok0,k1,z) u1=sel(ok1,k1,z)
+  both=and(u0,u1) ok=eq(both,k1)
+  res=sel(ok,k42,k1)
+  ret(res)
+  lit[0]

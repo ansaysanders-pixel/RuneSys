@@ -1,0 +1,7 @@
+r4 named cap[ffi]
+:u
+  a=call(@io_cursor_crate::io_err_demo)
+  b=call(@io_cursor_crate::cursor_demo)
+  out=add(a,b)
+  ret(out)
+  lit[0]
