@@ -1,6 +1,8 @@
 # Build outputs and generated binaries (reproducible via bootstrap/verify.ps1)
 bootstrap/out/
 /build/
+/tools/rune-bind/target/
+/examples/rust_crates_direct/**/target/
 __pycache__/
 *.exe
 *.dll

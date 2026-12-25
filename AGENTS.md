@@ -1,5 +1,7 @@
 # RuneSys 应用编程入口
 
+调用第三方 Rust crate 时先看 [RUST_CRATES.md](docs/RUST_CRATES.md)。在 `Rune.toml` 的 `[rust-crates]` 写依赖，用 `rune-bind search` 查路径和参数，在源码写 `rust[路径](参数)`，再用 `rune-bind build` 生成 exe。不要使用 `engine/crates_compat` 代替真实 crate。回归入口为 `.\tests\p15_rune_bind.ps1`。
+
 第 7 期见 [类型化 MIR 与原生编译](docs/PHASE7.md)。对含模块、FFI 或异步的 r4 程序也可先运行 `runec mir examples/p7_join.rn --allow-cap=ffi`。看 `type` 和与 `uses` 对应的 `use_types`。遇到 `E_MIR_INVALIDATED`，检查释放或移动后仍在使用的缓冲区、切片和指针。见[关联类型](examples/p7_project.rn)、[循环清理](examples/p7_guard.rn)、[竞速](examples/p7_race.rn)与[汇合](examples/p7_join.rn)。验证仿射整数恒等式用 `runec prove --equiv-affine examples/p7_affine.rn`。回归入口为 `.\tests\phase7.ps1` 与 `.\tests\phase5_matrix.ps1`。
 
 第 6 期见 [PHASE6.md](docs/PHASE6.md)。普通标量程序可直接运行 `runec mir examples/p6_bits.rn`，看 `uses`、`live_in`、`live_out` 与 `implicit_return`。遇到 `E_MIR_UNINIT` 时，在分支前初始化 `cell`，分支中 `store`，汇合后 `load`。组合约束见 [Trait](examples/p6_traits.rn)，作用域清理见 [defer](examples/p6_defer.rn)。单任务异步优先用 [block_on](examples/p6_async.rn)，使用逻辑时间。手工轮询的帧新增 8 字节，始终用 `async_frame_size`。只含按位与、或、异或和常量的两段编号函数可运行 `runec prove --equiv-bits examples/p6_equiv.rn`，证明仅覆盖源码等价性。运行 `.\tests\phase6.ps1` 和 `.\tests\phase5_matrix.ps1` 复测。

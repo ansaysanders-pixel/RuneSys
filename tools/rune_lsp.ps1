@@ -99,7 +99,91 @@ function Offset-ToLineCol([string]$Text, [int]$Offset) {
     return @{ line = $ln; character = $col }
 }
 
+$rustApi = @{}
+$rustBind = Join-Path $repoRoot 'tools/rune-bind/target/release/rune-bind.exe'
+
+# Nearest Rune.toml above a document that rune-bind has indexed.
+function Find-RustManifest([string]$Uri) {
+    $dir = Split-Path -Parent (Uri-ToPath $Uri)
+    while ($dir) {
+        $m = Join-Path $dir 'Rune.toml'
+        if ((Test-Path -LiteralPath $m) -and (Test-Path -LiteralPath (Join-Path $dir 'target/rune-bind/complete.tsv'))) { return $m }
+        $dir = Split-Path -Parent $dir
+    }
+    return ''
+}
+
+function Get-RustApi([string]$Uri) {
+    $m = Find-RustManifest $Uri
+    if (-not $m) { return @() }
+    $f = Join-Path (Split-Path -Parent $m) 'target/rune-bind/complete.tsv'
+    $stamp = (Get-Item -LiteralPath $f).LastWriteTimeUtc.Ticks
+    if (-not $rustApi.ContainsKey($f) -or $rustApi[$f].stamp -ne $stamp) {
+        $rustApi[$f] = @{ stamp = $stamp; lines = [IO.File]::ReadAllLines($f, $utf8) }
+    }
+    return $rustApi[$f].lines
+}
+
+function Get-RustCompletions([string]$Uri, [string]$Text, [int]$Line, [int]$Char) {
+    $lines = $Text -split "`r?`n"
+    if ($Line -ge $lines.Count) { return $null }
+    $before = $lines[$Line].Substring(0, [Math]::Min($Char, $lines[$Line].Length))
+    if ($before -notmatch 'rust\[([^\]]*)$') { return $null }
+    $part = $Matches[1]
+    $items = New-Object System.Collections.Generic.List[hashtable]
+    foreach ($l in (Get-RustApi $Uri)) {
+        $c = $l.Split("`t")
+        if ($part -and $c[0].IndexOf($part, [StringComparison]::OrdinalIgnoreCase) -lt 0) { continue }
+        $items.Add(@{
+            label = $c[0]; kind = 3; detail = $c[2]; filterText = $c[0]
+            documentation = "$($c[3])`nArguments: ($($c[1]))"
+            textEdit = @{
+                range = @{ start = @{ line = $Line; character = $Char - $part.Length }; end = @{ line = $Line; character = $Char } }
+                newText = $c[0]
+            }
+        })
+        if ($items.Count -ge 200) { break }
+    }
+    return , $items.ToArray()
+}
+
+function Get-RustHover([string]$Uri, [string]$Text, [int]$Line, [int]$Char) {
+    $lines = $Text -split "`r?`n"
+    if ($Line -ge $lines.Count) { return $null }
+    foreach ($m in [regex]::Matches($lines[$Line], 'rust\[([^\]]+)\]')) {
+        if ($Char -lt $m.Index -or $Char -gt $m.Index + $m.Length) { continue }
+        foreach ($l in (Get-RustApi $Uri)) {
+            $c = $l.Split("`t")
+            if ($c[0] -eq $m.Groups[1].Value) { return "``$($c[2])```n`n$($c[3])`n`nArguments: ``($($c[1]))``" }
+        }
+    }
+    return $null
+}
+
 function Publish-Diagnostics([string]$Uri, [string]$Text) {
+    if ($Text -match 'rust\[' -and (Test-Path -LiteralPath $rustBind)) {
+        $m = Find-RustManifest $Uri
+        $found = @()
+        if ($m) {
+            $tmp = Join-Path $env:TEMP ("rune_lsp_rust_" + $PID + ".rn")
+            [IO.File]::WriteAllText($tmp, $Text, $utf8)
+            $r = $null
+            try { $r = (& $rustBind check $m $tmp) -join "`n" | ConvertFrom-Json } catch { }
+            Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+            if ($r -and $r.ok) { $Text = $r.text }
+            elseif ($r) { foreach ($e in $r.errors) { $found += @{ line = [int]$e.line - 1; message = [string]$e.message } } }
+        } else {
+            $found += @{ line = 0; message = 'Rust crates are not indexed: run rune-bind index on Rune.toml' }
+        }
+        if ($found.Count -gt 0) {
+            $rd = @($found | ForEach-Object { @{
+                range = @{ start = @{ line = $_.line; character = 0 }; end = @{ line = $_.line; character = 200 } }
+                severity = 1; source = 'rune-bind'; message = $_.message
+            } })
+            Send-LspMessage @{ jsonrpc = '2.0'; method = 'textDocument/publishDiagnostics'; params = @{ uri = $Uri; diagnostics = $rd } }
+            return
+        }
+    }
     $tmp = Join-Path $env:TEMP ("rune_lsp_" + $PID + ".rn")
     [IO.File]::WriteAllText($tmp, $Text, $utf8)
     $diags = @()
@@ -565,7 +649,7 @@ while ($true) {
                         signatureHelpProvider = @{ triggerCharacters = @('(', ',') }
                         codeActionProvider = $true
                         documentFormattingProvider = $true
-                        completionProvider = @{ triggerCharacters = @('(', '[', '.') }
+                        completionProvider = @{ triggerCharacters = @('(', '[', '.', ':') }
                         definitionProvider = $true
                         referencesProvider = $true
                         renameProvider = $true
@@ -601,6 +685,8 @@ while ($true) {
             $md = $null
             if ($builtinDocs.ContainsKey($word)) { $md = $builtinDocs[$word] }
             elseif ($apiDocs.ContainsKey($word)) { $md = $apiDocs[$word] }
+            $rust = Get-RustHover $uri $txt ([int]$msg.params.position.line) ([int]$msg.params.position.character)
+            if ($rust) { $md = $rust }
             $res = if ($md) { @{ contents = @{ kind = 'markdown'; value = $md } } } else { $null }
             Send-LspMessage @{ jsonrpc = '2.0'; id = $msg.id; result = $res }
         }
@@ -613,7 +699,8 @@ while ($true) {
         'textDocument/completion' {
             $uri = [string]$msg.params.textDocument.uri
             $txt = if ($docs.ContainsKey($uri)) { $docs[$uri] } else { '' }
-            $items = Get-Completions $txt ([int]$msg.params.position.line) ([int]$msg.params.position.character)
+            $items = Get-RustCompletions $uri $txt ([int]$msg.params.position.line) ([int]$msg.params.position.character)
+            if ($null -eq $items) { $items = Get-Completions $txt ([int]$msg.params.position.line) ([int]$msg.params.position.character) }
             Send-LspMessage @{ jsonrpc = '2.0'; id = $msg.id; result = @{ isIncomplete = $false; items = @($items) } }
         }
         'textDocument/definition' {

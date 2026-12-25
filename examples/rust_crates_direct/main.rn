@@ -1,0 +1,80 @@
+r4 named cap[ffi]
+u:u
+  mul(0,0)
+:u
+z=lit[0] one=lit[1] two=lit[2] eight=lit[8]
+ok=cell(z)
+pat=bytes[5c642b] pat_p=sptr(pat) pat_n=lit[3]
+hay=bytes[6131206262323220636363333333] hay_p=sptr(hay) hay_n=lit[14]
+re=rust[regex::Regex::new](pat_p,pat_n)
+it=rust[regex::Regex::find_iter](re,hay_p,hay_n)
+ends=cell(z)
+loop
+ m=rust[regex::Matches::next](it)
+ more=lt(z,m)
+ brf(more)
+ me=rust[regex::Match::end](m)
+ s0=load(ends) s1=add(s0,me) store(ends,s1)
+ fm=rust[rb_free](m)
+end
+es=load(ends)
+e0=lit[23] c0=eq(es,e0) if(c0) o0=load(ok) n0=add(o0,one) store(ok,n0) end
+f0=rust[rb_free](it)
+f1=rust[rb_free](re)
+bad=bytes[28] bad_p=sptr(bad) bad_n=lit[1]
+br=rust[regex::Regex::new](bad_p,bad_n)
+st=rust[rb_status]()
+e1=lit[1] c1=eq(st,e1) if(c1) o1=load(ok) n1=add(o1,one) store(ok,n1) end
+js=bytes[7b2275736572223a7b2273636f726573223a5b372c33355d7d7d] js_p=sptr(js) js_n=lit[26]
+ptr=bytes[2f757365722f73636f7265732f31] ptr_p=sptr(ptr) ptr_n=lit[14]
+doc=rust[serde_json::from_str](js_p,js_n)
+sc=rust[serde_json::Value::pointer](doc,ptr_p,ptr_n)
+sv=rust[serde_json::Value::as_u64](sc)
+e2=lit[35] c2=eq(sv,e2) if(c2) o2=load(ok) n2=add(o2,one) store(ok,n2) end
+f2=rust[rb_free](doc)
+abc=bytes[616263] abc_p=sptr(abc) abc_n=lit[3]
+dg=rust[sha2::Sha256::digest](abc_p,abc_n)
+dl=rust[rb_len](dg)
+e3=lit[32] c3=eq(dl,e3) if(c3) o3=load(ok) n3=add(o3,one) store(ok,n3) end
+dp=rust[rb_ptr](dg)
+d0=prb(dp)
+e4=lit[186] c4=eq(d0,e4) if(c4) o4=load(ok) n4=add(o4,one) store(ok,n4) end
+f3=rust[rb_free](dg)
+ddl=bytes[637265617465207461626c652074287620696e7465676572293b20696e7365727420696e746f20742076616c75657320283130292c283230292c283132293b] ddl_p=sptr(ddl) ddl_n=lit[63]
+sel=bytes[73656c65637420762066726f6d20742077686572652076203e203130] sel_p=sptr(sel) sel_n=lit[28]
+db=rust[rusqlite::Connection::open_in_memory]()
+ex=rust[rusqlite::Connection::execute_batch](db,ddl_p,ddl_n)
+stm=rust[rusqlite::Connection::prepare](db,sel_p,sel_n)
+rows=rust[rusqlite::Statement::query](stm)
+tot=cell(z)
+loop
+ row=rust[rusqlite::Rows::next](rows)
+ rmore=lt(z,row)
+ brf(rmore)
+ rv=rust[rusqlite::Row::get<usize, i64>](row,z)
+ t0=load(tot) t1=add(t0,rv) store(tot,t1)
+end
+ts=load(tot)
+e5=lit[32] c5=eq(ts,e5) if(c5) o5=load(ok) n5=add(o5,one) store(ok,n5) end
+f4=rust[rb_free](db)
+oj=bytes[7b226974656d223a2270656e222c22717479223a342c227072696365223a322e357d] oj_p=sptr(oj) oj_n=lit[34]
+od=rust[glue::Order::parse](oj_p,oj_n)
+ot=rust[glue::Order::total](od)
+e6=lit[10] c6=eq(ot,e6) if(c6) o6=load(ok) n6=add(o6,one) store(ok,n6) end
+f5=rust[rb_free](od)
+cbp=cb(0)
+four=lit[4]
+ms=rust[glue::map_sum](four,cbp)
+e7=lit[30] c7=eq(ms,e7) if(c7) o7=load(ok) n7=add(o7,one) store(ok,n7) end
+hi=bytes[68656c6c6f2072756e65] hi_p=sptr(hi) hi_n=lit[10]
+eh=rust[glue::echo](hi_p,hi_n)
+est=rust[rb_status]()
+e8=lit[0] c8=eq(est,e8) if(c8) o8=load(ok) n8=add(o8,one) store(ok,n8) end
+el=rust[rb_len](eh)
+e9=lit[10] c9=eq(el,e9) if(c9) o9=load(ok) n9=add(o9,one) store(ok,n9) end
+f6=rust[rb_free](eh)
+lv=rust[rb_live]()
+e10=lit[0] c10=eq(lv,e10) if(c10) o10=load(ok) n10=add(o10,one) store(ok,n10) end
+base=lit[31]
+fin=load(ok)
+add(fin,base)
