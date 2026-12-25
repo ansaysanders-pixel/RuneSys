@@ -1,5 +1,6 @@
 //! rune-bind: call arbitrary Rust crates from RuneSys source.
 mod api;
+mod glue;
 mod types;
 mod world;
 
@@ -12,7 +13,7 @@ use std::process::{exit, Command};
 
 const RUNTIME: &str = include_str!("runtime.rs");
 const BUILTINS: &str = include_str!("builtins.rs");
-const VERSION: u32 = 6;
+const VERSION: u32 = 15;
 
 const USAGE: &str = "usage:
   rune-bind index  <Rune.toml> [--offline]          bind every crate in [rust-crates]
@@ -20,6 +21,9 @@ const USAGE: &str = "usage:
   rune-bind expand <Rune.toml> [--offline]          rewrite rust[path](..) calls, emit build inputs
   rune-bind check  <Rune.toml> <file.rn>            validate a buffer against the index (editors)
   rune-bind build  <Rune.toml> [-o app.exe] [--entry main.rn] [--opt] [--offline]
+  rune-bind glue   <Rune.toml> <path|glue::name> [--want \"text\"] [--ai \"command\"]
+                                                    scaffold (and let an AI command write) Rust glue
+  rune-bind glue-check <Rune.toml>                  compile the glue crate and refresh its bindings
   rune-bind report <Rune.toml>                      coverage per crate, with reasons";
 
 type Res<T> = Result<T, String>;
@@ -27,7 +31,9 @@ type Res<T> = Result<T, String>;
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     if a.len() < 2 { eprintln!("{USAGE}"); exit(2) }
-    if let Err(e) = run(&a) { eprintln!("rune-bind: {e}"); exit(1) }
+    // Deeply nested generic types overflow the 1 MB main thread stack on Windows.
+    let r = std::thread::Builder::new().stack_size(256 << 20).spawn(move || run(&a)).unwrap().join().unwrap_or_else(|_| exit(101));
+    if let Err(e) = r { eprintln!("rune-bind: {e}"); exit(1) }
 }
 
 struct Project { dir: PathBuf, name: String, entry: PathBuf, caps: String, opt: bool, crates: toml::Table, inst: HashMap<String, Vec<String>>, work: PathBuf }
@@ -75,6 +81,14 @@ fn run(a: &[String]) -> Res<()> {
             Ok(())
         }
         "expand" => expand(&p, has("--offline")).map(|d| println!("{}", d.display())),
+        "glue" => {
+            let opt = |f: &str| a.iter().position(|x| x == f).and_then(|i| a.get(i + 1)).cloned();
+            // Only the caller's own environment or flag may name a command to run, never the project file.
+            let ai = opt("--ai").or_else(|| std::env::var("RUNE_GLUE_AI").ok()).filter(|c| !c.trim().is_empty());
+            let path = a.get(2).ok_or(USAGE)?.clone();
+            glue::run(&mut p, &a[1], &path, opt("--want").as_deref(), ai.as_deref(), has("--offline"))
+        }
+        "glue-check" => glue::check(&p, &glue::library(&p)?, has("--offline")),
         "check" => check(&p, a.get(2).ok_or(USAGE)?),
         "build" => build(&p, a, has("--offline"), has("--opt") || p.opt),
         _ => Err(USAGE.into()),
@@ -122,10 +136,13 @@ fn index(p: &Project, offline: bool, force: bool) -> Res<Value> {
         t.to_string()
     };
     let stamp = fnv(&format!("{VERSION}{cargo}{:?}{}{RUNTIME}{BUILTINS}{}", p.inst.iter().collect::<BTreeMap<_, _>>(), local_sources(&p.crates), prelude(true)));
+    let base = glue::base_stamp(&format!("{VERSION}{cargo}{:?}{RUNTIME}{BUILTINS}", p.inst.iter().collect::<BTreeMap<_, _>>()));
     let file = p.work.join("api.json");
-    if !force {
-        if let Some(v) = fs::read(&file).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) { if v["stamp"] == stamp.as_str() { return Ok(v); } }
-    }
+    let old = if force { None } else { fs::read(&file).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) };
+    if let Some(v) = old.as_ref().filter(|v| v["stamp"] == stamp.as_str()) { return Ok(v.clone()); }
+    // When only local crates changed, bindings of registry crates are kept.
+    let old = old.filter(|v| v["base"] == base.as_str());
+    let local: Vec<String> = p.crates.iter().filter(|c| c.1.get("path").is_some()).map(|c| c.0.replace('-', "_")).collect();
     let w = |e: std::io::Error| e.to_string();
     fs::create_dir_all(p.work.join("src")).map_err(w)?;
     fs::write(p.work.join("Cargo.toml"), cargo).map_err(w)?;
@@ -137,11 +154,12 @@ fn index(p: &Project, offline: bool, force: bool) -> Res<Value> {
     for (n, c) in world.direct() { names.krate(&n, c); }
     let mut g = Gen::new(&world, p.inst.clone());
     let mut failed = vec![];
-    for (n, c) in world.direct() { if !g.krate(&n, c) { failed.push(json!({"crate": n, "spec": world.spec(c)})); } }
+    for (n, c) in world.direct() { if old.is_some() && !local.contains(&n) { continue; } if !g.krate(&n, c) { failed.push(json!({"crate": n, "spec": world.spec(c)})); } }
     g.finish();
     let pre = prelude(world.direct().iter().any(|d| d.0 == "tokio"));
     let apis = g.out;
     let mut names = HashMap::new();
+    if let Some(o) = &old { for n in o["api"].as_array().unwrap().iter().filter(|f| !local.iter().any(|l| f["crate"] == l.as_str())).filter_map(|f| f["name"].as_str()) { *names.entry(n[3..].to_string()).or_insert(0) += 1; } }
     let ids: Vec<String> = apis.iter().map(|a| {
         let mut s: String = a.path.chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '_' }).collect();
         s.truncate(120);
@@ -194,11 +212,20 @@ fn index(p: &Project, offline: bool, force: bool) -> Res<Value> {
         eprintln!("  round {}: {} rejected", round + 1, bad.len());
         for ((i, j), m) in bad { alive[i][j] = false; why[i] = format!("rustc: {m}"); }
     }
-    let api: Vec<Value> = apis.iter().enumerate().map(|(i, a)| match alive[i].iter().position(|x| *x).map(|j| &a.variants[j]) {
-        Some(v) => json!({"crate": a.krate, "path": a.path, "name": ids[i], "sig": a.sig, "doc": a.doc, "args": v.words, "params": v.params, "body": v.body, "note": v.note}),
-        None => json!({"crate": a.krate, "path": a.path, "name": null, "sig": a.sig, "doc": a.doc, "reason": why[i]}),
+    let todo = glue::pending(&local_sources(&p.crates));
+    for (i, a) in apis.iter().enumerate() {
+        if a.krate == "glue" && a.path.strip_prefix("glue::").is_some_and(|n| todo.contains(n)) { alive[i].fill(false); why[i] = "scaffolded but not written yet: fill the block in the glue crate, then run rune-bind glue-check".into(); }
+    }
+    let mut api: Vec<Value> = apis.iter().enumerate().map(|(i, a)| match alive[i].iter().position(|x| *x).map(|j| &a.variants[j]) {
+        Some(v) => json!({"def": a.def, "crate": a.krate, "path": a.path, "name": ids[i], "sig": a.sig, "doc": a.doc, "args": v.words, "params": v.params, "body": v.body, "note": v.note}),
+        None => json!({"def": a.def, "crate": a.krate, "path": a.path, "name": null, "sig": a.sig, "doc": a.doc, "reason": why[i]}),
     }).collect();
-    let v = json!({"stamp": stamp, "prelude": pre, "failed": failed, "api": api});
+    if let Some(o) = &old {
+        let keep = |k: &str| o[k].as_array().into_iter().flatten().filter(|f| !local.iter().any(|l| f["crate"] == l.as_str())).cloned().collect::<Vec<_>>();
+        let mut all = keep("api"); all.append(&mut api); api = all;
+        failed.extend(keep("failed"));
+    }
+    let v = json!({"stamp": stamp, "base": base, "prelude": pre, "failed": failed, "api": api});
     fs::write(&file, serde_json::to_vec(&v).unwrap()).map_err(w)?;
     let one = |s: &str| s.replace(['\t', '\n', '\r'], " ");
     let mut tsv = String::new();
@@ -210,22 +237,26 @@ fn index(p: &Project, offline: bool, force: bool) -> Res<Value> {
 }
 
 fn report(i: &Value, reasons: bool) {
-    let mut m: BTreeMap<&str, (usize, usize, BTreeMap<String, usize>)> = BTreeMap::new();
+    // A definition counts once, however many types or instantiations expose it.
+    let mut defs: BTreeMap<&str, BTreeMap<&str, (bool, &str, &str)>> = BTreeMap::new();
+    let mut calls: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
     for f in i["api"].as_array().unwrap() {
-        let e = m.entry(f["crate"].as_str().unwrap()).or_default();
-        e.1 += 1;
-        if !f["name"].is_null() { e.0 += 1 } else {
-            let r = f["reason"].as_str().unwrap();
-            let r = if r.starts_with("generic type:") { "generic type needs a [rust-inst] entry".into() } else { r.split('`').next().unwrap().trim().to_string() };
-            *e.2.entry(r).or_default() += 1;
-        }
+        let k = f["crate"].as_str().unwrap();
+        let ok = !f["name"].is_null();
+        let c = calls.entry(k).or_default();
+        c.1 += 1; c.0 += ok as usize;
+        let e = defs.entry(k).or_default().entry(f["def"].as_str().unwrap()).or_insert((false, f["path"].as_str().unwrap(), f["reason"].as_str().unwrap_or("")));
+        e.0 |= ok;
     }
-    println!("| crate | bound | public API | % |\n|---|---:|---:|---:|");
-    for (k, (b, t, _)) in &m { println!("| {k} | {b} | {t} | {:.1} |", *b as f64 * 100.0 / *t as f64); }
-    for f in i["failed"].as_array().unwrap() { println!("| {} | rustdoc failed | | |", f["crate"].as_str().unwrap()); }
-    if reasons { for (k, (_, _, r)) in &m {
-        let mut v: Vec<_> = r.iter().collect(); v.sort_by(|a, b| b.1.cmp(a.1));
-        println!("\n{k}:"); for (r, n) in v { println!("  {n:5}  {r}"); }
+    println!("| crate | API bound | API total | % | call forms bound | call forms total |\n|---|---:|---:|---:|---:|---:|");
+    for (k, d) in &defs {
+        let b = d.values().filter(|x| x.0).count();
+        println!("| {k} | {b} | {} | {:.1} | {} | {} |", d.len(), b as f64 * 100.0 / d.len() as f64, calls[k].0, calls[k].1);
+    }
+    for f in i["failed"].as_array().unwrap() { println!("| {} | rustdoc failed | | | | |", f["crate"].as_str().unwrap()); }
+    if reasons { for (k, d) in &defs {
+        println!("\n{k}:");
+        for (_, p, r) in d.values().filter(|x| !x.0) { println!("  {p}: {r}"); }
     } }
 }
 
@@ -270,9 +301,10 @@ fn rewrite(i: &Value, src: &str) -> Result<(String, Vec<String>), Vec<(usize, St
         let args: Vec<&str> = src[open + 1..close].split(',').map(str::trim).filter(|a| !a.is_empty()).collect();
         pos = close + 1;
         let Some((n, arity)) = by.get(path) else {
-            errs.push((line, match unavailable.get(path) { Some(r) => format!("{path} cannot be called: {r}"), None => {
+            errs.push((line, match unavailable.get(path) { Some(r) if r.starts_with("scaffolded") => format!("{path}: {r}"), Some(r) => format!("{path} cannot be called directly: {r}. Write it in Rust with: rune-bind glue Rune.toml \"{path}\""), None => {
                 let l = types::last(path); let near: Vec<_> = by.keys().filter(|k| types::last(k) == l).take(5).copied().collect();
-                format!("unknown Rust path {path}{}", if near.is_empty() { String::new() } else { format!("; similar: {}", near.join(", ")) }) } }));
+                let hint = if path.starts_with("glue::") { format!("; create it with: rune-bind glue Rune.toml {path} --want \"...\"") } else { String::new() };
+                format!("unknown Rust path {path}{hint}{}", if near.is_empty() { String::new() } else { format!("; similar: {}", near.join(", ")) }) } }));
             continue;
         };
         if args.len() != *arity {

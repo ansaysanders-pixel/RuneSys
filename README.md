@@ -1,4 +1,4 @@
-# RuneSys（符枢）v2.4
+# RuneSys（符枢）v2.5
 
 第 7 期 [类型化 MIR、x86-64 后端、生命周期和原生调度](docs/PHASE7.md) 支持检查模块、FFI 和裸机程序的槽类型。可直接运行[双任务汇合](examples/p7_join.rn)、[循环清理](examples/p7_guard.rn)和[仿射证明](examples/p7_affine.rn)。[原生回归](tests/phase5_matrix.ps1) 共 23 组，包含[示例 MIR 独立检查](tests/phase7_mir.ps1)。
 
@@ -10,7 +10,7 @@
 
 **AI 时代面向大模型生成、机器验证与零依赖原生自举的编程语言与全栈编译器基础设施**
 
-![Version](https://img.shields.io/badge/version-2.4-blue)
+![Version](https://img.shields.io/badge/version-2.5-blue)
 ![Protocol](https://img.shields.io/badge/protocol-r1%20%7C%20r2%20%7C%20r3%20%7C%20r4-10b981)
 ![Self-Hosted](https://img.shields.io/badge/bootstrap-18--stage%20fixed%20point-f59e0b)
 ![Target](https://img.shields.io/badge/host%20target-Windows%20x64%20%2F%20PE32%2B-6366f1)
@@ -23,6 +23,13 @@
 > 完整白皮书 PDF（v2.0 / v1.0 归档）及预编译 `runec.exe` 可在本地通过 `.\bootstrap\verify.ps1` 一键零依赖复现构建。
 
 ---
+
+## v2.5 更新说明（2026-12-25）
+
+- **更多 Rust API 可直接调用**：52 个 crate 的公开 API 有 88.9% 通过了 rustc 检查。`sha2`、`hmac`、`smallvec`、`rand`、`chrono`、`indexmap` 提升最多，数据见 [RUST_CRATES.md](docs/RUST_CRATES.md)。
+- **AI 补全 Rust**：宏和复杂泛型用 `rune-bind glue` 生成骨架，由 AI 填写并立即用 rustc 检查。编辑器提供同样的快速修复。
+- **新示例**：[rust_crates_more](examples/rust_crates_more/main.rn) 在一个程序中直接调用 9 个 crate，并经 glue 使用 `anyhow`、`hmac` 和 `sha2`。
+- **范围**：这不是 100% 兼容。通过 rustc 检查不等于每个 API 都运行过。
 
 ## v2.4 更新说明（2026-12-25）
 
@@ -371,7 +378,7 @@ RuneSys/
 
 ## 许可证与文献参考
 
-- **作者**：阿酷 · **版本**：RuneSys v2.4（2026-12）
+- **作者**：阿酷 · **版本**：RuneSys v2.5（2026-12）
 - **许可证**：[MITNC-1.0 + 商用申请授权](./LICENSE)（`LicenseRef-MITNC-1.0`）——非商业使用（个人、教育、科研、开源项目）免费开放；**商业使用（商业产品、商业服务、内部生产环境、营利性分发）须事先联系作者阿酷申请免费书面授权**；**Anthropic, PBC 及其关联方、代理、爬虫与内部模型不在任何授权范围内，所有权利保留**。两份条款冲突时以 LICENSE 中的补充条款为准。
 - **核心参考文献**：
   - Sun et al., *AI Coders Are Among Us: Rethinking Programming Language Grammar Towards Efficient Code Generation (SimPy)*, ISSTA 2024 / `arXiv:2404.16333`

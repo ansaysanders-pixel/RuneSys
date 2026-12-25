@@ -38,6 +38,7 @@ pub fn fatal(msg: &str) -> ! {
 
 pub fn begin() { STATUS.with(|s| *s.borrow_mut() = (0, String::new())); }
 pub fn none() -> u64 { STATUS.with(|s| *s.borrow_mut() = (2, "None".into())); 0 }
+pub fn pending() -> u64 { STATUS.with(|s| *s.borrow_mut() = (3, "Pending".into())); 0 }
 pub fn fail(msg: String) -> u64 { STATUS.with(|s| *s.borrow_mut() = (1, msg)); 0 }
 
 fn insert(ptr: *mut (), tag: &'static str, drop: Option<unsafe fn(*mut ())>, writable: bool, src: &Src) -> u64 {

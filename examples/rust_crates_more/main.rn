@@ -1,0 +1,95 @@
+r4 named cap[ffi]
+:u
+z=lit[0] one=lit[1] ten=lit[10]
+ok=cell(z)
+hello=bytes[68656c6c6f] hello_p=sptr(hello) hello_n=lit[5]
+b64=rust[base64::encode](hello_p,hello_n)
+b64l=rust[rb_len](b64)
+w0=lit[8] c0=eq(b64l,w0) if(c0) o0=load(ok) q0=add(o0,one) store(ok,q0) end
+yr=lit[2024] mo=lit[2] dy=lit[29]
+day=rust[chrono::NaiveDate::from_ymd_opt](yr,mo,dy)
+ord=rust[chrono::NaiveDate::ordinal](day)
+w1=lit[60] c1=eq(ord,w1) if(c1) o1=load(ok) q1=add(o1,one) store(ok,q1) end
+yb=lit[2023]
+nod=rust[chrono::NaiveDate::from_ymd_opt](yb,mo,dy)
+nst=rust[rb_status]()
+w2=lit[2] c2=eq(nst,w2) if(c2) o2=load(ok) q2=add(o2,one) store(ok,q2) end
+im=rust[indexmap::IndexMap<u64, u64>::new]()
+k1=lit[7] v1=lit[70] k2=lit[3] v2=lit[30]
+i1=rust[indexmap::IndexMap<u64, u64>::insert](im,k1,v1)
+i2=rust[indexmap::IndexMap<u64, u64>::insert](im,k2,v2)
+ig=rust[indexmap::IndexMap<u64, u64>::get](im,k2)
+w3=lit[30] c3=eq(ig,w3) if(c3) o3=load(ok) q3=add(o3,one) store(ok,q3) end
+ver=bytes[312e342e32] ver_p=sptr(ver) ver_n=lit[5]
+rq=bytes[5e312e32] rq_p=sptr(rq) rq_n=lit[4]
+sv=rust[semver::Version::parse](ver_p,ver_n)
+sr=rust[semver::VersionReq::parse](rq_p,rq_n)
+sm=rust[semver::VersionReq::matches](sr,sv)
+w4=lit[1] c4=eq(sm,w4) if(c4) o4=load(ok) q4=add(o4,one) store(ok,q4) end
+vec=rust[smallvec::SmallVec<[u64; 4]>::new]()
+i=cell(z) loop iv=load(i) more=lt(iv,ten) brf(more)
+ps=rust[smallvec::SmallVec<[u64; 4]>::push](vec,iv)
+ni=add(iv,one) store(i,ni) end
+vl=rust[smallvec::SmallVec<[u64; 4]>::len](vec)
+w5=lit[10] c5=eq(vl,w5) if(c5) o5=load(ok) q5=add(o5,one) store(ok,q5) end
+vs=rust[smallvec::SmallVec<[u64; 4]>::spilled](vec)
+w6=lit[1] c6=eq(vs,w6) if(c6) o6=load(ok) q6=add(o6,one) store(ok,q6) end
+tm=bytes[706f7274203d20383038300a] tm_p=sptr(tm) tm_n=lit[12]
+tk=bytes[706f7274] tk_p=sptr(tk) tk_n=lit[4]
+td=rust[toml::from_str](tm_p,tm_n)
+tv=rust[toml::Value::get<&str>](td,tk_p,tk_n)
+ti=rust[toml::Value::as_integer](tv)
+w7=lit[8080] c7=eq(ti,w7) if(c7) o7=load(ok) q7=add(o7,one) store(ok,q7) end
+us=bytes[68747470733a2f2f6578616d706c652e636f6d2f613f623d31] us_p=sptr(us) us_n=lit[25]
+ur=rust[url::Url::parse](us_p,us_n)
+up=rust[url::Url::port_or_known_default](ur)
+w8=lit[443] c8=eq(up,w8) if(c8) o8=load(ok) q8=add(o8,one) store(ok,q8) end
+uh=rust[url::Url::host_str](ur)
+ul=rust[rb_len](uh)
+w9=lit[11] c9=eq(ul,w9) if(c9) o9=load(ok) q9=add(o9,one) store(ok,q9) end
+id=bytes[36376535353034342d313062312d343236662d393234372d626236383065356665306338] id_p=sptr(id) id_n=lit[36]
+uu=rust[uuid::Uuid::parse_str](id_p,id_n)
+un=rust[uuid::Uuid::get_version_num](uu)
+w10=lit[4] c10=eq(un,w10) if(c10) o10=load(ok) q10=add(o10,one) store(ok,q10) end
+txt=bytes[61626162616261626162616261626162616261626162616261626162616261626162616261626162] txt_p=sptr(txt) txt_n=lit[40]
+cap=lit[256] zb=mnew(cap) l0=msetlen(zb,cap) zp=mptr(zb) ob=mnew(cap) l1=msetlen(ob,cap) op=mptr(ob)
+lvl=rust[flate2::Compression::best]()
+ge=rust[flate2::read::GzEncoder<std::io::Cursor<Vec<u8>>>::new](txt_p,txt_n,lvl)
+gnc=cell(z) loop gno=load(gnc) gnq=add(zp,gno) gnm=sub(cap,gno)
+gnk=rust[flate2::read::GzEncoder<std::io::Cursor<Vec<u8>>>::read](ge,gnq,gnm)
+gnb=lt(z,gnk) brf(gnb) gns=add(gno,gnk) store(gnc,gns) end gn=load(gnc)
+gd=rust[flate2::read::GzDecoder<std::io::Cursor<Vec<u8>>>::new](zp,gn)
+gmc=cell(z) loop gmo=load(gmc) gmq=add(op,gmo) gmm=sub(cap,gmo)
+gmk=rust[flate2::read::GzDecoder<std::io::Cursor<Vec<u8>>>::read](gd,gmq,gmm)
+gmb=lt(z,gmk) brf(gmb) gms=add(gmo,gmk) store(gmc,gms) end gm=load(gmc)
+w11=lit[40] c11=eq(gm,w11) if(c11) o11=load(ok) q11=add(o11,one) store(ok,q11) end
+lastp=add(op,one) lb=prb(lastp)
+w12=lit[98] c12=eq(lb,w12) if(c12) o12=load(ok) q12=add(o12,one) store(ok,q12) end
+hk=bytes[6b6579] hk_p=sptr(hk) hk_n=lit[3]
+hm=bytes[54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67] hm_p=sptr(hm) hm_n=lit[43]
+mac=rust[glue::hmac_sha256](hk_p,hk_n,hm_p,hm_n)
+mp=rust[rb_ptr](mac)
+m0=prb(mp)
+w13=lit[247] c13=eq(m0,w13) if(c13) o13=load(ok) q13=add(o13,one) store(ok,q13) end
+old=bytes[302e332e31] old_p=sptr(old) old_n=lit[5]
+ge1=rust[glue::anyhow_ensure](ver_p,ver_n)
+w14=lit[1] c14=eq(ge1,w14) if(c14) o14=load(ok) q14=add(o14,one) store(ok,q14) end
+ge2=rust[glue::anyhow_ensure](old_p,old_n)
+gst=rust[rb_status]()
+w15=lit[1] c15=eq(gst,w15) if(c15) o15=load(ok) q15=add(o15,one) store(ok,q15) end
+fr0=rust[rb_free](b64)
+fr1=rust[rb_free](day)
+fr2=rust[rb_free](im)
+fr3=rust[rb_free](sv)
+fr4=rust[rb_free](sr)
+fr5=rust[rb_free](vec)
+fr6=rust[rb_free](td)
+fr7=rust[rb_free](uh)
+fr8=rust[rb_free](ur)
+fr9=rust[rb_free](uu)
+fr10=rust[rb_free](ge)
+fr11=rust[rb_free](gd)
+fr12=rust[rb_free](mac)
+lv=rust[rb_live]()
+w16=lit[0] c16=eq(lv,w16) if(c16) o16=load(ok) q16=add(o16,one) store(ok,q16) end
+base=lit[25] fin=load(ok) add(fin,base)

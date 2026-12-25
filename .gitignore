@@ -3,6 +3,7 @@ bootstrap/out/
 /build/
 /tools/rune-bind/target/
 /examples/rust_crates_direct/**/target/
+/examples/rust_crates_more/**/target/
 __pycache__/
 *.exe
 *.dll

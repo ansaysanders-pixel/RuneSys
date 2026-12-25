@@ -48,8 +48,44 @@ Check 'trap_wrong_type' ($r.code -eq 101 -and $r.out -match 'expected serde_json
 $r = Test-Source 'owner' "$pat`nh=rust[regex::Regex::new](q,n) it=rust[regex::Regex::find_iter](h,q,n) f=rust[rb_free](h)`nrust[regex::Matches::next](it)"
 Check 'trap_freed_owner' ($r.code -eq 101 -and $r.out -match 'is invalid') $r.out
 
+# Nine more crates called directly, three through glue
+foreach ($opt in @($false, $true)) {
+    $tag = if ($opt) { 'opt' } else { 'def' }
+    $a = @('build', 'examples/rust_crates_more/Rune.toml', '-o', "build/p15_more_$tag.exe"); if ($opt) { $a += '--opt' }
+    $r = Invoke-Native $bind $a
+    Check "build_more_$tag" ($r.code -eq 0) $r.out
+    $r = Invoke-Native ".\build\p15_more_$tag.exe" @()
+    Check "run_more_$tag" ($r.code -eq 42) "exit=$($r.code) $($r.out)"
+}
+
+# Glue: scaffold, AI command with one rejected attempt, call from RuneSys
+$gdir = 'build/p15_glue'
+if (Test-Path $gdir) { Remove-Item -LiteralPath $gdir -Recurse -Force }
+New-Item -ItemType Directory -Force $gdir | Out-Null
+function Put([string]$Path, [string]$Text) { [IO.File]::WriteAllText((Join-Path (Get-Location) $Path), $Text, [Text.UTF8Encoding]::new($false)) }
+$gman = "$gdir/Rune.toml"
+Put $gman "[package]`nname = `"p15_glue`"`n`n[rust-crates]`nanyhow = `"1`"`n"
+Put "$gdir/main.rn" "r4 named cap[ffi]`n:u`nk=lit[41]`nrust[glue::anyhow_ensure](k)`n"
+$r = Invoke-Native $bind @('glue', $gman, 'anyhow::ensure!')
+Check 'glue_scaffold' ($r.code -eq 0 -and $r.out -match 'Rules for the function' -and (Get-Content -Raw "$gdir/glue/src/lib.rs") -match '<rune-glue anyhow_ensure>') $r.out
+$r = Invoke-Native $bind @('build', $gman, '-o', 'build/p15_glue.exe')
+Check 'glue_stub_rejected' ($r.code -eq 1 -and $r.out -match 'not written yet') $r.out
+Put "$gdir/ai.ps1" @'
+$in = [Console]::In.ReadToEnd()
+$fence = '```'
+if ($in -match 'E0308') { "${fence}rust`npub fn anyhow_ensure(n: u64) -> Result<u64, String> {`n    fn go(n: u64) -> anyhow::Result<u64> { anyhow::ensure!(n > 0, `"zero`"); Ok(n + 1) }`n    go(n).map_err(|e| e.to_string())`n}`n$fence" }
+else { "${fence}rust`npub fn anyhow_ensure(n: u64) -> u64 { `"wrong`" }`n$fence" }
+'@
+$r = Invoke-Native $bind @('glue', $gman, 'anyhow::ensure!', '--ai', 'powershell -NoProfile -ExecutionPolicy Bypass -File ai.ps1')
+Check 'glue_ai_retry' ($r.code -eq 0 -and $r.out -match 'attempt 2' -and $r.out -match 'rust\[glue::anyhow_ensure\]') $r.out
+$r = Invoke-Native $bind @('build', $gman, '-o', 'build/p15_glue.exe')
+Check 'glue_build' ($r.code -eq 0) $r.out
+$r = Invoke-Native '.\build\p15_glue.exe' @()
+Check 'glue_run' ($r.code -eq 42) "exit=$($r.code) $($r.out)"
+
 # Language server
 $psi = New-Object Diagnostics.ProcessStartInfo 'powershell', '-NoProfile -ExecutionPolicy Bypass -File tools/rune_lsp.ps1'
+$psi.EnvironmentVariables.Remove('RUNE_GLUE_AI')
 $psi.WorkingDirectory = (Get-Location).Path
 $psi.UseShellExecute = $false; $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true
 $p = [Diagnostics.Process]::Start($psi)
@@ -84,5 +120,16 @@ try {
     Send @{ jsonrpc = '2.0'; method = 'textDocument/didChange'; params = @{ textDocument = @{ uri = $uri }; contentChanges = @(@{ text = $good }) } }
     $m = Wait-For { param($m) $m.method -eq 'textDocument/publishDiagnostics' }
     Check 'lsp_clean' (@($m.params.diagnostics).Count -eq 0) ($m | ConvertTo-Json -Depth 8 -Compress)
+    $guri = ([Uri](Join-Path (Resolve-Path $gdir).Path 'probe.rn')).AbsoluteUri
+    Send @{ jsonrpc = '2.0'; method = 'textDocument/didOpen'; params = @{ textDocument = @{ uri = $guri; text = "r4 named cap[ffi]`n:u`nrust[anyhow::bail!]()" } } }
+    $m = Wait-For { param($m) $m.method -eq 'textDocument/publishDiagnostics' -and $m.params.uri -eq $guri -and @($m.params.diagnostics).Count -gt 0 }
+    Check 'lsp_glue_hint' ($m.params.diagnostics[0].message -match 'rune-bind glue') $m.params.diagnostics[0].message
+    Send @{ jsonrpc = '2.0'; id = 3; method = 'textDocument/codeAction'; params = @{ textDocument = @{ uri = $guri }; range = $m.params.diagnostics[0].range; context = @{ diagnostics = @($m.params.diagnostics) } } }
+    $m = Wait-For { param($m) $m.id -eq 3 }
+    $act = @($m.result | Where-Object { $_.command.command -eq 'rune.rustGlue' })
+    Check 'lsp_glue_action' ($act.Count -eq 1) ($m | ConvertTo-Json -Depth 8 -Compress)
+    Send @{ jsonrpc = '2.0'; id = 4; method = 'workspace/executeCommand'; params = @{ command = 'rune.rustGlue'; arguments = @($act[0].command.arguments) } }
+    $m = Wait-For { param($m) $m.id -eq 4 }
+    Check 'lsp_glue_stub' ($m.result.ok -and (Get-Content -Raw "$gdir/glue/src/lib.rs") -match '<rune-glue anyhow_bail>') ($m | ConvertTo-Json -Depth 8 -Compress)
 } finally { if (-not $p.HasExited) { $p.Kill() } }
 Write-Output "P15_ALL_PASS checks=$script:n"

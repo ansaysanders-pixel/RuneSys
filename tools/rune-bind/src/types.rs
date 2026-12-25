@@ -90,6 +90,16 @@ pub fn parse_ty(s: &str) -> Value {
         _ => named(s, &[]),
     }
 }
+/// The signature inside `dyn Fn*(..)`, in the shape used for callbacks.
+pub fn dyn_fn(t: &Value) -> Option<Value> {
+    let tr = &t["dyn_trait"]["traits"][0]["trait"];
+    if !matches!(last(tr["path"].as_str()?), "Fn" | "FnMut" | "FnOnce") { return None; }
+    let p = tr["args"].get("parenthesized")?;
+    Some(json!({"inputs": p["inputs"], "output": p["output"]}))
+}
+pub fn box_fn(inputs: Vec<Value>, output: Value) -> Value {
+    named("Box", &[json!({"dyn_trait": {"traits": [{"trait": {"path": "Fn", "id": null, "args": {"parenthesized": {"inputs": inputs, "output": output}}}, "generic_params": []}], "lifetime": null}})])
+}
 /// Source text for a turbofish, or `_` when the spelling may not resolve from generated code.
 pub fn spell(w: &World, c: usize, t: &Value) -> String {
     let spell = |t: &Value| spell(w, c, t);
@@ -97,7 +107,7 @@ pub fn spell(w: &World, c: usize, t: &Value) -> String {
     match k {
         "primitive" => show(t),
         "borrowed_ref" => format!("&{}{}", if v["is_mutable"] == true { "mut " } else { "" }, spell(&v["type"])),
-        "resolved_path" if v["id"].is_null() || matches!(v["path"].as_str(), Some("String" | "Vec" | "Option")) => {
+        "resolved_path" if v["id"].is_null() || matches!(v["path"].as_str(), Some("String" | "Vec" | "Option" | "Box" | "Result")) => {
             let a = type_args(v);
             let p = v["path"].as_str().unwrap_or("_");
             if a.is_empty() { p.into() } else { format!("{p}<{}>", a.iter().map(spell).collect::<Vec<_>>().join(", ")) }
@@ -108,15 +118,12 @@ pub fn spell(w: &World, c: usize, t: &Value) -> String {
         },
         "tuple" => format!("({})", v.as_array().unwrap().iter().map(|t| spell(t) + ",").collect::<String>()),
         "slice" => format!("[{}]", spell(v)),
+        "array" => format!("[{}; {}]", spell(&v["type"]), v["len"].as_str().unwrap_or("_")),
+        "dyn_trait" => match dyn_fn(t) {
+            Some(cb) => format!("dyn Fn({}){} + Send + Sync", cb["inputs"].as_array().unwrap().iter().map(|t| spell(t)).collect::<Vec<_>>().join(", "), if cb["output"].is_null() { String::new() } else { format!(" -> {}", spell(&cb["output"])) }),
+            None => "_".into(),
+        },
         _ => "_".into(),
-    }
-}
-/// Ids are only meaningful inside one crate's JSON; drop them before moving a type elsewhere.
-pub fn unbind(t: &Value) -> Value {
-    match t {
-        Value::Object(o) => Value::Object(o.iter().map(|(k, v)| (k.clone(), if k == "id" { Value::Null } else { unbind(v) })).collect()),
-        Value::Array(a) => Value::Array(a.iter().map(unbind).collect()),
-        _ => t.clone(),
     }
 }
 pub fn split_top(s: &str) -> Vec<String> {
@@ -129,6 +136,25 @@ pub fn split_top(s: &str) -> Vec<String> {
     out
 }
 
+/// Associated types of the concrete types that rune-bind itself picks for generic parameters.
+pub fn assoc(t: &Value, name: &str) -> Option<Value> {
+    let (k, v) = kind(t);
+    let p = v["path"].as_str().unwrap_or("");
+    let a = type_args(v);
+    match (k, last(p), name) {
+        ("resolved_path", "IntoIter", "IntoIter") => Some(t.clone()),
+        ("resolved_path", "Vec", "IntoIter") => Some(named("std::vec::IntoIter", &a)),
+        ("array", _, "Item") => Some(v["type"].clone()),
+        ("resolved_path", "Vec" | "IntoIter" | "Drain", "Item") => a.first().cloned(),
+        ("resolved_path", "Ready", "Output") => a.first().cloned(),
+        ("resolved_path", "Iter", "Item") => assoc(a.first()?, "Item"),
+        ("resolved_path", "Ready", "Ok") | ("resolved_path", "Iter", "Ok") => type_args(&assoc(t, if last(p) == "Ready" { "Output" } else { "Item" })?["resolved_path"]).first().cloned(),
+        ("resolved_path", "Ready", "Error") | ("resolved_path", "Iter", "Error") => type_args(&assoc(t, if last(p) == "Ready" { "Output" } else { "Item" })?["resolved_path"]).get(1).cloned(),
+        ("resolved_path", "Drain", "Error") => Some(named("std::convert::Infallible", &[])),
+        _ => None,
+    }
+}
+
 pub fn subst(t: &Value, g: &HashMap<String, Value>) -> Value {
     if let Some(n) = t.get("generic").and_then(|v| v.as_str()) {
         if let Some(r) = g.get(n) { return r.clone(); }
@@ -136,6 +162,9 @@ pub fn subst(t: &Value, g: &HashMap<String, Value>) -> Value {
     if let Some(q) = t.get("qualified_path") {
         if q["self_type"]["generic"] == "Self" {
             if let Some(r) = g.get(&format!("Self::{}", q["name"].as_str().unwrap_or(""))) { return r.clone(); }
+        } else {
+            let inner = subst(&q["self_type"], g);
+            if let Some(r) = assoc(&inner, q["name"].as_str().unwrap_or("")) { return r; }
         }
     }
     match t {
@@ -161,6 +190,14 @@ fn close(g: HashMap<String, Value>) -> HashMap<String, Value> {
     twice.iter().map(|(k, v)| (k.clone(), seal(v, &g))).collect()
 }
 
+fn relabel(t: &mut Value, from: &str, to: &Value) {
+    match t {
+        Value::Object(o) => for (k, v) in o.iter_mut() { if k == "lifetime" && v == from { *v = if to.is_null() && !from.is_empty() { Value::Null } else { to.clone() } } else { relabel(v, from, to) } },
+        Value::Array(a) => a.iter_mut().for_each(|v| relabel(v, from, to)),
+        _ => {}
+    }
+}
+
 impl<'w> Env<'w> {
     pub fn new(w: &'w World, krate: usize, generics: HashMap<String, Value>, fn_lifetimes: BTreeSet<String>, self_expr: Option<String>) -> Self {
         Env { w, krate, generics: close(generics), fn_lifetimes, self_expr }
@@ -180,7 +217,12 @@ impl<'w> Env<'w> {
                     let d = given.get(i).cloned().unwrap_or_else(|| gp["kind"]["type"]["default"].clone());
                     g.insert(gp["name"].as_str().unwrap_or("").to_string(), d);
                 }
-                let body = if d == self.krate { al["type"].clone() } else { unbind(&al["type"]) };
+                let mut body = if d == self.krate { al["type"].clone() } else { self.w.export(d, &al["type"]) };
+                // Lifetime parameters of an alias take the lifetimes written at the use site.
+                let lts: Vec<Value> = p["args"]["angle_bracketed"]["args"].as_array().into_iter().flatten().filter_map(|a| a.get("lifetime").cloned()).collect();
+                for (i, lp) in ps.iter().filter(|p| p["kind"].get("lifetime").is_some()).enumerate() {
+                    relabel(&mut body, lp["name"].as_str().unwrap_or(""), lts.get(i).unwrap_or(&Value::Null));
+                }
                 return self.norm(&subst(&body, &g));
             }
         }
@@ -244,8 +286,40 @@ impl<'w> Env<'w> {
             }
             "array" => match v["type"]["primitive"].as_str() {
                 Some("u8") => format!("array({})", self.text_arg(a, name, None, &Life::default())),
-                _ => return Err(format!("array argument {}", show(&t))),
+                _ => { let w = a.word(&format!("{name}: list of {} {}", v["len"].as_str().unwrap_or("?"), show(&v["type"]))); format!("take_list({w}).into_iter().map(|e| {}).collect::<Vec<_>>().try_into().unwrap_or_else(|_| fatal(\"wrong array length\"))", self.elem_in(&v["type"], "e")?) }
             },
+            "raw_pointer" => {
+                let m = v["is_mutable"] == true;
+                let w = a.word(&format!("{name}: *{} {}", if m { "mut" } else { "const" }, show(&v["type"])));
+                format!("{w} as usize as *{} _", if m { "mut" } else { "const" })
+            }
+            "function_pointer" if v["header"]["abi"].to_string().contains("C") || v["header"]["abi"].to_string().contains("System") => {
+                let w = a.word(&format!("{name}: C function pointer"));
+                format!("std::mem::transmute({w} as usize)")
+            }
+            "borrowed_ref" if v["is_mutable"] == true && last(v["type"]["resolved_path"]["path"].as_str().unwrap_or("")) == "Context" =>
+                "&mut std::task::Context::from_waker(std::task::Waker::noop())".into(),
+            "borrowed_ref" if v["type"].get("dyn_trait").is_some() => {
+                let m = v["is_mutable"] == true;
+                match dyn_fn(&v["type"]) {
+                    Some(cb) => format!("&{}{}", if m { "mut " } else { "" }, self.param(&json!({ "callback": cb }), name, a, life)?),
+                    None => {
+                        // Any stand-in that implements the trait can be coerced to the object.
+                        let tr = last(v["type"]["dyn_trait"]["traits"][0]["trait"]["path"].as_str().unwrap_or("")).to_string();
+                        let (ty, e) = match tr.as_str() {
+                            "Write" | "Read" | "BufRead" | "Seek" | "Buffer" if m => {
+                                let t = if tr == "Buffer" || tr == "Write" { named("Vec", &[prim("u8")]) } else { named("Cursor", &[named("Vec", &[prim("u8")])]) };
+                                (show(&t), if tr == "Buffer" || tr == "Write" { "get_mut::<Vec<u8>>".to_string() } else { "get_mut::<std::io::Cursor<Vec<u8>>>".to_string() })
+                            }
+                            "Debug" | "Display" | "ToString" | "Any" | "ToSql" | "Error" if !m => ("bytes as String".to_string(), String::new()),
+                            _ => return Err(format!("argument type {}", show(&t))),
+                        };
+                        if e.is_empty() { format!("&{}", self.param(&named("String", &[]), name, a, &Life::default())?) }
+                        else { let w = a.word(&format!("{name}: &mut {ty}")); a.handles.push((w.clone(), true)); format!("{e}(g, {w})") }
+                    }
+                }
+            }
+            "borrowed_ref" if !v["is_mutable"].as_bool().unwrap_or(false) && v["type"].get("borrowed_ref").is_some() => format!("&({})", self.param(&v["type"], name, a, life)?),
             "borrowed_ref" => {
                 let lt = v["lifetime"].as_str();
                 let m = v["is_mutable"] == true;
@@ -268,7 +342,7 @@ impl<'w> Env<'w> {
                         format!("&{}[..]", self.param(&named("Vec", &[iv.clone()]), name, a, life)?)
                     }
                     "resolved_path" if !m && matches!(iname, "Path" | "OsStr") => format!("text({}).as_ref()", self.text_arg(a, name, lt, life)),
-                    "primitive" | "tuple" => format!("&{}", self.param(&inner, name, a, life)?),
+                    "primitive" | "tuple" => format!("&({})", self.param(&inner, name, a, life)?),
                     "resolved_path" if (is_text(iname) || iname == "Vec") && !any => format!("&{}{}", if m { "mut " } else { "" }, self.param(&inner, name, a, life)?),
                     "resolved_path" if !m && is_byte_array(iv) => format!("{}.into()", self.text_arg(a, name, lt, life)),
                     "resolved_path" => {
@@ -280,7 +354,10 @@ impl<'w> Env<'w> {
                         }
                         a.handles.push((w.clone(), m));
                         let ty = self.self_expr.as_ref().filter(|_| name == "self").map(|e| format!("::<{e}>")).unwrap_or_default();
-                        format!("get{}{ty}(g, {w})", if m { "_mut" } else { "" })
+                        if self.w.is_unsized(self.krate, &iv["id"]) {
+                            let e = self.self_expr.as_ref().filter(|_| name == "self").cloned().unwrap_or_else(|| "_".into());
+                            if m { format!("&mut **get_mut::<&mut {e}>(g, {w})") } else { format!("&**get::<&{e}>(g, {w})") }
+                        } else { format!("get{}{ty}(g, {w})", if m { "_mut" } else { "" }) }
                     }
                     _ => return Err(format!("argument type {}", show(&t))),
                 }
@@ -301,8 +378,20 @@ impl<'w> Env<'w> {
                         format!("take_list({w}).into_iter().map(|e| {}).collect::<Vec<_>>()", self.elem_in(&ta[0], "e")?)
                     }
                     _ if is_byte_array(v) => format!("<&_>::from({}).clone()", self.text_arg(a, name, None, &Life::default())),
+                    "Range" | "RangeInclusive" if ta.first().is_some_and(|t| t["primitive"].is_string()) => {
+                        let (s, e) = (self.param(&ta[0], &format!("{name} start"), a, life)?, self.param(&ta[0], &format!("{name} end"), a, life)?);
+                        format!("({s})..{}({e})", if n == "Range" { "" } else { "=" })
+                    }
                     "Cursor" => format!("std::io::Cursor::new({}.to_vec())", self.text_arg(a, name, None, &Life::default())),
                     "Duration" => { let w = a.word(&format!("{name}: nanoseconds")); format!("std::time::Duration::from_nanos({w})") }
+                    "Pin" if ta[0].get("borrowed_ref").is_some() => format!("std::pin::Pin::new({})", self.param(&ta[0], name, a, life)?),
+                    "Box" if dyn_fn(&ta[0]).is_some() => format!("Box::new({})", self.param(&json!({"callback": dyn_fn(&ta[0])}), name, a, life)?),
+                    "Ready" if last(v["path"].as_str().unwrap_or("")) == "Ready" && v["id"].is_null() => {
+                        let inner = &ta[0];
+                        if let Some(r) = inner["resolved_path"]["path"].as_str().filter(|p| last(p) == "Result") { let _ = r; format!("std::future::ready(Ok({}))", self.param(&type_args(&inner["resolved_path"])[0], name, a, life)?) }
+                        else { format!("std::future::ready({})", self.param(inner, name, a, life)?) }
+                    }
+                    "IntoIter" if v["id"].is_null() && !ta.is_empty() => format!("{}.into_iter()", self.param(&named("Vec", &ta), name, a, life)?),
                     "Box" if kind(&ta[0]).0 != "dyn_trait" => format!("Box::new({})", self.param(&ta[0], name, a, life)?),
                     "Option" => {
                         let inner = self.norm(&ta[0]);
@@ -408,6 +497,7 @@ impl<'w> Env<'w> {
                     "resolved_path" if !m && n == "String" => format!("bytes(({e}).as_bytes())"),
                     "resolved_path" if !m && n == "Vec" => self.ret(&by_ref(&json!({"slice": type_args(iv)[0]})), &format!("({e})[..]"))?.replacen("(((", "((&(", 1),
                     "resolved_path" if !m && n == "Option" => self.ret(&named("Option", &[by_ref(&type_args(iv)[0])]), &format!("({e}).as_ref()"))?,
+                    "resolved_path" if self.w.is_unsized(self.krate, &iv["id"]) => own,
                     "resolved_path" => format!("lend{}({e}, &src)", if m { "_mut" } else { "" }),
                     _ => own,
                 }
@@ -420,6 +510,8 @@ impl<'w> Env<'w> {
                     "PathBuf" | "OsString" => format!("bytes(({e}).to_string_lossy().into_owned())"),
                     "Cow" if matches!(kind(&ta[0]).0, "primitive" | "slice") => format!("bytes(({e}).into_owned())"),
                     "Duration" => format!("({e}).as_nanos() as u64"),
+                    "Poll" if !ta.is_empty() => format!("match {e} {{ std::task::Poll::Ready(v) => {}, std::task::Poll::Pending => pending() }}", self.ret(&ta[0], "v")?),
+                    "Pin" if ta[0].get("borrowed_ref").is_some() => own,
                     "Ordering" => format!("({e}) as i8 as i64 as u64"),
                     "Vec" if ta.first().is_some_and(|x| x["primitive"] == "u8") => format!("bytes({e})"),
                     "Vec" if !ta.is_empty() => format!("list(({e}).into_iter().map(|x| {}).collect(), &src)", self.ret(&ta[0], "x")?),
@@ -444,6 +536,7 @@ impl<'w> Env<'w> {
                     self.ret(&o, &format!("run({e})"))?
                 } else { own }
             }
+            "raw_pointer" => format!("({e}) as *const () as usize as u64"),
             _ => own,
         })
     }

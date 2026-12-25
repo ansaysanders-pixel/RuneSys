@@ -42,6 +42,7 @@ impl World {
     pub fn spec(&self, c: usize) -> &str { &self.slots[c].1 }
     pub fn slot(&self, lib: &str) -> Option<usize> { self.slots.iter().position(|s| s.0 == lib) }
 
+    pub fn lib(&self, c: usize) -> &str { &self.slots[c].0 }
     pub fn doc(&self, c: usize) -> Option<&Value> {
         self.slots[c].3.get_or_init(|| {
             eprintln!("  documenting {}", self.slots[c].1);
@@ -54,9 +55,15 @@ impl World {
                 return None;
             }
             let f = target.join("doc").join(format!("{}.json", self.slots[c].0));
-            serde_json::from_slice(&std::fs::read(f).ok()?).ok()
+            // typenum nests types deeper than serde_json allows by default.
+            let b = std::fs::read(f).ok()?;
+            let mut de = serde_json::Deserializer::from_slice(&b);
+            de.disable_recursion_limit();
+            serde::Deserialize::deserialize(&mut de).map_err(|e| eprintln!("  cannot read rustdoc output for {}: {e}", self.slots[c].1)).ok()
         }).as_ref()
     }
+    /// Every document read so far, except type-level numbers, whose impls recurse without end.
+    pub fn loaded(&self) -> impl Iterator<Item = (usize, &Value)> { self.slots.iter().enumerate().filter(|(_, s)| s.0 != "typenum").filter_map(|(i, s)| Some((i, s.3.get()?.as_ref()?))) }
     pub fn item(&self, c: usize, id: &Value) -> Option<&Value> {
         if id.is_null() { return None; }
         self.doc(c)?["index"].get(key(id))
@@ -78,14 +85,47 @@ impl World {
     }
     /// A spelling of the item that generated code can use.
     pub fn name(&self, c: usize, id: &Value) -> Option<String> {
-        if let Some((d, i)) = self.resolve(c, id) { return self.names.borrow().get(&(d, key(&i))).cloned(); }
+        if let Some((d, i)) = self.resolve(c, id) { 
+            if let Some(n) = self.names.borrow().get(&(d, key(&i))) { return Some(n.clone()); }
+            // typenum is only reachable through generic-array, which re-exports the whole crate.
+            if self.slots[d].0 != "typenum" { return None; }
+            let home = self.names.borrow().values().filter_map(|n| n.strip_suffix("generic_array::GenericArray").map(String::from)).min()?;
+            return Some(format!("{home}generic_array::typenum::{}", self.item(d, &i)?["name"].as_str()?));
+        }
         let doc = self.doc(c)?;
         let p = &doc["paths"].get(key(id))?;
         let lib = doc["external_crates"][p["crate_id"].to_string()]["name"].as_str()?;
         if !matches!(lib, "std" | "core" | "alloc") { return None; }
         let mut v: Vec<&str> = p["path"].as_array()?.iter().filter_map(|s| s.as_str()).collect();
         v[0] = "std";
+        // rustdoc reports defining modules, some of which std keeps private.
+        const PRIVATE: &[&str] = &["range", "random", "into_iter", "adapters", "sources", "non_null", "unique", "ip_addr", "socket_addr", "tcp", "udp", "nonzero", "function", "arith", "bit", "deref"];
+        let n = v.len();
+        if n > 2 && lib != "std" || n > 3 { let last = v[n - 1]; v.retain(|m| !PRIVATE.contains(m) || *m == last); }
+        if v[n.min(v.len()) - 1] == "RandomState" { return Some("std::collections::hash_map::RandomState".into()); }
+        if v.last() == Some(&"Error") && v.starts_with(&["std", "io"]) { return Some("std::io::Error".into()); }
         Some(v.join("::"))
+    }
+    /// Rewrites ids into public paths so that a type can leave the crate whose JSON defines it.
+    pub fn export(&self, c: usize, t: &Value) -> Value {
+        match t {
+            Value::Object(o) => {
+                let mut m: serde_json::Map<String, Value> = o.iter().map(|(k, v)| (k.clone(), if k == "id" { Value::Null } else { self.export(c, v) })).collect();
+                if let (Some(id), Some(_)) = (o.get("id").filter(|i| !i.is_null()), o.get("path")) {
+                    if let Some(n) = self.name(c, id) { m.insert("path".into(), Value::String(n)); }
+                }
+                Value::Object(m)
+            }
+            Value::Array(a) => Value::Array(a.iter().map(|v| self.export(c, v)).collect()),
+            _ => t.clone(),
+        }
+    }
+    /// Structs that end in a slice, string or trait object can only be handled by reference.
+    pub fn is_unsized(&self, c: usize, id: &Value) -> bool {
+        let Some((c, id)) = (if id.is_null() { None } else { self.resolve(c, id) }) else { return false };
+        let Some(k) = self.item(c, &id).and_then(|i| i["inner"]["struct"].get("kind")) else { return false };
+        let f = k["plain"]["fields"].as_array().or(k["tuple"].as_array()).and_then(|f| f.last()).and_then(|f| self.item(c, f));
+        f.is_some_and(|f| { let t = &f["inner"]["struct_field"]; t.get("slice").is_some() || t["primitive"] == "str" || t.get("dyn_trait").is_some() })
     }
     /// The `Output` type when an item implements `Future`.
     pub fn future_output(&self, c: usize, id: &Value) -> Option<Value> {

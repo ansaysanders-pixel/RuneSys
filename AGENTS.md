@@ -1,6 +1,6 @@
 # RuneSys 应用编程入口
 
-调用第三方 Rust crate 时先看 [RUST_CRATES.md](docs/RUST_CRATES.md)。在 `Rune.toml` 的 `[rust-crates]` 写依赖，用 `rune-bind search` 查路径和参数，在源码写 `rust[路径](参数)`，再用 `rune-bind build` 生成 exe。不要使用 `engine/crates_compat` 代替真实 crate。回归入口为 `.\tests\p15_rune_bind.ps1`。
+调用第三方 Rust crate 时先看 [RUST_CRATES.md](docs/RUST_CRATES.md)。在 `Rune.toml` 的 `[rust-crates]` 写依赖，用 `rune-bind search` 查路径和参数，在源码写 `rust[路径](参数)`，再用 `rune-bind build` 生成 exe。路径报告“不能直接调用”时，运行 `rune-bind glue Rune.toml "路径"`，按输出的要求只替换 `glue/src/lib.rs` 中对应 `<rune-glue 名称>` 标记之间的内容，再运行 `rune-bind glue-check Rune.toml`，直到列出 `rust[glue::名称](参数)`。没有现成 API 时用 `glue::名称 --want "用途"`。不要使用 `engine/crates_compat` 代替真实 crate。回归入口为 `.\tests\p15_rune_bind.ps1`。
 
 第 7 期见 [类型化 MIR 与原生编译](docs/PHASE7.md)。对含模块、FFI 或异步的 r4 程序也可先运行 `runec mir examples/p7_join.rn --allow-cap=ffi`。看 `type` 和与 `uses` 对应的 `use_types`。遇到 `E_MIR_INVALIDATED`，检查释放或移动后仍在使用的缓冲区、切片和指针。见[关联类型](examples/p7_project.rn)、[循环清理](examples/p7_guard.rn)、[竞速](examples/p7_race.rn)与[汇合](examples/p7_join.rn)。验证仿射整数恒等式用 `runec prove --equiv-affine examples/p7_affine.rn`。回归入口为 `.\tests\phase7.ps1` 与 `.\tests\phase5_matrix.ps1`。
 

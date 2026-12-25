@@ -160,6 +160,35 @@ function Get-RustHover([string]$Uri, [string]$Text, [int]$Line, [int]$Char) {
     return $null
 }
 
+# Offers to write Rust glue wherever rune-bind reported an API that needs it.
+function Get-RustGlueActions([string]$Uri, $Diagnostics) {
+    $acts = @()
+    foreach ($d in @($Diagnostics)) {
+        if ($d.source -ne 'rune-bind' -or [string]$d.message -notmatch 'rune-bind glue Rune\.toml "?([^"]+?)"?( --want|;|$)') { continue }
+        $path = $Matches[1]
+        $title = if ($env:RUNE_GLUE_AI) { "Write Rust glue for $path with AI" } else { "Create Rust glue stub for $path" }
+        $acts += @{ title = $title; kind = 'quickfix'; diagnostics = @($d)
+            command = @{ title = $title; command = 'rune.rustGlue'; arguments = @($Uri, $path, [int]$d.range.start.line) } }
+    }
+    return $acts
+}
+
+# Runs rune-bind glue for one API; RUNE_GLUE_AI, when set, names the command that writes the code.
+function Invoke-RustGlue([string]$Uri, [string]$Path, [int]$Line, [string]$Text) {
+    $m = Find-RustManifest $Uri
+    if (-not $m) { return @{ ok = $false; text = 'Rust crates are not indexed: run rune-bind index on Rune.toml' } }
+    $lines = $Text -split "`r?`n"
+    $use = if ($Line -ge 0 -and $Line -lt $lines.Count) { $lines[$Line].Replace('"', "'").Trim() } else { '' }
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out = (& $rustBind glue $m $Path --want "Used in RuneSys as: $use" 2>&1 | ForEach-Object { "$_" }) -join "`n"
+        $ok = $LASTEXITCODE -eq 0
+        if ($ok -and -not $env:RUNE_GLUE_AI) { & $rustBind glue-check $m 2>&1 | Out-Null }
+    } finally { $ErrorActionPreference = $prevEap }
+    return @{ ok = $ok; text = $out }
+}
+
 function Publish-Diagnostics([string]$Uri, [string]$Text) {
     if ($Text -match 'rust\[' -and (Test-Path -LiteralPath $rustBind)) {
         $m = Find-RustManifest $Uri
@@ -648,6 +677,7 @@ while ($true) {
                         workspaceSymbolProvider = $true
                         signatureHelpProvider = @{ triggerCharacters = @('(', ',') }
                         codeActionProvider = $true
+                        executeCommandProvider = @{ commands = @('rune.rustGlue') }
                         documentFormattingProvider = $true
                         completionProvider = @{ triggerCharacters = @('(', '[', '.', ':') }
                         definitionProvider = $true
@@ -777,8 +807,22 @@ while ($true) {
             $uri = [string]$msg.params.textDocument.uri
             $txt = if ($docs.ContainsKey($uri)) { $docs[$uri] } else { '' }
             $diags = $msg.params.context.diagnostics
-            $acts = Get-CodeActions $uri $txt $diags
+            $acts = @(Get-CodeActions $uri $txt $diags) + @(Get-RustGlueActions $uri $diags) | Where-Object { $_ }
             Send-LspMessage @{ jsonrpc = '2.0'; id = $msg.id; result = @($acts) }
+        }
+        'workspace/executeCommand' {
+            $a = @($msg.params.arguments)
+            if ($msg.params.command -ne 'rune.rustGlue' -or $a.Count -lt 2) {
+                Send-LspMessage @{ jsonrpc = '2.0'; id = $msg.id; error = @{ code = -32602; message = 'Unknown command' } }
+            } else {
+                $uri = [string]$a[0]
+                $txt = if ($docs.ContainsKey($uri)) { $docs[$uri] } else { '' }
+                $line = if ($a.Count -gt 2) { [int]$a[2] } else { -1 }
+                $r = Invoke-RustGlue $uri ([string]$a[1]) $line $txt
+                Send-LspMessage @{ jsonrpc = '2.0'; id = $msg.id; result = $r }
+                Send-LspMessage @{ jsonrpc = '2.0'; method = 'window/showMessage'; params = @{ type = $(if ($r.ok) { 3 } else { 1 }); message = $r.text } }
+                if ($txt) { Publish-Diagnostics $uri $txt }
+            }
         }
         'textDocument/rename' {
             $uri = [string]$msg.params.textDocument.uri
